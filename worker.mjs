@@ -1,7 +1,13 @@
 /**
  * AI Summarizer Worker. Serves the static export and the site's own /api routes.
  * Sales and Google sign-in stay off until the owner connects those accounts.
+ * Cloud summary, history, checkout and sign-in are this Worker's own routes.
  */
+
+import { handleAuthConfig, handleGoogleCallback, handleGoogleStart, handleSession } from "./backend/auth.mjs";
+import { handleCheckout, handlePlan, handlePortal, handleWebhook } from "./backend/pay.mjs";
+import { handleContact } from "./backend/contact.mjs";
+import { handleHistory, handleSummary } from "./backend/summary.mjs";
 
 const PRODUCTION_HOSTS = new Set(
   (process.env.NEXT_PUBLIC_SITE_URL || "")
@@ -78,95 +84,18 @@ async function readJson(request) {
   }
 }
 
-function splitSentences(text) {
-  return text
-    .replace(/\s+/g, " ")
-    .trim()
-    .split(/(?<=[.!?])\s+/)
-    .map((part) => part.trim())
-    .filter((part) => part.length > 0);
-}
-
-function scoreSentence(sentence, index, total) {
-  const words = sentence.toLowerCase().match(/[a-z0-9']+/g) || [];
-  const unique = new Set(words.filter((word) => word.length > 3)).size;
-  const position = index === 0 || index === total - 1 ? 2 : 1;
-  return unique * position + Math.min(words.length, 24);
-}
-
-function extractSummary(source, length) {
-  const sentences = splitSentences(source);
-  const words = (source.match(/[A-Za-z0-9']+/g) || []).length;
-  if (words < 10) {
-    return { error: "too_short", message: "Enter at least 10 words." };
-  }
-  const keepRatio = length === "short" ? 0.34 : length === "long" ? 0.7 : 0.5;
-  const keep = Math.max(1, Math.min(sentences.length, Math.round(sentences.length * keepRatio)));
-  const ranked = sentences
-    .map((sentence, index) => ({ sentence, index, score: scoreSentence(sentence, index, sentences.length) }))
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .slice(0, keep)
-    .sort((a, b) => a.index - b.index);
-  return { sentences: ranked.map((row) => row.sentence), words };
-}
-
-async function handleSummary(request, env) {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const body = await readJson(request);
-  const source = typeof body?.source === "string" ? body.source : "";
-  const length = body?.length === "short" || body?.length === "long" ? body.length : "medium";
-  const shape = body?.shape === "points" ? "points" : "paragraph";
-  const result = extractSummary(source, length);
-  if (result.error) return json({ error: result.error, message: result.message }, 400);
-  const text = shape === "points" ? result.sentences.map((line) => `- ${line}`).join("\n") : result.sentences.join(" ");
-  const id = crypto.randomUUID();
-  if (env.DB) {
-    await env.DB.prepare(
-      "INSERT INTO shipsite_summaries (id, session_id, source_excerpt, summary, length, shape) VALUES (?, ?, ?, ?, ?, ?)",
-    )
-      .bind(id, sessionId(request), source.slice(0, 280), text, length, shape)
-      .run();
-  }
-  return json({ id, status: "success", text, sentences: result.sentences, words: result.words, length, shape });
-}
-
-async function handleHistory(request, env, id) {
-  if (!env.DB) return json({ items: [] });
-  const sid = sessionId(request);
-  if (request.method === "DELETE" && id) {
-    await env.DB.prepare("DELETE FROM shipsite_summaries WHERE id = ? AND (session_id IS NULL OR session_id = ?)").bind(id, sid).run();
-    return json({ ok: true });
-  }
-  if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
-  const rows = sid
-    ? await env.DB.prepare("SELECT id, summary, length, shape, created_at FROM shipsite_summaries WHERE session_id = ? ORDER BY created_at DESC LIMIT 40").bind(sid).all()
-    : { results: [] };
-  return json({ items: rows.results ?? [] });
-}
-
-async function handleContact(request, env) {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const body = await readJson(request);
-  const email = typeof body?.email === "string" ? body.email.trim() : "";
-  const message = typeof body?.message === "string" ? body.message.trim() : "";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2) {
-    return json({ error: "invalid", message: "Enter an email and a message." }, 400);
-  }
-  if (!env.DB) return json({ error: "unavailable", message: "Messages cannot be stored yet." }, 503);
-  const id = `msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
-  const page = typeof body?.path === "string" && body.path ? body.path : "/contact/";
-  const payload = JSON.stringify({ email, message: message.slice(0, 4000), name: typeof body?.name === "string" ? body.name.slice(0, 200) : "" });
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)").bind(id, page.slice(0, 300), payload, new Date().toISOString()).run();
-  return json({ ok: true, stored: true, id });
-}
-
 async function handleEvent(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const body = await readJson(request);
   const name = typeof body?.name === "string" ? body.name.slice(0, 80) : "";
   if (!name) return json({ error: "invalid" }, 400);
+  if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) {
+    return json({ error: "server_event" }, 400);
+  }
   if (env.DB) {
-    await env.DB.prepare("INSERT INTO shipsite_events (name, props) VALUES (?, ?)").bind(name, JSON.stringify(body?.props ?? {}).slice(0, 2000)).run();
+    await env.DB.prepare("INSERT INTO shipsite_events (name, props) VALUES (?, ?)")
+      .bind(name, JSON.stringify(body?.props ?? {}).slice(0, 2000))
+      .run();
   }
   return json({ ok: true });
 }
@@ -178,6 +107,14 @@ async function handleApi(request, env) {
   if (path === "/api/history") return handleHistory(request, env);
   const historyId = path.match(/^\/api\/history\/([^/]+)$/);
   if (historyId) return handleHistory(request, env, decodeURIComponent(historyId[1]));
+  if (path === "/api/auth/config") return handleAuthConfig(request, env);
+  if (path === "/api/auth/session") return handleSession(request, env);
+  if (path === "/api/auth/google/start") return handleGoogleStart(request, env);
+  if (path === "/api/auth/google/callback") return handleGoogleCallback(request, env);
+  if (path === "/api/pay/checkout") return handleCheckout(request, env);
+  if (path === "/api/pay/webhook") return handleWebhook(request, env);
+  if (path === "/api/pay/plan") return handlePlan(request, env);
+  if (path === "/api/pay/portal") return handlePortal(request, env);
   if (path === "/api/_site/contact" || path === "/api/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvent(request, env);
   return json({ error: "not_found" }, 404);
@@ -206,7 +143,15 @@ export default {
     const secure = httpsRedirect(request);
     if (secure) return securityHeaders(secure, request);
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) return securityHeaders(await handleApi(request, env), request);
+    if (url.pathname.startsWith("/api/")) {
+        try {
+          return securityHeaders(await handleApi(request, env), request);
+        } catch (error) {
+          const code = error && error.code === "invalid_json" ? "invalid_json" : "handler_error";
+          const status = code === "invalid_json" ? 400 : 500;
+          return securityHeaders(json({ error: code }, status), request);
+        }
+      }
     return securityHeaders(await serveAsset(request, env), request);
   },
 };

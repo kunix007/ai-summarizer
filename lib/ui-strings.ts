@@ -10,7 +10,7 @@ const primary = {
   pastePlaceholder: "Paste an English article, paper, or meeting note.",
   pasteFirst: "Paste the passage",
   wordCount: "{count} words · free stop {limit}",
-  overLimit: "{count} words. Free stops at {limit}.",
+  overLimit: "{count} words. Free stops at {limit}. The opening {limit} words can still be summarized on this device.",
   tooShort: "Enter at least 10 words.",
   length: "Length",
   lengthLabel: "Length",

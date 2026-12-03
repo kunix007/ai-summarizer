@@ -1,6 +1,6 @@
 // Capability contracts and runners for the summarizer tools.
 import type { CapabilityContract, CapabilityRunner, CapabilityValue } from "./capability-runtime";
-import { extractiveSummary, formatSummary, type LengthId, type ShapeId } from "./summarize";
+import { extractiveSummary, formatSummary, textWithinFreeLimit, type LengthId, type ShapeId } from "./summarize";
 
 function textValue(value: CapabilityValue | undefined): string {
   return typeof value === "string" ? value : "";
@@ -114,33 +114,44 @@ export const capabilityContracts: CapabilityContract[] = [
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
   "extractive-summary": async (values) => {
-    const source = textValue(values.source);
+    const raw = textValue(values.source);
+    const source = textWithinFreeLimit(raw);
     const length = (textValue(values.length) || "medium") as LengthId;
     const shape = (textValue(values.shape) || "paragraph") as ShapeId;
     const result = extractiveSummary(source, length);
     if (!result.ok) {
-      const message =
-        result.reason === "too_short"
-          ? "Enter at least 10 words."
-          : result.reason === "over_limit"
-            ? "Free summaries stop at 1,200 words."
-            : "Paste text to summarize.";
+      const message = result.reason === "too_short" ? "Enter at least 10 words." : "Paste text to summarize.";
       return { status: "error", message, text: message };
     }
     return { status: "success", text: formatSummary(result.sentences, shape), message: "Extractive summary ready." };
   },
   "cloud-summary": async (values) => {
-    const plan = textValue(values["plan-state"]);
-    if (plan === "empty") {
-      return { status: "error", message: "No cloud generations left this month.", text: "No cloud generations left this month." };
-    }
     const source = textValue(values.source);
-    const length = (textValue(values.length) || "short") as LengthId;
-    const shape = (textValue(values.shape) || "paragraph") as ShapeId;
-    const result = extractiveSummary(source, length);
-    const text = result.ok ? formatSummary(result.sentences, shape) : source.trim();
-    if (!text) return { status: "error", message: "Paste text to summarize.", text: "Paste text to summarize." };
-    return { status: "success", text, message: "Cloud summary ready." };
+    const length = textValue(values.length) || "short";
+    const shape = textValue(values.shape) || "paragraph";
+    if (!source.trim()) return { status: "error", message: "Paste text to summarize.", text: "Paste text to summarize." };
+    let response: Response;
+    try {
+      response = await fetch("/api/summary", {
+        method: "POST",
+        headers: { "content-type": "application/json", "Idempotency-Key": `cloud-${Date.now()}` },
+        body: JSON.stringify({ source, length, shape }),
+      });
+    } catch {
+      return { status: "error", message: "Cloud summary could not be reached.", text: "Cloud summary could not be reached." };
+    }
+    const payload = (await response.json().catch(() => ({}))) as { summary?: string; detail?: string; error?: string };
+    if (response.status === 401) {
+      return { status: "error", message: "Sign in to use a cloud summary.", text: "Sign in to use a cloud summary." };
+    }
+    if (response.status === 503 && payload.error === "api_key_missing") {
+      return { status: "error", message: "Cloud summary is not connected yet.", text: "Cloud summary is not connected yet." };
+    }
+    if (!response.ok) {
+      const message = payload.detail || "Cloud summary could not be made.";
+      return { status: "error", message, text: message };
+    }
+    return { status: "success", text: payload.summary || "", message: "Cloud summary ready." };
   },
 };
 

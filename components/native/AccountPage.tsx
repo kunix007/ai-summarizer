@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { SignInControl } from "../site/SignInControl";
+import { AccountHistory } from "./AccountHistory";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
 
@@ -11,14 +13,15 @@ export function AccountPage({ content, config }: NativeRouteProps) {
         <div className="page account-page">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
-          <div className="account-board">
-            <p className="account-state" data-shipsite-plan="free">
-              Signed-out visitors keep the free extractive summary. A paid plan appears here after checkout.
-            </p>
+          <p className="account-signin">
+            <SignInControl className="btn btn-quiet" />
+          </p>
+          <AccountHistory />
+          <p>
             <Link className="btn btn-primary account-start" href="/">
               Summarize pasted text
             </Link>
-          </div>
+          </p>
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id} className="account-block">
               <h2>{section.title}</h2>

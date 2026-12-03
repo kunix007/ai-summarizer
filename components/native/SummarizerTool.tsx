@@ -8,9 +8,12 @@ import {
   FREE_WORD_LIMIT,
   markedPassage,
   MIN_WORDS,
+  textWithinFreeLimit,
   type LengthId,
   type ShapeId,
 } from "../../lib/summarize";
+import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
+import { CloudSummary } from "./CloudSummary";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 const extractive = capabilityContracts.find((item) => item.id === "extractive-summary");
@@ -30,6 +33,9 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
   const [copied, setCopied] = useState(false);
   const words = useMemo(() => countWords(source), [source]);
   const over = words > FREE_WORD_LIMIT;
+  const upgradeNote = over
+    ? formatMessage(ui.overLimit, { count: words, limit: FREE_WORD_LIMIT })
+    : "";
   const ready = words >= MIN_WORDS && !over;
   const working = status === "working";
   const marks = useMemo(
@@ -53,12 +59,23 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
     setProgress(0);
   }
 
+  async function onExample() {
+    setSource(EXAMPLE_PASSAGE);
+    setStatus("idle");
+    setMessage("");
+    setOutput("");
+    setCopied(false);
+    window.setTimeout(() => {
+      document.querySelector<HTMLButtonElement>("[data-tool-primary]")?.click();
+    }, 0);
+  }
+
   async function onPrimary() {
     if (working) return;
-    if (!ready) {
+    if (words < MIN_WORDS) {
       document.getElementById("source")?.focus();
       setStatus("error");
-      setMessage(words > 0 && words < MIN_WORDS ? ui.tooShort : over ? ui.overLimit : ui.pasteFirst);
+      setMessage(words > 0 ? ui.tooShort : ui.pasteFirst);
       return;
     }
     setStatus("working");
@@ -69,7 +86,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
     await new Promise((resolve) => window.setTimeout(resolve, 40));
     setProgress(62);
     const ran = await capabilityRunners["extractive-summary"](
-      { source, length, shape },
+      { source: textWithinFreeLimit(source), length, shape },
       { params: {} },
     );
     setProgress(100);
@@ -93,7 +110,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
   }
 
   const lengthLabel = (id: LengthId) => (id === "short" ? ui.short : id === "medium" ? ui.medium : ui.long);
-  const primaryLabel = working ? ui.scoring : ready ? ui.summarize : ui.pasteFirst;
+  const primaryLabel = working ? ui.scoring : words >= MIN_WORDS ? ui.summarize : words > 0 ? ui.tooShort : ui.pasteFirst;
 
   return (
     <section
@@ -168,13 +185,30 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
             data-tool-primary
             data-jtbd-action="run"
             data-task-reason={working ? "scoring" : ready ? "" : words > 0 ? "short" : "empty"}
+            disabled={working}
             aria-disabled={working ? true : undefined}
             onClick={() => void onPrimary()}
           >
             {primaryLabel}
           </button>
+          <button
+              type="button"
+              className="btn-quiet"
+              data-shipsite-example=""
+              onClick={() => void onExample()}
+            >
+              {ui.example}
+            </button>
+            <p className="example-credit" data-shipsite-example-credit="">
+              {EXAMPLE_CREDIT}
+            </p>
           </div>
           <p className="hint">{ui.freeHint}</p>
+          {upgradeNote ? (
+            <p className="note" role="status">
+              {upgradeNote}
+            </p>
+          ) : null}
           {working ? (
             <div className="working-note" role="status">
               <p className="stage-name">{ui.scoringStage}</p>
@@ -214,7 +248,10 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
                 ) : (
                   <p data-output="summary">{output}</p>
                 )}
-                <p className="quiet">{ui.mayMiss}</p>
+                <p className="quiet" data-diff="sentences-from-paste">{ui.mayMiss}</p>
+                {status === "success" ? (
+                  <p className="confirm" role="status">{ui.done}</p>
+                ) : null}
                 <div className="sheet-foot">
                   <button type="button" className="btn-copy" onClick={() => void onCopy()}>
                     {copied ? ui.copied : ui.copy}
@@ -230,6 +267,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               </>
             ) : null}
           </div>
+          <CloudSummary source={source} length={length} shape={shape} />
         </div>
       </div>
     </section>

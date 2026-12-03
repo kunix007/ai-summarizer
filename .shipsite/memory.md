@@ -11,10 +11,11 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-03 · Never disable Summarize or show the raw "{count} words. Free stops at {limit}." string when a paste is over 1,200 words. Shorten the first 1,200 words on the device, show the real count, and offer one upgrade. Never say  — why: QA and the real-path script blocked on the unfilled template and an early return. The PRD requires the free path to keep running, and the contract sells Plus at 8,000 and Studio at 15,000. (from run_63a064e2-c5b-infra-qa)
 
 ## Product decisions
-_(none yet)_
+- 2026-12-03 · Maker chose build: Make the built site match the approved plan and backend contract without changing the product or waiting on keys the owner has not added. Free extractive path: — why: The block is a build that never implemented the approved contract, not a wrong product. PRD and backend-contract already require: free path still summarizes the first 1,200 words; a cloud-summary surface that calls Gemini only when LLM_API_ (from run_63a064e2-c5b-infra-qa)
+- 2026-12-03 · Missing Google, payment, and LLM keys stay the owner's step. Do not drop cloud summary or replace it with the in-browser extract. While sign-in is not ready, paid plans show a disabled Sign-in coming soon control and com — why: Owner keys are unadded, but the launch block was a build that never implemented the backend contract. owner-accounts.md and backend-contract.md already define the honest not-connected states. (from run_63a064e2-c5b-infra-qa)
 
 ## Open issues
 _(none yet)_

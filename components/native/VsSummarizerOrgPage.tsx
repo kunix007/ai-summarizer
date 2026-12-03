@@ -52,13 +52,13 @@ export function VsSummarizerOrgPage({ content, config }: NativeRouteProps) {
                 </ol>
               ) : null}
               {section.table ? (
-                <div className="compare">
+                <div className="compare-wrap">
                   {section.table.lastCheckedAt ? (
                     <p className="checked">
                       Checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
                     </p>
                   ) : null}
-                  <table>
+                  <table className="compare">
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>
                       <tr>

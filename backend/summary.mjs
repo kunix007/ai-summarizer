@@ -1,0 +1,169 @@
+import { countWords, limitsFor, normalizeTier, periodActive } from "./plans.mjs";
+import { generateCloudSummary } from "./gemini.mjs";
+import { readSession } from "./auth.mjs";
+import { json, readJson } from "./http.mjs";
+
+const LENGTHS = new Set(["short", "medium", "long"]);
+const SHAPES = new Set(["paragraph", "points"]);
+
+async function sha256(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function newId() {
+  return `sum_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+}
+
+function rowToItem(row) {
+  return {
+    id: row.id,
+    summary: row.summary_text,
+    source: row.source_text,
+    length: row.length,
+    shape: row.shape,
+    created_at: row.created_at,
+    retain_until: row.retain_until,
+    words: row.word_count,
+  };
+}
+
+export async function handleSummary(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const session = await readSession(request, env);
+  if (!session) {
+    return json({ error: "sign_in_required", detail: "Sign in to use a cloud summary." }, 401);
+  }
+  const body = await readJson(request);
+  if (!body) return json({ error: "invalid_json", detail: "Send a JSON body." }, 400);
+  const source = typeof body.source === "string" ? body.source.trim() : "";
+  const length = typeof body.length === "string" ? body.length : "";
+  const shape = typeof body.shape === "string" ? body.shape : "";
+  const headerKey = request.headers.get("Idempotency-Key") || request.headers.get("idempotency-key") || "";
+  const bodyKey = typeof body.idempotency_key === "string" ? body.idempotency_key : "";
+  const idempotencyKey = (headerKey || bodyKey).trim().slice(0, 128);
+  if (!source || !LENGTHS.has(length) || !SHAPES.has(shape) || !idempotencyKey) {
+    return json(
+      { error: "invalid_request", detail: "Source, length, shape, and an idempotency key are required." },
+      400,
+    );
+  }
+  const tier = normalizeTier(session.plan);
+  const limits = limitsFor(tier);
+  if (!tier || !limits || !periodActive(session)) {
+    return json({ error: "plan_required", detail: "A paid plan is required for a cloud summary." }, 403);
+  }
+  const words = countWords(source);
+  if (words > limits.words) {
+    return json({ error: "word_limit_exceeded", detail: "This paste is over the plan word limit." }, 400);
+  }
+  if (!env.DB) return json({ error: "unavailable", detail: "History cannot be stored yet." }, 503);
+
+  const used = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM cloud_summaries
+     WHERE user_id = ? AND status = 'complete' AND created_at >= ? AND created_at < ?`,
+  )
+    .bind(session.id, session.period_start, session.period_end)
+    .first();
+  if (Number(used?.n || 0) >= limits.perPeriod) {
+    return json({ error: "allowance_exceeded", detail: "No cloud generations left this month." }, 403);
+  }
+
+  const bodyHash = await sha256(`${source}\n${length}\n${shape}`);
+  const prior = await env.DB.prepare(
+    `SELECT id, summary_text, length, shape, word_count, created_at, retain_until, status, body_hash
+     FROM cloud_summaries WHERE user_id = ? AND idempotency_key = ?`,
+  )
+    .bind(session.id, idempotencyKey)
+    .first();
+  if (prior) {
+    if (prior.body_hash !== bodyHash) {
+      return json(
+        { error: "idempotency_conflict", detail: "This key was already used for a different paste." },
+        409,
+      );
+    }
+    if (prior.status === "pending") {
+      return json({ error: "in_progress", detail: "This summary is already running." }, 409);
+    }
+    return json({
+      id: prior.id,
+      summary: prior.summary_text,
+      length: prior.length,
+      shape: prior.shape,
+      created_at: prior.created_at,
+      retain_until: prior.retain_until,
+      words: prior.word_count,
+      replayed: true,
+    });
+  }
+
+  const apiKey = String(env.LLM_API_KEY || "").trim();
+  if (!apiKey) {
+    return json({ error: "api_key_missing", detail: "LLM_API_KEY is not set" }, 503);
+  }
+
+  const id = newId();
+  const createdAt = new Date().toISOString();
+  const retainUntil = new Date(Date.now() + limits.historyHours * 3600 * 1000).toISOString();
+  await env.DB.prepare(
+    `INSERT INTO cloud_summaries
+      (id, user_id, idempotency_key, body_hash, source_text, summary_text, length, shape, word_count, plan_code, status, retain_until, created_at)
+     VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, ?, 'pending', ?, ?)`,
+  )
+    .bind(id, session.id, idempotencyKey, bodyHash, source.slice(0, 200000), length, shape, words, tier, retainUntil, createdAt)
+    .run();
+
+  let summary;
+  try {
+    summary = await generateCloudSummary({ apiKey, text: source, length, shape, env });
+  } catch (error) {
+    await env.DB.prepare("DELETE FROM cloud_summaries WHERE id = ? AND status = 'pending'").bind(id).run();
+    const code = error?.code === "provider_failed" ? "provider_failed" : "provider_failed";
+    return json({ error: code, detail: "The summary service did not return a summary." }, 502);
+  }
+
+  await env.DB.prepare("UPDATE cloud_summaries SET summary_text = ?, status = 'complete' WHERE id = ?")
+    .bind(summary, id)
+    .run();
+  return json({
+    id,
+    summary,
+    length,
+    shape,
+    created_at: createdAt,
+    retain_until: retainUntil,
+    words,
+  });
+}
+
+export async function handleHistory(request, env, id) {
+  const session = await readSession(request, env);
+  if (request.method === "GET" && !id) {
+    if (!session) return json({ error: "sign_in_required", detail: "Sign in to see saved summaries." }, 401);
+    if (!env.DB) return json({ items: [] });
+    const now = new Date().toISOString();
+    const rows = await env.DB.prepare(
+      `SELECT id, source_text, summary_text, length, shape, word_count, created_at, retain_until
+       FROM cloud_summaries
+       WHERE user_id = ? AND status = 'complete' AND retain_until > ?
+       ORDER BY created_at DESC
+       LIMIT 80`,
+    )
+      .bind(session.id, now)
+      .all();
+    return json({ items: (rows?.results || []).map(rowToItem) });
+  }
+  if (request.method === "DELETE" && id) {
+    if (!session) return json({ error: "sign_in_required", detail: "Sign in to delete a saved summary." }, 401);
+    if (!env.DB) return json({ error: "not_found", detail: "No saved summary with that id." }, 404);
+    const owned = await env.DB.prepare("SELECT id FROM cloud_summaries WHERE id = ? AND user_id = ?")
+      .bind(id, session.id)
+      .first();
+    if (!owned) return json({ error: "not_found", detail: "No saved summary with that id." }, 404);
+    await env.DB.prepare("DELETE FROM cloud_summaries WHERE id = ? AND user_id = ?").bind(id, session.id).run();
+    return json({ id, deleted: true });
+  }
+  return json({ error: "method_not_allowed" }, 405);
+}

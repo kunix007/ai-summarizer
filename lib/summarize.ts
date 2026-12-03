@@ -111,11 +111,17 @@ export type ExtractiveFail = { ok: false; reason: "too_short" | "over_limit" | "
 
 export type ExtractiveResult = ExtractiveOk | ExtractiveFail;
 
+/** First 1,200 words, so a longer paste still shortens on the device. */
+export function textWithinFreeLimit(text: string, limit = FREE_WORD_LIMIT): string {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= limit) return text.trim();
+  return words.slice(0, limit).join(" ");
+}
+
 export function extractiveSummary(text: string, length: LengthId): ExtractiveResult {
   const sourceWords = countWords(text);
   if (sourceWords < MIN_WORDS) return { ok: false, reason: "too_short" };
-  if (sourceWords > WORD_LIMIT) return { ok: false, reason: "over_limit" };
-  const scored = scoreSentences(text);
+  const scored = scoreSentences(textWithinFreeLimit(text));
   if (!scored.length) return { ok: false, reason: "empty" };
   const keep = keepCount(scored.length, length);
   const ranked = [...scored].sort((a, b) => b.score - a.score || a.index - b.index);

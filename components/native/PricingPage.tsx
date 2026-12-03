@@ -3,6 +3,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
+import { PlanBuy } from "./PlanBuy";
 import type { NativeRouteProps } from "./registry";
 
 const monthly = [
@@ -25,7 +26,7 @@ const monthly = [
     note: "Cancel anytime.",
     benefit: "A cleaner version of the same paste.",
     specs: ["Read back against the paste before you copy"],
-    cta: "Coming soon",
+    cta: "Get Plus",
     popular: true,
   },
   {
@@ -36,12 +37,23 @@ const monthly = [
     note: "Cancel anytime.",
     benefit: "Room for a busier month of the same job.",
     specs: ["Twice the monthly allowance of Plus"],
-    cta: "Coming soon",
+    cta: "Get Studio",
     popular: false,
   },
 ];
 
 const yearly = [
+  {
+    id: "free-yearly",
+    name: "Free",
+    price: "$0",
+    period: "",
+    note: "On this device. No account.",
+    benefit: "A short version of a long paste, without waiting for a server.",
+    specs: ["Up to 1,200 words", "Short, medium, or long", "Nothing saved"],
+    cta: "Summarize free",
+    popular: false,
+  },
   {
     id: "plus-yearly",
     name: "Plus",
@@ -51,7 +63,7 @@ const yearly = [
     save: "save 17%",
     benefit: "Pay for the year and skip two monthly bills.",
     specs: ["Forty generations each month, all year"],
-    cta: "Coming soon",
+    cta: "Get Plus",
     popular: true,
   },
   {
@@ -63,7 +75,7 @@ const yearly = [
     save: "save 17%",
     benefit: "A year of the larger allowance, paid once.",
     specs: ["Eighty generations each month, all year"],
-    cta: "Coming soon",
+    cta: "Get Studio",
     popular: false,
   },
 ];
@@ -89,11 +101,11 @@ function PlanCard(plan: (typeof monthly)[number] | (typeof yearly)[number]) {
         ))}
       </ul>
       {plan.cta === "Summarize free" ? (
-        <Link className="btn" href="/#summarizer">
+        <Link className="btn" href="/#summarizer" data-plan-cta="free">
           {plan.cta}
         </Link>
       ) : (
-        <p className="plan-wait">{plan.cta}</p>
+        <p className="plan-soon">Coming soon</p>
       )}
     </article>
   );
@@ -132,7 +144,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             ),
           )}
           {comparison && table ? (
-            <section id={comparison.id} className="compare" aria-labelledby="compare-heading">
+            <section id={comparison.id} className="compare-wrap" aria-labelledby="compare-heading">
               <h2 id="compare-heading">{comparison.title}</h2>
               {comparison.body ? <p>{renderCopy(comparison.body)}</p> : null}
               {checked ? (
@@ -140,7 +152,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                   Checked <time dateTime={checked}>{checked}</time>
                 </p>
               ) : null}
-              <table>
+              <table className="compare">
                 {table.caption ? <caption>{table.caption}</caption> : null}
                 <thead>
                   <tr>
