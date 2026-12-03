@@ -500,11 +500,21 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
   border: 2px solid var(--ink);
   border-radius: 6px;
   background: #fffdf6;
+  color: var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
   display: flex;
   flex-direction: column;
   gap: 10px;
   align-items: stretch;
+}
+.cloud-tool h2,
+.cloud-tool p,
+.cloud-tool label,
+.cloud-tool .cloud-lead,
+.cloud-tool .paste-label,
+.cloud-tool .word-count,
+.cloud-tool .cloud-note {
+  color: var(--ink);
 }
 .cloud-tool .btn-quiet {
   align-self: stretch;

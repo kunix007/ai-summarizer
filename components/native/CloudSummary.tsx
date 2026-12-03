@@ -107,7 +107,7 @@ export function CloudSummary() {
     >
       <h2 id="cloud-summary-heading">Cloud summary</h2>
       <p className="cloud-lead">
-        Plus accepts 8,000 words a paste. Studio accepts 15,000. A signed-in paid plan with runs left gets one cleaner summary.
+        A signed-in paid plan with runs left gets one cleaner summary. The paste is sent only after the plan is checked.
       </p>
       <label className="paste-label" htmlFor="cloud-source">
         {sourceInput?.label ?? "Paste text"}

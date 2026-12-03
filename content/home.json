@@ -100,7 +100,7 @@
       "items": [
         {
           "title": "1,200 words",
-          "body": "Free use stops at 1,200 words and still shortens that opening on this device. Plus accepts 8,000 words a paste. Studio accepts 15,000."
+          "body": "Free use shortens that opening on this device. A longer paste needs a paid plan, and the table below names each cap."
         },
         {
           "title": "English paste only",
@@ -127,7 +127,7 @@
         },
         {
           "title": "Plus monthly",
-          "body": "40 cloud generations a month. Each paste is capped at 8,000 words, and the result stays 30 days."
+          "body": "40 cloud generations a month. The Plus row of the table under these cards names the paste cap and how long that result stays."
         },
         {
           "title": "Plus yearly",
@@ -135,7 +135,7 @@
         },
         {
           "title": "Studio monthly",
-          "body": "80 cloud generations a month. Each paste is capped at 15,000 words, and the result stays 90 days."
+          "body": "80 cloud generations a month. The Studio row of the table under these cards names the paste cap and how long that result stays."
         },
         {
           "title": "Studio yearly",

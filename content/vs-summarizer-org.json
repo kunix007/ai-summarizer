@@ -80,15 +80,15 @@
     {
       "id": "history",
       "title": "History",
-      "body": "Their home page locks past summaries behind a paid plan and labels the feature History. Paid cloud summaries on this site are saved 30 days on Plus and 90 days on Studio. The free extract is not kept.",
+      "body": "Their home page locks past summaries behind a paid plan and labels the feature History. This site keeps a paid cloud summary and does not keep the free extract.",
       "items": [
         {
           "title": "What you can copy",
-          "body": "The summary on screen can be copied at once. Closing the tab ends the free result."
+          "body": "The summary on screen can be copied at once. A paid plan is what keeps a cloud result after you leave."
         },
         {
           "title": "What stays on this page",
-          "body": "A paid cloud summary is saved so you can copy it again: 30 days on Plus, 90 days on Studio. The free extract is not kept. The comparison records a reading from 2 December 2026."
+          "body": "Open Account while the plan is active to copy a saved cloud summary again. Closing the tab ends a free extract. The comparison records a reading from 2 December 2026."
         }
       ]
     },
