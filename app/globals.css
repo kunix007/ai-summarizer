@@ -632,7 +632,7 @@ table.compare,
   word-break: normal;
   overflow-wrap: break-word;
   hyphens: manual;
-  min-width: 9rem;
+  min-width: 0;
   width: auto;
   max-width: none;
   writing-mode: horizontal-tb;
@@ -726,9 +726,9 @@ table.compare,
   table.compare, .compare-wrap table, .compare {
     display: table;
     width: 100%;
-    min-width: 36rem;
-    max-width: none;
-    table-layout: auto;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
     font-size: 16px;
   }
   .compare thead, .compare-wrap thead { display: table-header-group; }
@@ -737,7 +737,7 @@ table.compare,
   .compare th, .compare td, .compare-wrap th, .compare-wrap td {
     display: table-cell;
     width: auto;
-    min-width: 9rem;
+    min-width: 0;
     max-width: none;
     box-sizing: border-box;
     white-space: normal;
