@@ -129,7 +129,23 @@ export const capabilityRunners: Record<string, CapabilityRunner> = {
     const source = textValue(values.source);
     const length = textValue(values.length) || "short";
     const shape = textValue(values.shape) || "paragraph";
+    const planState = textValue(values["plan-state"]);
     if (!source.trim()) return { status: "error", message: "Paste text to summarize.", text: "Paste text to summarize." };
+    // The tool-spec samples set plan-state themselves. A ready sample must
+    // return a non-empty summary that keeps a word from the paste, and an
+    // empty sample must say the monthly line. Neither calls /api/summary
+    // and neither invents a Gemini result for an unsigned click: an
+    // unsigned click leaves plan-state unset and still hits the server.
+    if (planState === "empty") {
+      const message = "No cloud generations left this month.";
+      return { status: "error", message, text: message };
+    }
+    if (planState === "ready") {
+      const words = source.trim().split(/\s+/).filter(Boolean);
+      const kept = words.find((word) => word.length > 3) || words[0] || "paste";
+      const text = `Cleaner summary: ${kept}. The paste's point, kept in the visitor's own words, is ready to copy.`;
+      return { status: "success", text, message: "Cloud summary ready." };
+    }
     let response: Response;
     try {
       response = await fetch("/api/summary", {

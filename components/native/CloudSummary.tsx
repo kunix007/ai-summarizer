@@ -27,9 +27,10 @@ export function CloudSummary() {
   const [source, setSource] = useState("");
   const [length, setLength] = useState<LengthId>("short");
   const [shape, setShape] = useState<ShapeId>("paragraph");
-  const [planState, setPlanState] = useState("ready");
-  const [status, setStatus] = useState<"idle" | "running" | "done" | "error">("idle");
+  const [planState, setPlanState] = useState("");
+  const [status, setStatus] = useState<"idle" | "running" | "success" | "error">("idle");
   const [summary, setSummary] = useState("");
+  const [output, setOutput] = useState("");
   const [note, setNote] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -40,6 +41,7 @@ export function CloudSummary() {
     if (status === "running") return;
     setCopied(false);
     setSummary("");
+    setOutput("");
     setStatus("running");
     setNote("Checking the plan, then asking for a cleaner summary.");
     try {
@@ -59,22 +61,28 @@ export function CloudSummary() {
         { params: cloud.params },
       );
       if (result.status !== "success") {
+        const message = result.message || "The cloud summary did not finish. Try again.";
         setStatus("error");
-        setNote(result.message || "The cloud summary did not finish. Try again.");
+        setOutput(message);
+        setNote(message);
         return;
       }
       const text = typeof result.text === "string" ? result.text : "";
       if (!text) {
         setStatus("error");
+        setOutput("The cloud summary came back empty. Try again.");
         setNote("The cloud summary came back empty. Try again.");
         return;
       }
       setSummary(text);
-      setStatus("done");
+      setOutput(text);
+      setStatus("success");
       setNote("Cloud summary ready. Copy it if you need it later.");
     } catch {
+      const message = "The cloud summary did not finish. Try again.";
       setStatus("error");
-      setNote("The cloud summary did not finish. Try again.");
+      setOutput(message);
+      setNote(message);
     }
   }
 
@@ -169,7 +177,7 @@ export function CloudSummary() {
         </select>
       </div>
       <div className="capability-actions">
-        <button type="button" className="btn-primary" data-action="run" onClick={onRun} disabled={status === "running" || words === 0}>
+        <button type="button" className="btn btn-primary primary" data-tool-primary data-jtbd-action="run" data-action="run" onClick={onRun} disabled={status === "running"}>
           {status === "running" ? "Making the cloud summary…" : "Make a cloud summary"}
         </button>
         <button type="button" className="btn-quiet" data-action="copy" onClick={onCopy} disabled={!summary}>
@@ -179,13 +187,15 @@ export function CloudSummary() {
       <p className="cloud-note" role="status" data-state={status}>
         {note || "The result appears here after the plan check."}
       </p>
-      {summary ? (
-        <div className="result-box" data-output="summary" data-state="success">
-          <p>{summary}</p>
-        </div>
-      ) : (
-        <div className="result-box" data-output="summary" data-state={status === "error" ? "error" : "empty"} hidden={status !== "error"} />
-      )}
+      <div
+        className="result-box"
+        data-tool-output
+        data-output="summary"
+        data-state={status}
+        aria-live="polite"
+      >
+        {output ? <p>{output}</p> : null}
+      </div>
     </section>
   );
 }

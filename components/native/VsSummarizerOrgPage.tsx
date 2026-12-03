@@ -13,19 +13,19 @@ export function VsSummarizerOrgPage({ content, config }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
           {content.ctas?.length ? (
-            <p className="page-actions">
+            <div className="page-actions">
               {content.ctas.map((cta) =>
                 cta.primary ? (
                   <Link key={cta.href} href={cta.href} className="btn btn-primary">
                     {cta.label}
                   </Link>
                 ) : (
-                  <Link key={cta.href} href={cta.href} className="text-link">
+                  <Link key={cta.href} href={cta.href} className="btn btn-quiet">
                     {cta.label}
                   </Link>
                 ),
               )}
-            </p>
+            </div>
           ) : null}
           {sections.map((section) => (
             <section key={section.id} id={section.id}>

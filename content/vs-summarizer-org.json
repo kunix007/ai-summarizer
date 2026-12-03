@@ -80,7 +80,7 @@
     {
       "id": "history",
       "title": "History",
-      "body": "Their home page locks past summaries behind a paid plan and labels the feature History. This site does not keep a history of pastes.",
+      "body": "Their home page locks past summaries behind a paid plan and labels the feature History. Paid cloud summaries on this site are saved 30 days on Plus and 90 days on Studio. The free extract is not kept.",
       "items": [
         {
           "title": "What you can copy",
@@ -88,7 +88,7 @@
         },
         {
           "title": "What stays on this page",
-          "body": "The comparison records a reading from 2 December 2026. It is not a saved library of your pastes."
+          "body": "A paid cloud summary is saved so you can copy it again: 30 days on Plus, 90 days on Studio. The free extract is not kept. The comparison records a reading from 2 December 2026."
         }
       ]
     },

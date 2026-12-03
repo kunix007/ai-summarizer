@@ -425,6 +425,33 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
 .btn-quiet:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .tool-actions { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.page-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin: 0 0 28px;
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.page-actions .btn,
+.page-actions .text-link {
+  position: static;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  white-space: normal;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  inset: auto;
+  transform: none;
+}
 .hint { color: var(--secondary); margin: 8px 0 0; }
 .progress {
   height: 8px;
@@ -749,14 +776,39 @@ table.compare,
 @media (max-width: 800px) {
   h1 { font-size: 32px; }
   .plan-row { grid-template-columns: 1fr; }
-  .compare-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  html, body { overflow-x: clip; max-width: 100%; }
+  .page { overflow-x: clip; max-width: 100%; box-sizing: border-box; }
+  .site-header, .site-header .bar { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .page-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .page-actions .btn,
+  .page-actions .text-link {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    white-space: normal;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+  }
+  .compare-page { overflow-x: clip; }
+  .compare-wrap { overflow-x: visible; max-width: 100%; }
   table.compare, .compare-wrap table, .compare {
     display: table;
     width: 100%;
     min-width: 0;
     max-width: 100%;
     table-layout: fixed;
-    font-size: 16px;
+    font-size: 15px;
   }
   .compare thead, .compare-wrap thead { display: table-header-group; }
   .compare tbody, .compare-wrap tbody { display: table-row-group; }
@@ -768,8 +820,8 @@ table.compare,
     max-width: none;
     box-sizing: border-box;
     white-space: normal;
-    word-break: normal;
-    overflow-wrap: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
     hyphens: manual;
     writing-mode: horizontal-tb;
     text-orientation: mixed;

@@ -65,7 +65,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
     setOutput("");
     setCopied(false);
     window.setTimeout(() => {
-      document.querySelector<HTMLButtonElement>("[data-tool-primary]")?.click();
+      document.querySelector<HTMLButtonElement>("#summarizer [data-tool-primary]")?.click();
     }, 0);
   }
 
