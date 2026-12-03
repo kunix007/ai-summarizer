@@ -165,7 +165,7 @@ async function handleContact(request, env) {
     return json({ error: "invalid", message: "Enter an email and a message." }, 400);
   }
   if (!env.DB) return json({ error: "unavailable", message: "Messages cannot be stored yet." }, 503);
-  await env.DB.prepare("INSERT INTO shipsite_contact (email, message, page_url) VALUES (?, ?, ?)").bind(email, message.slice(0, 4000), body?.page_url ?? null).run();
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (email, message, page_url) VALUES (?, ?, ?)").bind(email, message.slice(0, 4000), body?.page_url ?? null).run();
   return json({ ok: true, stored: true });
 }
 

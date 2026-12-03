@@ -76,7 +76,8 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
   z-index: 4;
 }
 
-.header-bar {
+.header-bar,
+.bar {
   display: flex;
   align-items: center;
   gap: 20px;
@@ -243,7 +244,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
   opacity: 1;
   cursor: pointer;
   background: #e6b325;
-  color: #6b5a28;
+  color: #1c2433;
   border-color: #e6b325;
 }
 .desk .btn:disabled,
@@ -257,7 +258,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 .desk .btn:disabled:hover,
 .desk .btn[aria-disabled="true"]:hover,
 .desk .btn-primary:disabled:hover,
-.desk .btn-primary[aria-disabled="true"]:hover { background: #e6b325; color: #6b5a28; }
+.desk .btn-primary[aria-disabled="true"]:hover { background: #e6b325; color: #1c2433; }
 .desk .hint { color: var(--secondary); margin: 8px 0 0; font-size: 15px; }
 .desk .working-note { margin-top: 10px; }
 .desk .stage-name { margin: 0 0 6px; font-weight: 700; }
@@ -465,7 +466,12 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
 html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-.reading { max-width: 72ch; margin-inline: auto; padding-block: 8px 48px; }
+.reading {
+  max-width: 72ch;
+  margin-inline: 0;
+  padding-inline: clamp(16px, 4vw, 32px);
+  padding-block: 8px 48px;
+}
 .reading section { margin-top: var(--space-section); }
 .reading h2 { margin-bottom: 10px; }
 .reading p { margin: 0 0 12px; }
@@ -473,6 +479,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .reading li { margin: 0 0 8px; }
 
 .site-footer { padding: 40px 0 28px; background: #161d2b; }
+.footer-heading { margin: 0 0 8px; font-weight: 700; color: var(--text); font-size: 17px; }
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -485,11 +492,82 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .footer-note { margin-top: 24px; color: var(--secondary); font-size: 15px; }
 .footer-note p { margin: 0 0 8px; font-size: 15px; }
 
+.about-lead { max-width: 68ch; }
+.about-split { display: grid; grid-template-columns: minmax(0, 72ch) minmax(180px, 240px); gap: 32px; align-items: start; }
+.about-aside { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--surface); border-radius: 8px; }
+.about-aside a { color: var(--yellow); min-height: 44px; display: flex; align-items: center; }
+.aside-label { color: var(--muted); margin: 0; }
+.account-board { background: var(--surface); border-radius: 8px; padding: 20px; margin: 16px 0 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.account-state { margin: 0; max-width: 62ch; }
+.account-start { width: auto; min-width: 200px; }
+.account-block, .how-block, .vs-block { margin-top: 28px; max-width: 72ch; }
+.how-lead { max-width: 68ch; }
+.how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
+.how-return { margin-top: 36px; }
+.how-return a { color: var(--yellow); min-height: 44px; display: inline-flex; align-items: center; }
+.legal-grid { display: grid; gap: 8px 32px; }
+.legal-page section, .refunds-page section { max-width: 72ch; margin-top: 20px; }
+.terms-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 20px; max-width: 72ch; }
+.terms-n { color: var(--yellow); font-variant-numeric: tabular-nums; }
+.refund-ask { margin: 16px 0 8px; }
+.refund-ask .btn { width: auto; min-width: 200px; }
+.faq { max-width: 72ch; margin-top: 36px; }
+.faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .prose-page { padding: 28px 0 64px; }
 .prose-page h1 { margin-bottom: 12px; }
 
+.billing-toggle {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 16px 0 20px;
+  min-height: 44px;
+}
+.billing-toggle label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.plan-card {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-card h2 { margin: 0; font-size: 22px; }
+.plan-feel { margin: 0; font-size: 17px; }
+.plan-price { margin: 4px 0; font-size: 36px; font-weight: 700; line-height: 1.1; }
+.plan-price span { font-size: 16px; font-weight: 500; }
+.plan-card ul { margin: 0; padding-left: 1.1em; }
+.plan-card li { margin: 0 0 6px; }
+.plan-card .btn { margin-top: auto; align-self: flex-start; }
+.compare { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.compare th, .compare td { text-align: left; padding: 10px 8px; vertical-align: top; }
+.compare { width: 100%; border-collapse: collapse; }
+.compare caption { text-align: left; margin-bottom: 8px; }
+.compare th,
+.compare td { text-align: left; padding: 10px 12px; vertical-align: top; }
+.compare th { font-weight: 700; }
+.compare tbody tr { border-top: 1px solid var(--line); }
+.plan-row.is-off { display: none; }
+.compare tr:nth-child(even) { background: var(--surface); }
+.faq-list { margin: 0; }
+.faq-list dt { font-weight: 700; margin-top: 16px; }
+.faq-list dd { margin: 6px 0 0; }
+
 @media (max-width: 800px) {
   h1 { font-size: 32px; }
+  .plan-row { grid-template-columns: 1fr; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; min-width: 0; }
+  .compare tr { padding: 8px 0; }
   .header-nav, .sign-in { display: none; }
   .phone-menu { display: block; }
   .phone-menu summary {
@@ -518,6 +596,10 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
   .desk .work { grid-template-columns: 1fr; }
   .desk textarea { min-height: 120px; }
   .footer-grid { grid-template-columns: 1fr; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; min-width: 0; }
+  .compare tr { padding: 8px 0; }
+  .compare td::before { content: attr(data-label); display: block; font-weight: 700; }
 }
 
 @media (prefers-reduced-motion: reduce) {

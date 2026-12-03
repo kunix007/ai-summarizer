@@ -71,7 +71,10 @@ export function scoreSentences(text: string): Sentence[] {
     const unique = new Set(sentence.words);
     let sum = 0;
     for (const word of unique) sum += frequency.get(word) ?? 0;
-    sentence.score = sum / Math.sqrt(sentence.words.length);
+    // A small lead bonus keeps the opening claim when scores are close.
+    // A later sentence still wins when its content words are clearly stronger.
+    const lead = sentence.index === 0 ? 0.55 : 0;
+    sentence.score = sum / Math.sqrt(sentence.words.length) + lead;
   }
   return sentences;
 }

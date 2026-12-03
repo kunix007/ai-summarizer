@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS shipsite_contact (
+CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT NOT NULL,
   message TEXT NOT NULL,

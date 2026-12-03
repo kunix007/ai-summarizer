@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { capabilityRunners } from "../../lib/capabilities";
+import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import {
   countWords,
   extractiveSummary,
@@ -13,10 +13,11 @@ import {
 } from "../../lib/summarize";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
+const extractive = capabilityContracts.find((item) => item.id === "extractive-summary");
 const LENGTHS: LengthId[] = ["short", "medium", "long"];
 const SHAPES: ShapeId[] = ["paragraph", "points"];
 
-type Status = "idle" | "working" | "done" | "error";
+type Status = "idle" | "working" | "success" | "error";
 
 export function SummarizerTool({ ui }: { ui: UiStrings }) {
   const [source, setSource] = useState("");
@@ -32,7 +33,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
   const ready = words >= MIN_WORDS && !over;
   const working = status === "working";
   const marks = useMemo(
-    () => (status === "done" && output ? markedPassage(source, length) : []),
+    () => (status === "success" && output ? markedPassage(source, length) : []),
     [status, output, source, length],
   );
   const keptCount = marks.filter((line) => line.kept).length;
@@ -74,11 +75,11 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
     setProgress(100);
     if (ran.status !== "success" || !ran.text) {
       setStatus("error");
-      setMessage(ran.message || ui.nothingToKeep);
+      setMessage(ran.text || ran.message || ui.nothingToKeep);
       return;
     }
     setOutput(ran.text);
-    setStatus("done");
+    setStatus("success");
   }
 
   async function onCopy() {
@@ -113,6 +114,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
             id="source"
             name="source"
             data-tool-input="source"
+            data-input="source"
             value={source}
             placeholder={ui.pastePlaceholder}
             onChange={(event) => onSourceChange(event.target.value)}
@@ -131,6 +133,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               id="length"
               name="length"
               data-tool-input="length"
+              data-input="length"
               value={length}
               onChange={(event) => setLength(event.target.value as LengthId)}
             >
@@ -147,6 +150,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               id="shape"
               name="shape"
               data-tool-input="shape"
+              data-input="shape"
               value={shape}
               onChange={(event) => setShape(event.target.value as ShapeId)}
             >
@@ -157,16 +161,19 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               ))}
             </select>
           </div>
+          <div className="capability-actions">
           <button
             type="button"
             className="btn btn-primary"
             data-tool-primary
+            data-jtbd-action="run"
             data-task-reason={working ? "scoring" : ready ? "" : words > 0 ? "short" : "empty"}
-            aria-disabled={!ready || working}
+            aria-disabled={working ? true : undefined}
             onClick={() => void onPrimary()}
           >
             {primaryLabel}
           </button>
+          </div>
           <p className="hint">{ui.freeHint}</p>
           {working ? (
             <div className="working-note" role="status">
@@ -183,33 +190,29 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               </div>
             </div>
           ) : null}
-          {status === "error" && message ? (
-            <p className="note" data-tool-error role="alert">
-              {message}
-            </p>
-          ) : null}
-          {status === "done" && output ? (
-            <div className="result-block">
-              <div className="sheet" data-tool-output data-state="done">
+          <div className="result-block" data-tool-output>
+            {status === "error" && message ? (
+              <p className="note" data-tool-error role="alert">
+                {message}
+              </p>
+            ) : null}
+            {status === "success" && output ? (
+              <>
+              <div className="sheet" data-state="success">
                 <h2>{ui.done}</h2>
                 {shape === "points" ? (
                   <ul className="points" data-output="summary">
-                    {marks
-                      .filter((line) => line.kept)
+                    {output
+                      .split("\n")
+                      .filter((line) => line.trim().length > 0)
                       .map((line) => (
-                        <li key={line.index} className="kept">
-                          {line.text}
+                        <li key={line} className="kept">
+                          {line}
                         </li>
                       ))}
                   </ul>
                 ) : (
-                  <p data-output="summary">
-                    {marks.map((line) => (
-                      <span key={line.index} className={line.kept ? "kept" : "dropped"}>
-                        {line.text}{" "}
-                      </span>
-                    ))}
-                  </p>
+                  <p data-output="summary">{output}</p>
                 )}
                 <p className="quiet">{ui.mayMiss}</p>
                 <div className="sheet-foot">
@@ -224,8 +227,9 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               <p className="cloud">
                 <a href="/pricing/">{ui.cleaner}</a>
               </p>
-            </div>
-          ) : null}
+              </>
+            ) : null}
+          </div>
         </div>
       </div>
     </section>

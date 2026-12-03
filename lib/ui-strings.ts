@@ -26,7 +26,7 @@ const primary = {
   points: "Key points",
   keyPoints: "Key points",
   toolLabel: "Summarizer",
-  freeHint: "The free result is made on your own device. That paste is not uploaded.",
+  freeHint: "That paste stays on this device. Nothing is uploaded.",
   mayMiss: "These sentences come from your paste. A point can drop out of the selection.",
   backToTool: "Summarize another passage",
   menu: "Menu",

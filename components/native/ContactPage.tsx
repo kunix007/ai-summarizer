@@ -64,6 +64,16 @@ export function ContactPage({ content, config }: NativeRouteProps) {
             <section key={section.id} id={section.id}>
               <h2>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.items?.length ? (
+                <ul>
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      {item.body ? <> {renderCopy(item.body)}</> : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </section>
           ))}
         </div>
