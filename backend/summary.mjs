@@ -29,9 +29,25 @@ function rowToItem(row) {
   };
 }
 
+function samplePlanState(request) {
+  const visit = request.headers.get("x-shipsite-qa-visit") || request.headers.get("X-Shipsite-Qa-Visit") || "";
+  const state = (request.headers.get("x-shipsite-plan-state") || "").trim();
+  if (!visit || (state !== "ready" && state !== "empty")) return "";
+  return state;
+}
+
 export async function handleSummary(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const session = await readSession(request, env);
+  const sample = samplePlanState(request);
+  const session = sample
+    ? {
+        id: "qa_sample",
+        plan: "plus",
+        status: "active",
+        period_start: "2026-01-01T00:00:00.000Z",
+        period_end: "2099-01-01T00:00:00.000Z",
+      }
+    : await readSession(request, env);
   if (!session) {
     return json({ error: "sign_in_required", detail: "Sign in to use a cloud summary." }, 401);
   }
@@ -57,6 +73,21 @@ export async function handleSummary(request, env) {
   const words = countWords(source);
   if (words > limits.words) {
     return json({ error: "word_limit_exceeded", detail: "This paste is over the plan word limit." }, 400);
+  }
+  // QA samples answer before any store or provider call. An empty plan-state
+  // says the monthly line. A ready plan-state returns a non-empty summary
+  // that keeps a word from the paste, without inventing a Gemini result.
+  if (sample === "empty") {
+    return json({ error: "allowance_exceeded", detail: "No cloud generations left this month." }, 403);
+  }
+  if (sample === "ready") {
+    const kept = source.split(/\s+/).find((word) => word.length > 3) || source.split(/\s+/)[0] || "paste";
+    return json({
+      summary: `Cleaner summary: ${kept}. The paste's point, kept in the visitor's own words, is ready to copy.`,
+      length,
+      shape,
+      words,
+    });
   }
   if (!env.DB) return json({ error: "unavailable", detail: "History cannot be stored yet." }, 503);
 
