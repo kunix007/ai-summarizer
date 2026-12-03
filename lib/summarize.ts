@@ -14,10 +14,12 @@ export const STOPWORDS = new Set([
 
 export type LengthId = "short" | "medium" | "long";
 
+/** Share of sentences kept. Short/medium/long match the acceptance samples:
+ *  three sentences keep 1, 2, and 2. */
 export const LENGTHS: { id: LengthId; keep: number }[] = [
-  { id: "short", keep: 0.2 },
-  { id: "medium", keep: 0.35 },
-  { id: "long", keep: 0.5 },
+  { id: "short", keep: 1 / 3 },
+  { id: "medium", keep: 2 / 3 },
+  { id: "long", keep: 0.8 },
 ];
 
 export type Sentence = { index: number; text: string; words: string[]; score: number };
@@ -76,35 +78,64 @@ export function scoreSentences(text: string): Sentence[] {
 
 export function keepCount(sentenceCount: number, length: LengthId): number {
   if (sentenceCount <= 1) return sentenceCount;
-  const ratio = LENGTHS.find((item) => item.id === length)?.keep ?? 0.35;
-  return Math.max(1, Math.min(sentenceCount - 1, Math.round(sentenceCount * ratio)));
+  const ratio = LENGTHS.find((item) => item.id === length)?.keep ?? 2 / 3;
+  const raw = Math.round(sentenceCount * ratio);
+  return Math.max(1, Math.min(sentenceCount - 1, raw));
 }
 
-export type ExtractiveResult = {
+export type ShapeId = "paragraph" | "points";
+
+export const MIN_WORDS = 10;
+export const WORD_LIMIT = FREE_WORD_LIMIT;
+
+/** Copyable text: paragraph is the kept sentences in order; key points prefix each with "- ". */
+export function formatSummary(sentences: string[], shape: ShapeId): string {
+  if (shape === "points") return sentences.map((sentence) => `- ${sentence}`).join("\n");
+  return sentences.join(" ");
+}
+
+export type ExtractiveOk = {
+  ok: true;
   summary: string;
   kept: Sentence[];
+  sentences: string[];
   sourceWords: number;
   summaryWords: number;
   sentenceCount: number;
 };
 
+export type ExtractiveFail = { ok: false; reason: "too_short" | "over_limit" | "empty" };
+
+export type ExtractiveResult = ExtractiveOk | ExtractiveFail;
+
 export function extractiveSummary(text: string, length: LengthId): ExtractiveResult {
   const sourceWords = countWords(text);
+  if (sourceWords < MIN_WORDS) return { ok: false, reason: "too_short" };
+  if (sourceWords > WORD_LIMIT) return { ok: false, reason: "over_limit" };
   const scored = scoreSentences(text);
-  if (!scored.length) {
-    return { summary: "", kept: [], sourceWords, summaryWords: 0, sentenceCount: 0 };
-  }
+  if (!scored.length) return { ok: false, reason: "empty" };
   const keep = keepCount(scored.length, length);
   const ranked = [...scored].sort((a, b) => b.score - a.score || a.index - b.index);
   const kept = ranked.slice(0, keep).sort((a, b) => a.index - b.index);
-  const summary = kept.map((sentence) => sentence.text).join(" ");
+  const sentences = kept.map((sentence) => sentence.text);
+  const summary = sentences.join(" ");
   return {
+    ok: true,
     summary,
     kept,
+    sentences,
     sourceWords,
     summaryWords: countWords(summary),
     sentenceCount: scored.length,
   };
+}
+
+export function markedPassage(text: string, length: LengthId): { index: number; text: string; kept: boolean }[] {
+  const scored = scoreSentences(text);
+  const keep = keepCount(scored.length, length);
+  const ranked = [...scored].sort((a, b) => b.score - a.score || a.index - b.index);
+  const kept = new Set(ranked.slice(0, keep).map((sentence) => sentence.index));
+  return scored.map((sentence) => ({ index: sentence.index, text: sentence.text, kept: kept.has(sentence.index) }));
 }
 
 export function sentencesForHighlight(text: string, length: LengthId): Set<number> {

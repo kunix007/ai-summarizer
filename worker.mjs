@@ -1,156 +1,234 @@
-// CSP script-src (CSP_SCRIPT_SRC wrangler var):
-//   unset / anything else -> no script-src of either kind (the default). The
-//                            enforced header still carries base-uri,
-//                            object-src, frame-src, frame-ancestors and
-//                            form-action on every response.
-//   "enforce"             -> script-src joins the enforced header, by an
-//                            explicit per-site decision.
-// The default used to be Content-Security-Policy-Report-Only with no report
-// endpoint: it enforced nothing, reported nowhere, and every browser logged a
-// console error about it on every page, which the QA tester reported as the
-// site's defect (Mashup Creator run_0a7bd2d5-2e9-infra-qa, 2026-11-14).
-// Enforcing by default is not safe yet: the sites' ad and analytics tags load
-// scripts the allowlist cannot foresee, and a blocked script is a broken tool
-// or lost revenue that nothing on the page reports.
-// The enforce allowlist comes from dist/__shipsite/csp.json (written by the
-// postbuild generate-csp-manifest.mjs): per-route sha256 hashes for inline
-// scripts plus the sanctioned external script hosts, with 'wasm-unsafe-eval'
-// and blob: for the in-browser tools (WebAssembly decoders, blob-URL workers
-// and audio worklets). A missing manifest or an unmapped route fails open: no
-// script-src is sent for that response, with a console note so the gap is
-// observable.
-const cspManifestCache = new WeakMap();
+/**
+ * AI Summarizer Worker. Serves the static export and the site's own /api routes.
+ * Sales and Google sign-in stay off until the owner connects those accounts.
+ */
 
-function loadCspManifest(env, requestUrl) {
-  let cached = cspManifestCache.get(env.ASSETS);
-  if (!cached) {
-    cached = env.ASSETS.fetch(new URL("/__shipsite/csp.json", requestUrl))
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`status_${response.status}`);
-        const manifest = await response.json();
-        if (!manifest || typeof manifest !== "object" || typeof manifest.routes !== "object" || manifest.routes === null) {
-          throw new Error("malformed_manifest");
-        }
-        return manifest;
-      })
-      .catch((error) => {
-        console.warn(`csp-manifest-unavailable: withholding script-src (fail-open): ${error?.message ?? error}`);
-        return null;
-      });
-    cspManifestCache.set(env.ASSETS, cached);
-  }
-  return cached;
+const PRODUCTION_HOSTS = new Set(
+  (process.env.NEXT_PUBLIC_SITE_URL || "")
+    .replace(/^https?:\/\//, "")
+    .replace(/\/$/, "")
+    .split(",")
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean),
+);
+
+function isLocalHost(hostname) {
+  return (
+    hostname === "localhost" ||
+    hostname.endsWith(".localhost") ||
+    /^\d+\.\d+\.\d+\.\d+$/.test(hostname) ||
+    hostname.includes(":")
+  );
 }
 
-// Request pathname -> manifest route key. Must stay behavior-identical to
-// routeKeyForDistPath in scripts/generate-csp-manifest.mjs.
-export function cspRouteKey(pathname) {
-  let path = pathname;
-  if (path.endsWith("/index.html")) path = path.slice(0, -"/index.html".length);
-  else if (path.endsWith(".html")) path = path.slice(0, -".html".length);
-  while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
-  return path === "" ? "/" : path;
-}
-
-// huggingface.co answers a model download whose Referer is a *.workers.dev
-// page with a 404 and no CORS header, while the same request with no Referer,
-// or with a custom-domain or pages.dev Referer, gets its CDN redirect and
-// Access-Control-Allow-Origin (measured 2026-11-17). Under
-// strict-origin-when-cross-origin every preview's on-device model failed to
-// load and the tool fell back silently (Mashup Creator HTDemucs). A page on
-// workers.dev (previews, dev Workers, a site with no domain yet) therefore
-// sends no Referer off its own origin; a site on its own domain keeps the
-// default policy, so ad networks, partners' referral reports and API keys
-// restricted by referrer still see where the visitor came from. Must stay
-// behavior-identical to referrerPolicyFor in worker.backend.mjs.
-export function referrerPolicyFor(requestUrl) {
-  let host = "";
-  try { host = new URL(requestUrl).hostname.toLowerCase(); } catch { /* unparsable: strictest */ return "same-origin"; }
-  return host === "workers.dev" || host.endsWith(".workers.dev") ? "same-origin" : "strict-origin-when-cross-origin";
-}
-
-// Search hygiene the asset layer leaves out (claude-seo audit of Beat Maker,
-// 2026-11-18). Must stay behavior-identical to the same functions in
-// worker.backend.mjs.
-// - A visitor or crawler on plain http is sent to https once, permanently.
-//   HSTS only works after a first https visit, and http answered 200, so
-//   every page also existed at a second, insecure URL. Local hosts
-//   (wrangler dev, the local stack) keep http.
-export function httpsRedirectFor(requestUrl) {
-  let url;
-  try { url = new URL(requestUrl); } catch { return null; }
-  if (url.protocol !== "http:") return null;
-  const host = url.hostname.toLowerCase();
-  if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+function httpsRedirect(request) {
+  const url = new URL(request.url);
+  if (url.protocol === "https:" || isLocalHost(url.hostname)) return null;
   url.protocol = "https:";
-  return url.toString();
+  const status = request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+  return Response.redirect(url.toString(), status);
 }
 
-// - A page or crawler request is moved with 301. Any other method (a
-//   webhook or form POST sent to http) gets 308, because a 301 lets the
-//   client resend it as a GET without its body.
-export function httpsRedirectStatus(method) {
-  return method === "GET" || method === "HEAD" ? 301 : 308;
+function slashRedirect(request) {
+  const url = new URL(request.url);
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_next/")) return null;
+  if (url.pathname.endsWith("/") || url.pathname.includes(".")) return null;
+  url.pathname = `${url.pathname}/`;
+  return Response.redirect(url.toString(), 308);
 }
 
-// - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
-//   307, which says "temporary"; the slash URL is the canonical one for
-//   good, so the redirect says so (308 keeps the method like 307 does).
-export function permanentRedirectStatus(status) {
-  return status === 307 ? 308 : status;
+function securityHeaders(response, request) {
+  const headers = new Headers(response.headers);
+  const url = new URL(request.url);
+  const preview = !PRODUCTION_HOSTS.has(url.hostname);
+  if (url.protocol === "https:") {
+    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    headers.set("X-Content-Type-Options", "nosniff");
+    if (!preview) {
+      headers.set("X-Frame-Options", "DENY");
+      headers.set("Content-Security-Policy", "frame-ancestors 'none'");
+    }
+  }
+  if (url.pathname.startsWith("/_next/static/")) {
+    headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  }
+  if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-// - Next's hashed build output (/_next/static/), and the platform files
-//   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
-//   change under their name, yet they were served max-age=0, so every page
-//   view re-checked every script and stylesheet. Hashed files are cached for
-//   a year, on a 304 too, since a revalidation answer replaces the cached
-//   headers.
-export function cacheControlFor(pathname, status) {
-  return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+function sessionId(request) {
+  const cookie = request.headers.get("cookie") || "";
+  const match = cookie.match(/(?:^|;\s*)sid=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+async function readJson(request) {
+  try {
+    return await request.json();
+  } catch {
+    return null;
+  }
+}
+
+function splitSentences(text) {
+  return text
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0);
+}
+
+function scoreSentence(sentence, index, total) {
+  const words = sentence.toLowerCase().match(/[a-z0-9']+/g) || [];
+  const unique = new Set(words.filter((word) => word.length > 3)).size;
+  const position = index === 0 || index === total - 1 ? 2 : 1;
+  return unique * position + Math.min(words.length, 24);
+}
+
+function extractSummary(source, length) {
+  const sentences = splitSentences(source);
+  const words = (source.match(/[A-Za-z0-9']+/g) || []).length;
+  if (words < 10) {
+    return { error: "too_short", message: "Enter at least 10 words." };
+  }
+  const keepRatio = length === "short" ? 0.34 : length === "long" ? 0.7 : 0.5;
+  const keep = Math.max(1, Math.min(sentences.length, Math.round(sentences.length * keepRatio)));
+  const ranked = sentences
+    .map((sentence, index) => ({ sentence, index, score: scoreSentence(sentence, index, sentences.length) }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, keep)
+    .sort((a, b) => a.index - b.index);
+  return { sentences: ranked.map((row) => row.sentence), words };
+}
+
+async function handleSummary(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const source = typeof body?.source === "string" ? body.source : "";
+  const length = body?.length === "short" || body?.length === "long" ? body.length : "medium";
+  const shape = body?.shape === "points" ? "points" : "paragraph";
+  const result = extractSummary(source, length);
+  if (result.error) return json({ error: result.error, message: result.message }, 400);
+  const text = shape === "points" ? result.sentences.map((line) => `- ${line}`).join("\n") : result.sentences.join(" ");
+  const id = crypto.randomUUID();
+  if (env.DB) {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_summaries (id, session_id, source_excerpt, summary, length, shape) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+      .bind(id, sessionId(request), source.slice(0, 280), text, length, shape)
+      .run();
+  }
+  return json({ id, status: "success", text, sentences: result.sentences, words: result.words, length, shape });
+}
+
+async function handleHistory(request, env, id) {
+  if (!env.DB) return json({ items: [] });
+  const sid = sessionId(request);
+  if (request.method === "DELETE" && id) {
+    await env.DB.prepare("DELETE FROM shipsite_summaries WHERE id = ? AND (session_id IS NULL OR session_id = ?)").bind(id, sid).run();
+    return json({ ok: true });
+  }
+  if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+  const rows = sid
+    ? await env.DB.prepare("SELECT id, summary, length, shape, created_at FROM shipsite_summaries WHERE session_id = ? ORDER BY created_at DESC LIMIT 40").bind(sid).all()
+    : { results: [] };
+  return json({ items: rows.results ?? [] });
+}
+
+function plans() {
+  return {
+    public_sales: false,
+    sign_in_ready: false,
+    plans: [
+      { id: "free", name: "Free", price_usd: 0, period: null, words: 1200, cloud: false },
+      { id: "plus", name: "Plus", price_usd: 7, period: "month", words: 8000, cloud: true, status: "coming_soon" },
+      { id: "studio", name: "Studio", price_usd: 12, period: "month", words: 8000, cloud: true, status: "coming_soon" },
+    ],
+  };
+}
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2) {
+    return json({ error: "invalid", message: "Enter an email and a message." }, 400);
+  }
+  if (!env.DB) return json({ error: "unavailable", message: "Messages cannot be stored yet." }, 503);
+  await env.DB.prepare("INSERT INTO shipsite_contact (email, message, page_url) VALUES (?, ?, ?)").bind(email, message.slice(0, 4000), body?.page_url ?? null).run();
+  return json({ ok: true, stored: true });
+}
+
+async function handleEvent(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const name = typeof body?.name === "string" ? body.name.slice(0, 80) : "";
+  if (!name) return json({ error: "invalid" }, 400);
+  if (env.DB) {
+    await env.DB.prepare("INSERT INTO shipsite_events (name, props) VALUES (?, ?)").bind(name, JSON.stringify(body?.props ?? {}).slice(0, 2000)).run();
+  }
+  return json({ ok: true });
+}
+
+async function handleApi(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  if (path === "/api/auth/config" && request.method === "GET") return json({ sign_in_ready: false });
+  if (path === "/api/auth/google/start") {
+    if (request.headers.get("accept")?.includes("text/html")) {
+      return Response.redirect(new URL("/account/", url).toString(), 302);
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  if (path === "/api/summary") return handleSummary(request, env);
+  if (path === "/api/history") return handleHistory(request, env);
+  const historyId = path.match(/^\/api\/history\/([^/]+)$/);
+  if (historyId) return handleHistory(request, env, decodeURIComponent(historyId[1]));
+  if (path === "/api/pay/plan" && request.method === "GET") return json(plans());
+  if (path === "/api/pay/checkout" || path === "/api/pay/portal") {
+    return json({ error: "sales_paused", message: "Paid plans are not on sale yet." }, 503);
+  }
+  if (path === "/api/pay/return") return Response.redirect(new URL("/pricing/", url).toString(), 302);
+  if (path === "/api/pay/webhook" && request.method === "POST") return json({ ok: true, ignored: true });
+  if (path === "/api/contact") return handleContact(request, env);
+  if (path === "/api/_site/events") return handleEvent(request, env);
+  return json({ error: "not_found" }, 404);
+}
+
+async function serveAsset(request, env) {
+  const slash = slashRedirect(request);
+  if (slash) return slash;
+  if (env.ASSETS) {
+    const asset = await env.ASSETS.fetch(request);
+    if (asset.status !== 404) return asset;
+  }
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/api/") && !url.pathname.includes(".")) {
+    const page = new URL(`${url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`}index.html`, url);
+    if (env.ASSETS) {
+      const asset = await env.ASSETS.fetch(new Request(page, request));
+      if (asset.status !== 404) return asset;
+    }
+  }
+  return new Response("Not found", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
 }
 
 export default {
   async fetch(request, env) {
-    const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
-    if (cacheControl) headers.set("Cache-Control", cacheControl);
-    // The assets layer answers a miss (404) with no Content-Type header at
-    // all. Paired with the nosniff header this worker always sets, firefox
-    // reports any such script/style miss as `blocked due to MIME type ("")
-    // mismatch` — which reads like a serving bug and buried a propagation
-    // 404 behind a MIME mystery (run_2873ca24-9c0-infra, 2026-08-12). A body
-    // without a declared type is served as plain text, so the block message
-    // names an honest type and the 404 stays diagnosable as a 404.
-    if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
-    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
-    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-    headers.set("X-Content-Type-Options", "nosniff");
-    if (!preview) headers.set("X-Frame-Options", "DENY");
-    else headers.delete("X-Frame-Options");
-    headers.set("Referrer-Policy", referrerPolicyFor(request.url));
-    headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
-    if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
-    const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
-    if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
-      const manifest = await loadCspManifest(env, request.url);
-      // Unknown paths serve the exported 404 page, so its hashes are the
-      // right ones for every 404 response regardless of the requested path.
-      const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
-      const hashes = manifest?.routes?.[routeKey];
-      if (Array.isArray(hashes)) {
-        const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
-        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
-        headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
-      } else if (manifest) {
-        console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
-      }
-    }
-    const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const secure = httpsRedirect(request);
+    if (secure) return securityHeaders(secure, request);
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) return securityHeaders(await handleApi(request, env), request);
+    return securityHeaders(await serveAsset(request, env), request);
   },
 };

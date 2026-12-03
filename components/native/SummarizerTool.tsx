@@ -1,0 +1,233 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { capabilityRunners } from "../../lib/capabilities";
+import {
+  countWords,
+  extractiveSummary,
+  FREE_WORD_LIMIT,
+  markedPassage,
+  MIN_WORDS,
+  type LengthId,
+  type ShapeId,
+} from "../../lib/summarize";
+import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+
+const LENGTHS: LengthId[] = ["short", "medium", "long"];
+const SHAPES: ShapeId[] = ["paragraph", "points"];
+
+type Status = "idle" | "working" | "done" | "error";
+
+export function SummarizerTool({ ui }: { ui: UiStrings }) {
+  const [source, setSource] = useState("");
+  const [length, setLength] = useState<LengthId>("short");
+  const [shape, setShape] = useState<ShapeId>("paragraph");
+  const [status, setStatus] = useState<Status>("idle");
+  const [progress, setProgress] = useState(0);
+  const [message, setMessage] = useState("");
+  const [output, setOutput] = useState("");
+  const [copied, setCopied] = useState(false);
+  const words = useMemo(() => countWords(source), [source]);
+  const over = words > FREE_WORD_LIMIT;
+  const ready = words >= MIN_WORDS && !over;
+  const working = status === "working";
+  const marks = useMemo(
+    () => (status === "done" && output ? markedPassage(source, length) : []),
+    [status, output, source, length],
+  );
+  const keptCount = marks.filter((line) => line.kept).length;
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  function onSourceChange(next: string) {
+    setSource(next);
+    setOutput("");
+    setCopied(false);
+    setMessage("");
+    setStatus("idle");
+    setProgress(0);
+  }
+
+  async function onPrimary() {
+    if (working) return;
+    if (!ready) {
+      document.getElementById("source")?.focus();
+      setStatus("error");
+      setMessage(words > 0 && words < MIN_WORDS ? ui.tooShort : over ? ui.overLimit : ui.pasteFirst);
+      return;
+    }
+    setStatus("working");
+    setMessage("");
+    setOutput("");
+    setCopied(false);
+    setProgress(18);
+    await new Promise((resolve) => window.setTimeout(resolve, 40));
+    setProgress(62);
+    const ran = await capabilityRunners["extractive-summary"](
+      { source, length, shape },
+      { params: {} },
+    );
+    setProgress(100);
+    if (ran.status !== "success" || !ran.text) {
+      setStatus("error");
+      setMessage(ran.message || ui.nothingToKeep);
+      return;
+    }
+    setOutput(ran.text);
+    setStatus("done");
+  }
+
+  async function onCopy() {
+    if (!output) return;
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+    } catch {
+      setMessage(ui.copyFailed);
+    }
+  }
+
+  const lengthLabel = (id: LengthId) => (id === "short" ? ui.short : id === "medium" ? ui.medium : ui.long);
+  const primaryLabel = working ? ui.scoring : ready ? ui.summarize : ui.pasteFirst;
+
+  return (
+    <section
+      id="summarizer"
+      className="tool-card desk"
+      data-tool="extractive-summary"
+      data-capability="extractive-summary"
+      data-operation="text-transform"
+      data-state={status}
+      aria-label={ui.toolLabel}
+    >
+      <div className="work">
+        <div className="paste-col">
+          <label className="field" htmlFor="source">
+            {ui.pasteLabel}
+          </label>
+          <textarea
+            id="source"
+            name="source"
+            data-tool-input="source"
+            value={source}
+            placeholder={ui.pastePlaceholder}
+            onChange={(event) => onSourceChange(event.target.value)}
+            aria-describedby="word-count"
+          />
+          <p id="word-count" className={over ? "count warn" : "count"}>
+            {formatMessage(ui.wordCount, { count: words, limit: FREE_WORD_LIMIT })}
+          </p>
+        </div>
+        <div className="choice-col">
+          <div className="choices">
+            <label className="field" htmlFor="length">
+              {ui.length}
+            </label>
+            <select
+              id="length"
+              name="length"
+              data-tool-input="length"
+              value={length}
+              onChange={(event) => setLength(event.target.value as LengthId)}
+            >
+              {LENGTHS.map((id) => (
+                <option key={id} value={id}>
+                  {lengthLabel(id)}
+                </option>
+              ))}
+            </select>
+            <label className="field" htmlFor="shape">
+              {ui.shape}
+            </label>
+            <select
+              id="shape"
+              name="shape"
+              data-tool-input="shape"
+              value={shape}
+              onChange={(event) => setShape(event.target.value as ShapeId)}
+            >
+              {SHAPES.map((id) => (
+                <option key={id} value={id}>
+                  {id === "paragraph" ? ui.paragraph : ui.points}
+                </option>
+              ))}
+            </select>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary"
+            data-tool-primary
+            data-task-reason={working ? "scoring" : ready ? "" : words > 0 ? "short" : "empty"}
+            aria-disabled={!ready || working}
+            onClick={() => void onPrimary()}
+          >
+            {primaryLabel}
+          </button>
+          <p className="hint">{ui.freeHint}</p>
+          {working ? (
+            <div className="working-note" role="status">
+              <p className="stage-name">{ui.scoringStage}</p>
+              <div
+                className="bar-track"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progress}
+                aria-label={ui.scoring}
+              >
+                <div className="bar-fill" style={{ width: `${progress}%` }} />
+              </div>
+            </div>
+          ) : null}
+          {status === "error" && message ? (
+            <p className="note" data-tool-error role="alert">
+              {message}
+            </p>
+          ) : null}
+          {status === "done" && output ? (
+            <div className="result-block">
+              <div className="sheet" data-tool-output data-state="done">
+                <h2>{ui.done}</h2>
+                {shape === "points" ? (
+                  <ul className="points" data-output="summary">
+                    {marks
+                      .filter((line) => line.kept)
+                      .map((line) => (
+                        <li key={line.index} className="kept">
+                          {line.text}
+                        </li>
+                      ))}
+                  </ul>
+                ) : (
+                  <p data-output="summary">
+                    {marks.map((line) => (
+                      <span key={line.index} className={line.kept ? "kept" : "dropped"}>
+                        {line.text}{" "}
+                      </span>
+                    ))}
+                  </p>
+                )}
+                <p className="quiet">{ui.mayMiss}</p>
+                <div className="sheet-foot">
+                  <button type="button" className="btn-copy" onClick={() => void onCopy()}>
+                    {copied ? ui.copied : ui.copy}
+                  </button>
+                  <span className="quiet">
+                    {formatMessage(ui.keptCount, { kept: keptCount, total: marks.length })}
+                  </span>
+                </div>
+              </div>
+              <p className="cloud">
+                <a href="/pricing/">{ui.cleaner}</a>
+              </p>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
