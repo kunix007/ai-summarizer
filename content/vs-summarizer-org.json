@@ -1,0 +1,251 @@
+{
+  "title": "AI Summarizer compared with Summarizer.org",
+  "description": "An honest comparison of AI Summarizer and Summarizer.org: word limits, history, prices read on 2 December 2026, and what each tool actually returns.",
+  "h1": "Compared with Summarizer.org",
+  "heroText": "Summarizer.org is the stronger choice when you need a URL, a file, an image, or a saved history. AI Summarizer is for one English paste, made into a copyable summary of original sentences.",
+  "ctas": [
+    {
+      "label": "Summarize my paste",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-they-are-stronger",
+      "title": "Where they are stronger",
+      "body": "On the page read on 2 December 2026, Summarizer.org offers several jobs this site does not.",
+      "items": [
+        {
+          "title": "A link, a file, or an image",
+          "body": "Their home page offers a URL, a file or image drop, and an image summary. This site takes pasted English text only."
+        },
+        {
+          "title": "A writing suite",
+          "body": "Their paid plans list paraphrasing, essay tools, a grammar checker, and a similarity scan beside the summarizer."
+        },
+        {
+          "title": "A free cloud pass",
+          "body": "Their home page says no sign-up is required for a free summary. This site sells every cloud generation."
+        }
+      ]
+    },
+    {
+      "id": "word-limit",
+      "title": "Word limit",
+      "body": "Both free pastes stop at 1,200 words. Their paid word cap is a different number, and it is theirs.",
+      "table": {
+        "caption": "Words accepted per paste, as published on 2 December 2026",
+        "columns": [
+          "Tool",
+          "Free paste",
+          "Paid paste"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "AI Summarizer",
+              "1,200 English words",
+              "Same 1,200-word paste, sent for one cleaner cloud summary"
+            ],
+            "status": "working",
+            "recordKey": "this-site-words",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://site.example/vs-summarizer-org/"
+          },
+          {
+            "cells": [
+              "Summarizer.org",
+              "1,200 words without signing up",
+              "5,000, 10,000, or 15,000 words by paid plan"
+            ],
+            "status": "working",
+            "recordKey": "summarizer-org-words",
+            "evidenceRefs": [
+              "ev_040",
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.summarizer.org/pricing-plans"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "body": "Their home page locks past summaries behind a paid plan and labels the feature History. This site does not keep a history of pastes.",
+      "items": [
+        {
+          "title": "What you can copy",
+          "body": "The summary on screen can be copied at once. Closing the tab ends the free result."
+        },
+        {
+          "title": "What stays on this page",
+          "body": "The comparison records a reading from 2 December 2026. It is not a saved library of your pastes."
+        }
+      ]
+    },
+    {
+      "id": "price-checked",
+      "title": "Prices checked",
+      "body": "Figures below were read on [Summarizer.org pricing](https://www.summarizer.org/pricing-plans) on 2 December 2026. They are their prices, not a quote from this site.",
+      "table": {
+        "caption": "Summarizer.org web plans, read 2 December 2026",
+        "columns": [
+          "Plan",
+          "Monthly",
+          "Yearly equivalent",
+          "Credits shown"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "GO",
+              "$7 a month",
+              "$5.6 a month, $67 billed yearly",
+              "300,000 monthly; 3,600,000 yearly"
+            ],
+            "status": "working",
+            "recordKey": "so-go",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.summarizer.org/pricing-plans"
+          },
+          {
+            "cells": [
+              "PLUS",
+              "$10 a month",
+              "$6.7 a month, $80 billed yearly",
+              "700,000 monthly; 8,400,000 yearly"
+            ],
+            "status": "working",
+            "recordKey": "so-plus",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.summarizer.org/pricing-plans"
+          },
+          {
+            "cells": [
+              "PRO",
+              "$25 a month",
+              "$16.7 a month, $200 billed yearly",
+              "3,000,000 monthly; 36,000,000 yearly"
+            ],
+            "status": "working",
+            "recordKey": "so-pro",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.summarizer.org/pricing-plans"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "what-this-site-does",
+      "title": "What this site does",
+      "body": "The free result picks original sentences on your device and never uploads that paste. A paid plan sends the paste to the site's server for one cleaner cloud summary.",
+      "items": [
+        {
+          "title": "Summary length",
+          "body": "You choose short, medium, or long before the summary is made. The length is a share of the paste, not a word you type."
+        },
+        {
+          "title": "Key points",
+          "body": "The same sentences can come back as a paragraph or as key points. Either way, you can copy summary text from the page."
+        },
+        {
+          "title": "Missed points",
+          "body": "An extractive summary can skip a sentence that mattered to you. Read the paste against the result before you rely on it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is AI Summarizer affiliated with Summarizer.org?",
+      "answer": "No. AI Summarizer is an independent site run by its owner. It is not affiliated with Summarizer.org, and the name is used only to compare the two tools."
+    },
+    {
+      "question": "Does this site match their credit system?",
+      "answer": "No. This site counts cloud generations, not credits. Their credit totals are listed only so you can read their own pricing page."
+    },
+    {
+      "question": "Can I summarize a URL here?",
+      "answer": "No. Paste the article text. A link, a file, and an image stay jobs for their tool."
+    },
+    {
+      "question": "Which price should I trust if their page changes?",
+      "answer": "Trust the figure on their pricing page on the day you buy. This comparison records what was published on 2 December 2026."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Compared with Summarizer.org",
+        "url": "https://site.example/vs-summarizer-org/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "AI Summarizer",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Summarizer"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is AI Summarizer affiliated with Summarizer.org?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. AI Summarizer is an independent site run by its owner. It is not affiliated with Summarizer.org, and the name is used only to compare the two tools."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this site match their credit system?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This site counts cloud generations, not credits. Their credit totals are listed only so you can read their own pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I summarize a URL here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Paste the article text. A link, a file, and an image stay jobs for their tool."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which price should I trust if their page changes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trust the figure on their pricing page on the day you buy. This comparison records what was published on 2 December 2026."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

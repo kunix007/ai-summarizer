@@ -1,0 +1,171 @@
+{
+  "title": "AI Summarizer: how summaries are made",
+  "description": "How AI Summarizer makes a summary: original sentences chosen on your device, or one cleaner cloud summary on a paid plan. What each method leaves out.",
+  "h1": "How it works: summaries are made",
+  "heroText": "This page explains the two methods behind a summary you can copy. The working paste box is on the home page, not here.",
+  "ctas": [
+    {
+      "label": "Make a summary",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "Automatic summarization shortens a text to the part that carries the main information, by extraction or by writing new sentences. [Wikipedia's article on automatic summarization](https://en.wikipedia.org/wiki/Automatic_summarization) describes both.",
+      "items": [
+        {
+          "title": "What you give it",
+          "body": "English text, pasted, up to 1,200 words. The result is a summary you can copy."
+        },
+        {
+          "title": "What you choose",
+          "body": "A short, medium, or long summary length, and a paragraph or key points."
+        }
+      ]
+    },
+    {
+      "id": "extractive",
+      "title": "Extractive summary",
+      "body": "Extraction keeps sentences from the source and does not rewrite them. That is the free result, made on your device. The paste is not uploaded.",
+      "steps": [
+        {
+          "title": "Sentences are scored",
+          "body": "The page ranks sentences by how much of the paste they cover, then keeps the highest until the chosen summary length is filled."
+        },
+        {
+          "title": "Order stays put",
+          "body": "Kept sentences stay in the order they had in the paste, so a later point does not jump ahead of an earlier one."
+        },
+        {
+          "title": "You copy the result",
+          "body": "The summary is original sentences. Copy it, or go back and pick a different summary length."
+        }
+      ]
+    },
+    {
+      "id": "generative",
+      "title": "Cloud summary",
+      "body": "A generative method writes new text that was not in the source. Here that result is sold only, after the server checks a paid plan.",
+      "items": [
+        {
+          "title": "What you get",
+          "body": "One cleaner cloud summary of the same paste, written in new sentences rather than lifted ones."
+        },
+        {
+          "title": "When it runs",
+          "body": "Only while the plan has generations left. A used-up month returns an honest notice, not a made-up summary."
+        },
+        {
+          "title": "Where to compare plans",
+          "body": "Allowances and prices live on the [pricing page](/pricing/). This page does not repeat them."
+        }
+      ]
+    },
+    {
+      "id": "omissions",
+      "title": "What gets left out",
+      "body": "Both methods can miss a point you needed. A short summary length drops more than a long one.",
+      "items": [
+        {
+          "title": "Missed points",
+          "body": "A number, a name, or a caveat in a low-ranked sentence can disappear. Check the paste before you quote the summary."
+        },
+        {
+          "title": "Key points are still a selection",
+          "body": "Key points list the kept sentences. They are not a promise that every argument survived."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Where the paste goes",
+      "body": "The free result never leaves the device. A cloud generation sends the paste to the site's server so the cleaner summary can be made, then returns the text you copy.",
+      "items": [
+        {
+          "title": "What is not stored as a library",
+          "body": "This site does not keep a history of pastes. Copy the summary if you need it later."
+        },
+        {
+          "title": "The written policy",
+          "body": "What the server handles, and for how long, is on the [privacy page](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the free summary invent sentences?",
+      "answer": "No. It copies sentences from the paste. If a sentence was not in what you pasted, the free result cannot contain it."
+    },
+    {
+      "question": "Why can two lengths disagree?",
+      "answer": "A shorter length keeps fewer sentences, so a point that survived at long can be a missed point at short. Read both against the paste."
+    },
+    {
+      "question": "Can I paste a language other than English?",
+      "answer": "The tool is built for English paste. Another language can return a weak selection, and the page does not claim to handle it."
+    },
+    {
+      "question": "Is a cloud summary a citation?",
+      "answer": "No. It is a shorter text to read. Quote the source you pasted, not the summary, when a sentence has to be exact."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How summaries are made",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Summarizer"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Summarizer"
+        },
+        "mainEntityOfPage": "https://site.example/how-summaries-are-made/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the free summary invent sentences?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It copies sentences from the paste. If a sentence was not in what you pasted, the free result cannot contain it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can two lengths disagree?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A shorter length keeps fewer sentences, so a point that survived at long can be a missed point at short. Read both against the paste."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I paste a language other than English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool is built for English paste. Another language can return a weak selection, and the page does not claim to handle it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a cloud summary a citation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is a shorter text to read. Quote the source you pasted, not the summary, when a sentence has to be exact."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

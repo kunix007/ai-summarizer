@@ -1,0 +1,43 @@
+{
+  "title": "Contact AI Summarizer",
+  "description": "Write to AI Summarizer through the form on this page. Include the paste and the result you expected if a summary looks wrong.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page. A message is kept for the owner, and it is the way to reach the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "A summary that looks wrong, a feature you expected and did not find, a plan or a charge, or a privacy or deletion request.",
+      "items": [
+        {
+          "title": "A wrong result",
+          "body": "Say what you pasted, the summary length you chose, and the result you expected."
+        },
+        {
+          "title": "A plan or a charge",
+          "body": "Name the plan and the date on the receipt. Billing answers also live on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say which paste or account you want removed, and the address you used at checkout if you bought a plan."
+        }
+      ]
+    },
+    {
+      "id": "what-this-cannot-help",
+      "title": "What this cannot help with",
+      "body": "This form cannot recover a summary you did not copy, summarize a file you did not paste, or change another company's plan. Those requests are answered by pointing you back to the tool or to that company."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Summarizer"
+    }
+  }
+}

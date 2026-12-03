@@ -1,0 +1,117 @@
+{
+  "title": "AI Summarizer refunds",
+  "description": "How a refund works after you buy a plan on AI Summarizer: who decides it, where the money goes, and what to include if you write in.",
+  "h1": "Refunds",
+  "heroText": "A refund, when it is approved, goes back to the card or payment method you used at checkout. AI Summarizer does not keep a separate refund account, and it does not promise a fixed number of days.",
+  "ctas": [
+    {
+      "label": "See plan prices",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Write about a charge",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-decides",
+      "title": "Who decides a refund",
+      "body": "The owner reviews each request against the charge you name. A refund is not automatic, and buying a plan does not by itself create one.",
+      "items": [
+        {
+          "title": "A charge you did not mean to make",
+          "body": "Write in with the date and the plan name. Unused cloud generations on that period are the fact that supports the request."
+        },
+        {
+          "title": "A plan that never delivered a generation",
+          "body": "If the paid summary never arrived and the free extractive result was not what you bought, say so with the input length."
+        },
+        {
+          "title": "A renewal you already cancelled",
+          "body": "If a renewal posted after you cancelled from your account, name that date so the charge can be matched."
+        }
+      ]
+    },
+    {
+      "id": "where-it-goes",
+      "title": "Where the money goes",
+      "body": "Approved refunds return on the original payment method. They are not sent to a different card, and they are not stored as site credit.",
+      "steps": [
+        {
+          "title": "Name the charge",
+          "body": "On the [contact page](/contact/), include the plan name, the amount, and the date. A message without those three cannot be matched to a payment."
+        },
+        {
+          "title": "Wait for the issuer",
+          "body": "Once approved, the card network and the issuing bank decide when the credit appears. This site does not control that timing."
+        },
+        {
+          "title": "Keep using the free path",
+          "body": "A refund does not remove the extractive summary. You can still paste [original text](/) on your own device, with [no sign-up](/), up to the [word limit](/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a refund after I have used cloud generations?",
+      "answer": "Used generations are the paid product you received, so a refund of that period is unlikely. Say how many you used and what failed if the result itself was unusable."
+    },
+    {
+      "question": "Do you refund to a different card?",
+      "answer": "No. The credit goes back to the payment method on the original charge. A closed card is handled by the issuer, not by a second payment from this site."
+    },
+    {
+      "question": "Does cancelling stop the next bill?",
+      "answer": "Cancel from your account before the next renewal. Cancellation is not a refund of the period you already paid, and the remaining generations stay available until that period ends."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refunds/#webpage",
+        "url": "https://site.example/refunds/",
+        "name": "AI Summarizer refunds",
+        "description": "How a refund works after you buy a plan on AI Summarizer.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://site.example/refunds/#article",
+        "headline": "Refunds",
+        "author": {
+          "@id": "https://site.example/#organization"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "mainEntityOfPage": "https://site.example/refunds/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Summarizer",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "AI Summarizer",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}

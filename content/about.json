@@ -1,0 +1,50 @@
+{
+  "title": "About AI Summarizer",
+  "description": "AI Summarizer is an independent site run by its owner. It turns a pasted English text into a copyable summary on your device, with a paid cloud summary when you want one.",
+  "h1": "About AI Summarizer",
+  "heroText": "AI Summarizer is an independent site run by its owner. It is for someone who has an English text open and wants a shorter copy they can paste elsewhere, without an account for the first result.",
+  "ctas": [
+    {
+      "label": "Summarize a paste",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "Students, editors, and anyone else holding a long English paste. The job is a summary you can copy, not a rewrite of a whole document library."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the tool works",
+      "body": "It reads the paste, keeps original sentences for the free result, and returns that summary on the same page. A paid plan can send the paste for one cleaner cloud summary. The method is on [how summaries are made](/how-summaries-are-made/)."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "It does not take a file, a link, or an image. It does not translate, paraphrase as a separate product, or keep a history of pastes. Those are choices, not missing buttons."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "One person runs the site. There is no team page and no invented credential. A question about a result or a charge goes through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About AI Summarizer",
+    "url": "https://site.example/about/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Summarizer"
+    },
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "AI Summarizer",
+      "description": "An independent site run by its owner."
+    }
+  }
+}

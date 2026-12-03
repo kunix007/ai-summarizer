@@ -1,0 +1,66 @@
+{
+  "title": "AI Summarizer privacy",
+  "description": "How AI Summarizer handles a paste: the free summary stays on your device, and a cloud generation sends the text to the site's server.",
+  "h1": "Privacy",
+  "heroText": "The free summary is made on your device, and that paste is not uploaded. A cloud generation sends the paste to the site's server so a cleaner summary can be returned.",
+  "ctas": [
+    {
+      "label": "Read the terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-processed",
+      "title": "What is processed",
+      "body": "The paste you submit, the summary length and shape you choose, and, if you buy a plan, the account and payment record the checkout provider returns.",
+      "items": [
+        {
+          "title": "On the device",
+          "body": "The free result is computed in the browser. Closing the tab drops that paste from this site."
+        },
+        {
+          "title": "On the server",
+          "body": "A paid generation sends the paste so the cloud summary can be made. The server checks the plan before it returns the text."
+        }
+      ]
+    },
+    {
+      "id": "what-is-not-done",
+      "title": "What is not done",
+      "body": "The site does not sell the paste, and it does not keep a history of summaries for you to reopen. Copy a summary if you need it later.",
+      "items": [
+        {
+          "title": "Deletion",
+          "body": "A deletion request goes through the form on the [contact page](/contact/). Include the account address used at checkout."
+        },
+        {
+          "title": "Cookies",
+          "body": "The site uses only what checkout and the page itself need to remember a plan. It does not run an advertising network."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is off unless you turn it on, and nothing is uploaded while it is off. Uploaded files are deleted within 24 hours. Files are processed to provide the tool and are not used to train models.",
+      "items": [
+        "The switch beside the upload control is off unless you turn it on.",
+        "Nothing is uploaded while that switch is off.",
+        "Uploaded files are deleted within 24 hours.",
+        "Files are processed to provide the tool and are not used to train models."
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Summarizer"
+    }
+  }
+}

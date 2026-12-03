@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T02:39:28.254Z",
+  "assets": {
+    "/images/folder-shelf.png": {
+      "path": "/images/folder-shelf.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#090909",
+        "#161819",
+        "#34363a",
+        "#53595a",
+        "#4a5253"
+      ],
+      "contentDescription": "Close-up of dark and red ring binders on a shelf, with printed and handwritten month labels, barcodes, and brand stickers.",
+      "subjectTags": [
+        "binders",
+        "shelf",
+        "labels",
+        "archive",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:39:28.254Z",
+      "sourceEtag": "770009e5f33ef97a9d6221e708f8de33"
+    },
+    "/images/letter-desk.png": {
+      "path": "/images/letter-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c4c6c9",
+        "#cacdd2",
+        "#b3a8a5",
+        "#bcbdc1",
+        "#b6b4b4"
+      ],
+      "contentDescription": "",
+      "subjectTags": [],
+      "composition": null,
+      "textDensity": null,
+      "qualityScore": null,
+      "suitableRoles": [],
+      "usage": "page",
+      "annotator": "deterministic-only",
+      "annotatedAt": "2026-12-03T02:39:28.254Z",
+      "sourceEtag": "6897445cbae1e203ff0d0ecfb7f8d6b8"
+    },
+    "/images/marked-page.png": {
+      "path": "/images/marked-page.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d9dad8",
+        "#b8b9b7",
+        "#c8c9c8",
+        "#e8e9e6",
+        "#e5e3de"
+      ],
+      "contentDescription": "A hand holds a teal highlighter against an open textbook page, with glasses, a pen, and sticky notes nearby.",
+      "subjectTags": [
+        "hand",
+        "highlighter",
+        "textbook",
+        "studying",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "heavy",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:37:16.852Z",
+      "sourceEtag": "da77da71f07680298af65242187596d4"
+    },
+    "/images/open-book.png": {
+      "path": "/images/open-book.png",
+      "width": 974,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#070a0b",
+        "#271b17",
+        "#151616",
+        "#493223",
+        "#864e31"
+      ],
+      "contentDescription": "An open book with printed pages lies on a wooden table against a dark background.",
+      "subjectTags": [
+        "open-book",
+        "reading",
+        "wooden-table",
+        "printed-pages"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:37:16.852Z",
+      "sourceEtag": "4aedd0d470cc27febed61d0e2e1453cc"
+    },
+    "/images/page-stack.png": {
+      "path": "/images/page-stack.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#97681d",
+        "#a8731b",
+        "#a67825",
+        "#986c21",
+        "#a56e17"
+      ],
+      "contentDescription": "Close-up of many stacked, yellowed printed page edges with lines of text visible along the edges.",
+      "subjectTags": [
+        "page-stack",
+        "paper",
+        "printed-text",
+        "archive"
+      ],
+      "composition": "texture",
+      "textDensity": "heavy",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "decorative-texture",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:37:16.852Z",
+      "sourceEtag": "70cb9398b0133bbcd2f49c864e86a896"
+    },
+    "/images/pricing-desk.png": {
+      "path": "/images/pricing-desk.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#545a67",
+        "#2b2a39",
+        "#f0edea",
+        "#586574",
+        "#a09fa7"
+      ],
+      "contentDescription": "Wooden desk with a floral spiral notebook, black fountain pen, eyeglasses, and a mesh cup of colored pens by patterned curtains.",
+      "subjectTags": [
+        "desk",
+        "notebook",
+        "pen",
+        "eyeglasses",
+        "stationery",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:37:16.852Z",
+      "sourceEtag": "c3558d1db12fa8c5773e92a1d052ee9d"
+    },
+    "/images/sentence-closeup.png": {
+      "path": "/images/sentence-closeup.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a39b97",
+        "#d2ccc8",
+        "#948c89",
+        "#8e8683",
+        "#d7d1cc"
+      ],
+      "contentDescription": "Macro close-up of textured off-white paper with black serif print, showing the word absorbed and cropped letters around it.",
+      "subjectTags": [
+        "printed text",
+        "paper texture",
+        "macro photography",
+        "serif type",
+        "close-up"
+      ],
+      "composition": "texture",
+      "textDensity": "some",
+      "qualityScore": 74,
+      "suitableRoles": [
+        "decorative-texture",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:37:16.852Z",
+      "sourceEtag": "c3e14816867a8a503def1be8c2bffba2"
+    },
+    "/images/two-pages.png": {
+      "path": "/images/two-pages.png",
+      "width": 903,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#989a98",
+        "#a3a5a4",
+        "#4a4a46",
+        "#8c8c85",
+        "#746c59"
+      ],
+      "contentDescription": "",
+      "subjectTags": [],
+      "composition": null,
+      "textDensity": null,
+      "qualityScore": null,
+      "suitableRoles": [],
+      "usage": "page",
+      "annotator": "deterministic-only",
+      "annotatedAt": "2026-12-03T02:39:28.254Z",
+      "sourceEtag": "9279163e0776229181134cd1df0deb51"
+    },
+    "/images/typed-notes.png": {
+      "path": "/images/typed-notes.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#0b0604",
+        "#140c08",
+        "#1c120d",
+        "#d3d6d9",
+        "#b5a9a7"
+      ],
+      "contentDescription": "A person holds a printed sheet showing a whiteboard diagram and a pen beside an open laptop on a desk.",
+      "subjectTags": [
+        "person",
+        "printed-sheet",
+        "laptop",
+        "desk",
+        "whiteboard"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:37:16.852Z",
+      "sourceEtag": "a5ddf110cc9b3be61c9898f2a8efdb1c"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T02:39:28.254Z"
+  }
+}
