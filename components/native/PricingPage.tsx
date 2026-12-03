@@ -12,7 +12,7 @@ const monthly = [
     price: "$0",
     period: "/mo",
     note: "No sign-in.",
-    benefit: "The paste stays here. Nothing is uploaded.",
+    benefit: "Made on your device; the paste is not uploaded.",
     specs: ["No monthly count", "Paragraph or key points"],
     cta: "Summarize free",
     checkout: false,
