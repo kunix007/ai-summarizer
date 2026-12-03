@@ -1068,7 +1068,7 @@
     "privacyNote": "A cloud generation sends the paste to the site's server, which calls Gemini Flash on the owner's billed key after it checks the plan. The free extract never takes this path."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"toolPromises":["Paste English text up to 1,200 words, choose short, medium, or long and paragraph or key points, then extract original sentences into a copyable summary in the browser.","For a paid plan with remaining runs, send the pasted text to Gemini Flash on the owner's billed key and return one cleaner summary the visitor can copy after the server checks the plan."],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"toolPromises":["Paste English text up to 1,200 words, choose short, medium, or long and paragraph or key points, then extract original sentences into a copyable summary in the browser.","For a paid plan with remaining runs, send the pasted text to Gemini Flash on the owner's billed key and return one cleaner summary the visitor can copy after the server checks the plan."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},

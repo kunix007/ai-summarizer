@@ -15,7 +15,6 @@ const monthly = [
     benefit: "Made on your device; the paste is not uploaded.",
     specs: ["No monthly count", "Paragraph or key points"],
     cta: "Summarize free",
-    checkout: false,
     popular: false,
   },
   {
@@ -26,8 +25,7 @@ const monthly = [
     note: "Cancel anytime.",
     benefit: "A cleaner version of the same paste.",
     specs: ["Read back against the paste before you copy"],
-    cta: "Start Plus",
-    checkout: true,
+    cta: "Coming soon",
     popular: true,
   },
   {
@@ -38,8 +36,7 @@ const monthly = [
     note: "Cancel anytime.",
     benefit: "Room for a busier month of the same job.",
     specs: ["Twice the monthly allowance of Plus"],
-    cta: "Start Studio",
-    checkout: true,
+    cta: "Coming soon",
     popular: false,
   },
 ];
@@ -54,8 +51,7 @@ const yearly = [
     save: "save 17%",
     benefit: "Pay for the year and skip two monthly bills.",
     specs: ["Forty generations each month, all year"],
-    cta: "Start Plus",
-    checkout: true,
+    cta: "Coming soon",
     popular: true,
   },
   {
@@ -67,8 +63,7 @@ const yearly = [
     save: "save 17%",
     benefit: "A year of the larger allowance, paid once.",
     specs: ["Eighty generations each month, all year"],
-    cta: "Start Studio",
-    checkout: true,
+    cta: "Coming soon",
     popular: false,
   },
 ];
@@ -93,12 +88,12 @@ function PlanCard(plan: (typeof monthly)[number] | (typeof yearly)[number]) {
           <li key={spec}>{spec}</li>
         ))}
       </ul>
-      {plan.checkout ? (
-        <p className="plan-wait">Coming soon</p>
-      ) : (
+      {plan.cta === "Summarize free" ? (
         <Link className="btn" href="/#summarizer">
           {plan.cta}
         </Link>
+      ) : (
+        <p className="plan-wait">{plan.cta}</p>
       )}
     </article>
   );

@@ -144,18 +144,6 @@ async function handleHistory(request, env, id) {
   return json({ items: rows.results ?? [] });
 }
 
-function plans() {
-  return {
-    public_sales: false,
-    sign_in_ready: false,
-    plans: [
-      { id: "free", name: "Free", price_usd: 0, period: null, words: 1200, cloud: false },
-      { id: "plus", name: "Plus", price_usd: 7, period: "month", words: 8000, cloud: true, status: "coming_soon" },
-      { id: "studio", name: "Studio", price_usd: 12, period: "month", words: 8000, cloud: true, status: "coming_soon" },
-    ],
-  };
-}
-
 async function handleContact(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const body = await readJson(request);
@@ -186,23 +174,10 @@ async function handleEvent(request, env) {
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
-  if (path === "/api/auth/config" && request.method === "GET") return json({ sign_in_ready: false });
-  if (path === "/api/auth/google/start") {
-    if (request.headers.get("accept")?.includes("text/html")) {
-      return Response.redirect(new URL("/account/", url).toString(), 302);
-    }
-    return json({ error: "google_auth_not_configured" }, 409);
-  }
   if (path === "/api/summary") return handleSummary(request, env);
   if (path === "/api/history") return handleHistory(request, env);
   const historyId = path.match(/^\/api\/history\/([^/]+)$/);
   if (historyId) return handleHistory(request, env, decodeURIComponent(historyId[1]));
-  if (path === "/api/pay/plan" && request.method === "GET") return json(plans());
-  if (path === "/api/pay/checkout" || path === "/api/pay/portal") {
-    return json({ error: "sales_paused", message: "Paid plans are not on sale yet." }, 503);
-  }
-  if (path === "/api/pay/return") return Response.redirect(new URL("/pricing/", url).toString(), 302);
-  if (path === "/api/pay/webhook" && request.method === "POST") return json({ ok: true, ignored: true });
   if (path === "/api/_site/contact" || path === "/api/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvent(request, env);
   return json({ error: "not_found" }, 404);
