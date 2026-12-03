@@ -11,9 +11,9 @@ const monthly = [
     name: "Free",
     price: "$0",
     period: "/mo",
-    note: "On your device. No sign-in.",
-    benefit: "Scored on this device, before you finish reading.",
-    specs: ["No count", "Paragraph or key points"],
+    note: "No sign-in.",
+    benefit: "The paste stays here. Nothing is uploaded.",
+    specs: ["No monthly count", "Paragraph or key points"],
     cta: "Summarize free",
     checkout: false,
     popular: false,
@@ -93,9 +93,13 @@ function PlanCard(plan: (typeof monthly)[number] | (typeof yearly)[number]) {
           <li key={spec}>{spec}</li>
         ))}
       </ul>
-      <Link className="btn" href="/contact/">
-        Coming soon
-      </Link>
+      {plan.checkout ? (
+        <p className="plan-wait">Coming soon</p>
+      ) : (
+        <Link className="btn" href="/#summarizer">
+          {plan.cta}
+        </Link>
+      )}
     </article>
   );
 }
