@@ -47,7 +47,7 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
-        <SignInControl className="btn btn-quiet sign-in" />
+        <SignInControl className="btn btn-quiet sign-in header-sign" />
         <details className="phone-menu" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
           <summary aria-label="Open menu">Menu</summary>
           <nav aria-label="Pages">

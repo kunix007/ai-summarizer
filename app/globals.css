@@ -80,8 +80,10 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 .bar {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   min-height: 64px;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .brand {
@@ -93,6 +95,9 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
   font-family: var(--heading-font);
   font-weight: 600;
   font-size: 18px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .brand-mark { display: block; }
 
@@ -111,7 +116,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 }
 .header-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 
-.header-end { margin-left: auto; display: flex; align-items: center; }
+.header-end { margin-left: auto; display: flex; align-items: center; min-width: 0; max-width: 100%; }
 .phone-menu { display: none; position: absolute; }
 .phone-menu summary {
   list-style: none;
@@ -252,7 +257,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 .desk .stage-name { margin: 0 0 6px; font-weight: 700; }
 .desk .bar-track { height: 10px; background: #efe6cf; border-radius: 8px; overflow: hidden; }
 .desk .bar-fill { height: 100%; background: var(--accent); }
-.desk .note { color: #8a1f1f; font-weight: 700; margin: 8px 0 0; }
+.desk .note { color: #ffd0c8; font-weight: 700; margin: 8px 0 0; }
 .desk .result-block { margin-top: 14px; }
 .desk .sheet {
   background: #fffdf6;
@@ -267,7 +272,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 .desk .dropped { color: #4b5563; }
 .desk .points { margin: 0 0 8px; padding-left: 1.1em; }
 .desk .points li { margin: 0 0 6px; }
-.desk .quiet { color: #3d4656; margin: 0; }
+.desk .quiet { color: #f4efe4; margin: 0; }
 .desk .sheet-foot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 .desk .btn-copy {
   min-height: 40px;
@@ -747,14 +752,20 @@ table.compare,
   }
   .compare td::before, .compare-wrap td::before { content: none; display: none; }
   .header-nav { display: none; }
-  .sign-in { display: inline-flex; }
-  .phone-menu { display: block; position: static; }
+  .sign-in, .header-sign {
+    display: none;
+  }
+  .page.bar { gap: 8px; }
+  .phone-menu { display: block; position: static; min-width: 0; max-width: 100%; }
+  .phone-menu nav { right: 8px; max-width: calc(100vw - 24px); min-width: 0; }
   .phone-menu summary { display: inline-flex; }
   .contact-split { grid-template-columns: 1fr; }
   .phone-menu summary {
     list-style: none;
     min-height: 44px;
-    min-width: 44px;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -763,13 +774,15 @@ table.compare,
   }
   .phone-menu nav {
     position: absolute;
-    right: 16px;
+    right: 8px;
     background: var(--surface);
     border-radius: 8px;
     padding: 8px;
     display: flex;
     flex-direction: column;
-    min-width: 180px;
+    min-width: 0;
+    width: max-content;
+    max-width: calc(100vw - 24px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
   .phone-menu a { color: var(--text); text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 0 12px; }
