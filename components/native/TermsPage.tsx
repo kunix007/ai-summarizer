@@ -17,6 +17,16 @@ export function TermsPage({ content, config }: NativeRouteProps) {
                   <span className="terms-n">{index + 1}</span> {section.title}
                 </h2>
                 {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.items ? (
+                <ul>
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      {item.title ? <strong>{item.title}. </strong> : null}
+                      {item.body ? renderCopy(item.body) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               </li>
             ))}
           </ol>

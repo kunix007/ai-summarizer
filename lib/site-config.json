@@ -951,7 +951,7 @@
     ],
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The free extractive summary is scored in the browser. That paste is not uploaded."
+    "privacyNote": "The free extract stays on this device. A paid plan sends the paste to the site's server."
   },
   {
     "id": "cloud-summary",

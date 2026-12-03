@@ -12,8 +12,8 @@ const monthly = [
     price: "$0",
     period: "/mo",
     note: "On your device. No sign-in.",
-    benefit: "A short version of your paste, before you finish reading.",
-    specs: ["Up to 1,200 English words", "Original sentences you can copy", "No count"],
+    benefit: "Scored on this device, before you finish reading.",
+    specs: ["No count", "Paragraph or key points"],
     cta: "Summarize free",
     href: "/#summarizer",
     checkout: false,
@@ -24,9 +24,9 @@ const monthly = [
     name: "Plus",
     price: "$7",
     period: "/mo",
-    note: "40 cloud generations a month.",
-    benefit: "One cleaner cloud summary of the same paste.",
-    specs: ["Checked before it is returned", "Cancel anytime"],
+    note: "Cancel anytime.",
+    benefit: "One cleaner rewrite of the same paste.",
+    specs: ["Checked before it is returned"],
     cta: "Start Plus",
     href: "/api/pay/checkout?plan=plus",
     checkout: true,
@@ -37,9 +37,9 @@ const monthly = [
     name: "Studio",
     price: "$12",
     period: "/mo",
-    note: "80 cloud generations a month.",
-    benefit: "The same cloud summary, for a heavier month.",
-    specs: ["Checked before it is returned", "Cancel anytime"],
+    note: "Cancel anytime.",
+    benefit: "The same rewrite, for a heavier month.",
+    specs: ["Checked before it is returned"],
     cta: "Start Studio",
     href: "/api/pay/checkout?plan=studio",
     checkout: true,
@@ -55,8 +55,8 @@ const yearly = [
     period: "/mo",
     note: "billed $70 yearly",
     save: "save 17%",
-    benefit: "One cleaner cloud summary of the same paste.",
-    specs: ["40 cloud generations a month", "Cancel anytime"],
+    benefit: "One cleaner rewrite of the same paste.",
+    specs: ["Checked before it is returned"],
     cta: "Start Plus",
     href: "/api/pay/checkout?plan=plus-yearly",
     checkout: true,
@@ -69,8 +69,8 @@ const yearly = [
     period: "/mo",
     note: "billed $120 yearly",
     save: "save 17%",
-    benefit: "The same cloud summary, for a heavier month.",
-    specs: ["80 cloud generations a month", "Cancel anytime"],
+    benefit: "The same rewrite, for a heavier month.",
+    specs: ["Checked before it is returned"],
     cta: "Start Studio",
     href: "/api/pay/checkout?plan=studio-yearly",
     checkout: true,
@@ -98,15 +98,9 @@ function PlanCard(plan: (typeof monthly)[number] | (typeof yearly)[number]) {
           <li key={spec}>{spec}</li>
         ))}
       </ul>
-      {plan.checkout ? (
-        <a className="btn btn-primary" href={plan.href} data-shipsite-checkout data-product={plan.id}>
-          {plan.cta}
-        </a>
-      ) : (
-        <Link className="btn" href={plan.href}>
-          {plan.cta}
-        </Link>
-      )}
+      <Link className="btn" href="/contact/">
+        Coming soon
+      </Link>
     </article>
   );
 }
@@ -141,16 +135,6 @@ export function PricingPage({ content, config }: NativeRouteProps) {
               <section key={section.id} id={section.id} className="price-copy">
                 {section.title ? <h2>{section.title}</h2> : null}
                 {section.body ? <p>{renderCopy(section.body)}</p> : null}
-                {section.items ? (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        {item.title ? <strong>{item.title}. </strong> : null}
-                        {item.body ? renderCopy(item.body) : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
               </section>
             ),
           )}
