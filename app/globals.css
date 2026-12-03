@@ -99,7 +99,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 .header-nav {
   display: flex;
   gap: 16px;
-  margin-left: 12px;
+  margin-left: auto;
 }
 .header-nav a {
   color: var(--text);
@@ -112,18 +112,6 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 .header-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 
 .header-end { margin-left: auto; display: flex; align-items: center; }
-.sign-in {
-  color: #f4f0e6;
-  background: #2a3548;
-  text-decoration: none;
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 16px;
-  border-radius: 8px;
-  font-weight: 700;
-}
-.sign-in:hover { background: #f0c84a; color: var(--ink); }
 .phone-menu { display: none; position: absolute; }
 .phone-menu summary {
   list-style: none;
@@ -550,17 +538,22 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
   align-items: stretch;
 }
 .plan-card {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--sheet);
+  color: var(--ink);
   border-radius: 10px;
   padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+.plan-card.is-popular {
+  background: #243044;
+  color: #f4efe4;
+  outline: 3px solid #e6b325;
+}
 .plan-card h2 { margin: 0; font-size: 22px; }
 .plan-feel { margin: 0; font-size: 17px; }
-.plan-price, .plan-figure { margin: 8px 0; font-size: 40px; font-weight: 700; line-height: 1.1; color: #f4efe4; }
+.plan-price, .plan-figure { margin: 8px 0; font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--ink); }
 .plan-price span { font-size: 16px; font-weight: 500; }
 .plan-card ul { margin: 0; padding-left: 1.1em; }
 .plan-card li { margin: 0 0 6px; }
@@ -594,10 +587,11 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
   align-items: stretch;
 }
 .plan-row.is-off { display: none; }
-.plan-card .price { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 8px 0; color: #f4efe4; }
+.plan-card .price { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 8px 0; color: var(--ink); }
 .plan-card .price span { font-size: 16px; font-weight: 500; }
 .plan-card.featured { background: #243044; outline: 3px solid #e6b325; }
-.plan-card .plan-wait { margin: 12px 0 0; color: #d5dbe4; }
+.plan-card .plan-wait { margin: 12px 0 0; color: #4a5568; }
+.plan-card.is-popular .plan-wait { color: #f4efe4; }
 .plan-card .btn { width: 100%; margin-top: 12px; }
 .plan-row .plan-card { width: auto; min-width: 0; }
 .compare tbody tr:nth-child(even) { background: #f7f1e0; }
@@ -723,13 +717,25 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.plan-card .plan-figure {
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: #1c2433;
+.plan-card .plan-figure,
+.plan-card .plan-period,
+.plan-card .plan-note,
+.plan-card .plan-benefit,
+.plan-card .plan-mark,
+.plan-card h3,
+.plan-card li {
+  color: var(--ink);
 }
-.plan-card.is-popular .plan-figure { color: #f4efe4; }
+.plan-card.is-popular .plan-figure,
+.plan-card.is-popular .plan-period,
+.plan-card.is-popular .plan-note,
+.plan-card.is-popular .plan-benefit,
+.plan-card.is-popular .plan-mark,
+.plan-card.is-popular h3,
+.plan-card.is-popular li,
+.plan-card.is-popular .plan-wait {
+  color: #f4efe4;
+}
 @media (min-width: 801px) {
   .phone-menu summary { display: none; }
 }
