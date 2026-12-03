@@ -1,0 +1,16 @@
+{
+  "name": "AI Summarizer",
+  "short_name": "AI Summarizer",
+  "description": "Paste a long article, paper, or meeting note and get a short summary you can copy. No sign-up for the free extractive summary.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1c2433",
+  "theme_color": "#1c2433",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

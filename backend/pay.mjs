@@ -1,0 +1,146 @@
+import { FREE_LIMITS, limitsFor, normalizeTier, periodActive, planLimitsPayload } from "./plans.mjs";
+import { readSession, upsertSession } from "./auth.mjs";
+import { wantsHtml } from "./http.mjs";
+import { json, readJson, safePath } from "./http.mjs";
+
+const PRICES = {
+  plus: { month: 700, year: 7000, label: "Plus" },
+  studio: { month: 1200, year: 12000, label: "Studio" },
+};
+
+function paymentReady(env) {
+  return Boolean(String(env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID || "").trim())
+    && Boolean(String(env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY || "").trim());
+}
+
+function callerLimits(session) {
+  const tier = normalizeTier(session?.plan);
+  const paid = Boolean(tier && periodActive(session));
+  if (!paid) {
+    return {
+      paid: false,
+      plan: null,
+      limits: {
+        words: FREE_LIMITS.words,
+        cloud_generations: 0,
+        per_period: 0,
+        history_hours: 0,
+      },
+      used: { cloud_generations: 0 },
+    };
+  }
+  const limits = limitsFor(tier);
+  return {
+    paid: true,
+    plan: tier,
+    limits: {
+      words: limits.words,
+      max_words: limits.words,
+      cloud_generations: limits.perPeriod,
+      per_period: limits.perPeriod,
+      history_hours: limits.historyHours,
+      history_days: tier === "studio" ? 90 : 30,
+    },
+    used: { cloud_generations: 0 },
+  };
+}
+
+export async function handlePlan(request, env) {
+  const url = new URL(request.url);
+  const sessionId = url.searchParams.get("session_id");
+  if (sessionId) {
+    if (!env.DB) return json({ status: "pending", plan: null, paid: false });
+    const row = await env.DB.prepare(
+      "SELECT plan, status, period_end FROM shipsite_sessions WHERE provider_customer = ? OR id = ?",
+    )
+      .bind(sessionId, sessionId)
+      .first();
+    if (!row) return json({ status: "pending", plan: null, paid: false });
+    const tier = normalizeTier(row.plan);
+    const status = row.status === "refunded" || row.status === "canceled" ? row.status : "active";
+    return json({ status, plan: tier, paid: status === "active" && Boolean(tier) });
+  }
+  const session = await readSession(request, env);
+  const base = callerLimits(session);
+  if (session && base.paid && env.DB) {
+    const used = await env.DB.prepare(
+      `SELECT COUNT(*) AS n FROM cloud_summaries
+       WHERE user_id = ? AND status = 'complete' AND created_at >= ? AND created_at < ?`,
+    )
+      .bind(session.id, session.period_start, session.period_end)
+      .first();
+    base.used = { cloud_generations: Number(used?.n || 0) };
+  }
+  return json({ ...base, plans: planLimitsPayload(), offers: [] });
+}
+
+export async function handleCheckout(request, env) {
+  const url = new URL(request.url);
+  const plan = normalizeTier(url.searchParams.get("plan") || "");
+  const period = url.searchParams.get("period") === "year" ? "year" : "month";
+  if (!plan || !PRICES[plan]) return json({ error: "invalid_request", detail: "Unknown plan." }, 400);
+  const session = await readSession(request, env);
+  if (!session) {
+    const next = `/api/pay/checkout?plan=${plan}&period=${period}`;
+    if (wantsHtml(request)) {
+      return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(next)}`, url.origin), 302);
+    }
+    return json({ error: "sign_in_required", detail: "Sign in to use a cloud summary." }, 401);
+  }
+  if (!paymentReady(env)) {
+    if (wantsHtml(request)) {
+      return Response.redirect(new URL("/pricing/?checkout=payment_not_connected", url.origin), 302);
+    }
+    return json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
+  }
+  const price = PRICES[plan][period];
+  return json({
+    error: "payment_not_connected",
+    detail: "Checkout is not connected yet.",
+    plan,
+    period,
+    amount_usd_cents: price,
+  }, 503);
+}
+
+export async function handlePortal(request, env) {
+  const session = await readSession(request, env);
+  if (!session) {
+    if (wantsHtml(request)) {
+      const next = safePath(new URL(request.url).searchParams.get("next") || "/account/");
+      return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(next)}`, request.url), 302);
+    }
+    return json({ error: "sign_in_required", detail: "Sign in to manage your plan." }, 401);
+  }
+  if (wantsHtml(request)) {
+    return Response.redirect(new URL("/account/?portal=payment_not_connected", request.url), 302);
+  }
+  return json({ error: "payment_not_connected", detail: "Billing portal is not connected yet." }, 503);
+}
+
+export async function handleWebhook(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  if (!body) return json({ error: "invalid_json" }, 400);
+  const eventId = typeof body.id === "string" ? body.id : "";
+  const tier = normalizeTier(body.plan || body.metadata?.shipsite_tier_id || "");
+  const userId = typeof body.user_id === "string" ? body.user_id : "";
+  if (!eventId || !tier || !userId || !env.DB) return json({ ok: true, ignored: true });
+  const seen = await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = ? AND props = ?")
+    .bind("webhook", eventId)
+    .first();
+  if (seen) return json({ ok: true, duplicate: true });
+  const now = new Date();
+  const periodEnd = new Date(now.getTime() + (body.period === "year" ? 365 : 30) * 86400000);
+  await upsertSession(env, {
+    id: userId,
+    email: typeof body.email === "string" ? body.email : "",
+    plan: tier,
+    status: body.type === "refund" ? "refunded" : "active",
+    period_start: now.toISOString(),
+    period_end: periodEnd.toISOString(),
+    provider_customer: typeof body.customer === "string" ? body.customer : "",
+  });
+  await env.DB.prepare("INSERT INTO shipsite_events (name, props) VALUES (?, ?)").bind("webhook", eventId).run();
+  return json({ ok: true });
+}

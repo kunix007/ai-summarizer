@@ -1,0 +1,455 @@
+{
+  "title": "AI Summarizer: Free Text Summary, No Sign-up",
+  "description": "AI Summarizer shortens pasted English into a copyable extractive summary in your browser. No sign-up. A paid plan adds a cleaner cloud summary.",
+  "h1": "AI Summarizer for pasted text",
+  "heroText": "Paste English and copy a shorter version before you finish reading. The free result is an extractive summary made on your own device, with no sign-up and no count. A paid plan adds one cleaner summary from a stronger cloud model, and sends that paste to the site's server after the plan is checked.",
+  "ctas": [
+    {
+      "label": "Summarize pasted text",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What you give, and get back",
+      "body": "Paste the passage, pick a length and a shape, then copy the short version. The free result is ready on this page.",
+      "items": [
+        {
+          "title": "Paste text",
+          "body": "Paste English from an article, a paper, or meeting notes. A paste past the free stop still shortens only the opening part on your device."
+        },
+        {
+          "title": "Paragraph or key points",
+          "body": "A paragraph summary is one block you can paste into notes. Key points are separate lines you can scan."
+        },
+        {
+          "title": "Short, medium, or long",
+          "body": "Short keeps a few sentences. Medium keeps more of the argument. Long keeps the most sentences the extractive summary can still fit."
+        },
+        {
+          "title": "Copy it",
+          "body": "The short version is selectable. Copy it into the document you are already writing."
+        },
+        {
+          "title": "When the month is used",
+          "body": "A paid plan that has used its cloud generations this month says so. It does not invent a second short version. The device path still runs."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does",
+      "title": "What this page is for",
+      "body": "The free path is an extractive summary: it keeps original sentences and drops the rest. It does not write new sentences.",
+      "items": [
+        {
+          "title": "Articles and papers",
+          "body": "Use it on one English passage you are reading now. The short version is meant to be copied, then checked against the page you still have open."
+        },
+        {
+          "title": "Meeting notes",
+          "body": "A long note becomes a paragraph or a short list of the sentences that carry the decisions."
+        },
+        {
+          "title": "No sign-up",
+          "body": "The first short version needs no account and no payment. Sign-in starts when you buy a plan or open summary history."
+        },
+        {
+          "title": "Where the free one runs",
+          "body": "The free result is made on your own device. That paste is not uploaded, and it is not sent to a model."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "How a paste becomes a short version",
+      "body": "A short library note shows what stays and what drops. Your paste replaces it.",
+      "steps": [
+        {
+          "title": "Prepare the paste",
+          "body": "Paste one passage. Leave the rest of the page out, including the title if you do not need it in the short version."
+        },
+        {
+          "title": "Pick a length",
+          "body": "Start with short if you only need the claim. Move to medium when the short version skips a reason you still want."
+        },
+        {
+          "title": "Pick the shape",
+          "body": "Use a paragraph under a heading. Use key points when the source is a numbered list of decisions."
+        },
+        {
+          "title": "Read the kept lines",
+          "body": "A library note about late fees might keep \"Books are due in three weeks\" and drop the shelf number. If a number you need is missing, it was not selected."
+        },
+        {
+          "title": "Copy, then check",
+          "body": "Paste the short version beside the source. Add any fact the selection skipped before you send it on."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the free result will not do",
+      "body": "The free path stops at 1,200 words. Plus and Studio accept a longer paste.",
+      "items": [
+        {
+          "title": "1,200 words",
+          "body": "Free use shortens that opening on this device. A longer paste needs a paid plan, and the table below names each cap."
+        },
+        {
+          "title": "English paste only",
+          "body": "The box expects English prose. It does not fetch a link, open a file, or take a video."
+        },
+        {
+          "title": "Sentences, not a rewrite",
+          "body": "An extractive summary can keep a side point and drop the main claim. It is not a paraphrase and not a grade."
+        },
+        {
+          "title": "Nothing sensitive",
+          "body": "Do not paste passwords, health records, or other sensitive personal information. You can still shorten a public page."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Paid plans",
+      "body": "Plans are for readers who want a cleaner cloud summary, a saved result, or both. Prices and counts are on the cards.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Runs on your device, with no sign-in and no count. No cloud generations are free."
+        },
+        {
+          "title": "Plus monthly",
+          "body": "40 cloud generations a month. A Plus result is the one a reader copies into notes and checks against the source still open."
+        },
+        {
+          "title": "Plus yearly",
+          "body": "The same monthly count, paid once for the year. The pricing page shows the monthly equivalent and the share saved."
+        },
+        {
+          "title": "Studio monthly",
+          "body": "80 cloud generations a month. Studio is the heavier month: twice the cloud count, for a paper section or a long set of notes."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "The same Studio count, paid once for the year, with the monthly equivalent on the pricing page."
+        },
+        {
+          "title": "After the allowance",
+          "body": "When the cloud count is gone, the device path still shortens the free-length opening. A larger plan is the other next step."
+        }
+      ],
+      "table": {
+        "caption": "What you pay and what each plan changes",
+        "columns": [
+          "Plan",
+          "Today",
+          "Cloud runs",
+          "Each paste",
+          "Kept"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "None",
+              "1,200 words",
+              "Not saved"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Plus monthly",
+              "$7",
+              "40 a month",
+              "8,000 words",
+              "30 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-plus",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Plus yearly",
+              "$70 billed yearly",
+              "40 a month",
+              "8,000 words",
+              "30 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-plus-year",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Studio monthly",
+              "$12",
+              "80 a month",
+              "15,000 words",
+              "90 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Studio yearly",
+              "$120 billed yearly",
+              "80 a month",
+              "15,000 words",
+              "90 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio-year",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://site.example/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "prepare",
+      "title": "Prepare the paste",
+      "body": "A cleaner paste gives a cleaner selection. The page cannot see what you left in another tab.",
+      "steps": [
+        {
+          "title": "One passage",
+          "body": "Keep the box to one article, one paper section, or one set of notes. A second document in the same box gets mixed into the selection."
+        },
+        {
+          "title": "Drop the chrome",
+          "body": "Remove menus, share buttons, and cookie banners. Those lines can outscore the finding."
+        },
+        {
+          "title": "Keep the caveat",
+          "body": "If a sentence says the result applies only to one group, leave that sentence in the paste."
+        },
+        {
+          "title": "English only",
+          "body": "Other languages are not scored. Translate first if the source is not English."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "After you copy the summary",
+      "body": "The copy is yours to use in notes. What you do next depends on whether you still need the source open.",
+      "items": [
+        {
+          "title": "Quote with the source",
+          "body": "If you cite a sentence, keep the article title and the author beside it. The short version is not a citation."
+        },
+        {
+          "title": "Mark the gaps",
+          "body": "Write the missing number or condition in your own notes before you close the original tab."
+        },
+        {
+          "title": "Wording can change",
+          "body": "A cloud result may use different wording than the free sentences. Check both against the source if you run one."
+        },
+        {
+          "title": "A result that looks wrong",
+          "body": "Send the input and the result you expected through the [contact form](/contact/). Do not paste a password or a card number."
+        },
+        {
+          "title": "How the sentences are chosen",
+          "body": "The method page explains [how this summary is made](/how-summaries-are-made/), including why a point can drop out."
+        }
+      ]
+    },
+    {
+      "id": "not-this",
+      "title": "Jobs this page refuses",
+      "body": "Several nearby tools do a different job. This page stays on one paste and one short version.",
+      "items": [
+        {
+          "title": "Not a checker",
+          "body": "It does not score originality, flag AI writing, or grade a citation."
+        },
+        {
+          "title": "Not a rewriter",
+          "body": "A paraphrase, a humanizer, and a grammar pass are other products."
+        },
+        {
+          "title": "Not a meeting app",
+          "body": "It does not record a call, transcribe speech, or join a calendar."
+        },
+        {
+          "title": "Not official",
+          "body": "AI Summarizer is an independent site run by its owner. It is not affiliated with the tools named below."
+        }
+      ]
+    },
+    {
+      "id": "public-pages",
+      "title": "What other pages charge",
+      "body": "Public pages for the same job name a price or a sign-up rule. The [Summarizer.org comparison](/vs-summarizer-org/) sets those pages beside this one.",
+      "items": [
+        {
+          "title": "Summarizer.org",
+          "body": "As of 2 Dec 2026, [Summarizer.org pricing](https://www.summarizer.org/pricing-plans) lists three monthly plans: GO, PLUS, and PRO."
+        },
+        {
+          "title": "Summary.ai",
+          "body": "As of 2 Dec 2026, [Summary.ai pricing](https://summary.ai/pricing/) is a meeting app with one free summary, then a weekly or yearly price."
+        },
+        {
+          "title": "Scribbr and Grammarly",
+          "body": "[Scribbr's summarizer](https://www.scribbr.com/text-summarizer/) and [Grammarly's summarizer](https://www.grammarly.com/ai/ai-writing-tools/summarizing-tool) are separate products. AI Summarizer is not affiliated with either."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "title": "Shorten the page you have open",
+      "body": "Paste it and copy the short version."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is pasted text used to train a model?",
+      "answer": "No. Pasted text is not used to train a model, and it is not republished. A paid run is used for that generation only."
+    },
+    {
+      "question": "Can I paste meeting notes that are already typed?",
+      "answer": "Yes, if they are English text you can already read. A live call is not transcribed here. Treat the notes as any other passage."
+    },
+    {
+      "question": "Can I force one sentence to stay?",
+      "answer": "No. The selection is automatic. A line you must keep has to be copied from the source into your own notes."
+    },
+    {
+      "question": "Can I use the short version in a school paper?",
+      "answer": "You can use it as a reading aid. Quote the source, not the short version, and follow your school's citation rules."
+    },
+    {
+      "question": "Do I need to install an app?",
+      "answer": "No. The summary runs in the browser you already have open. There is nothing to download."
+    },
+    {
+      "question": "Where do I ask about a bill?",
+      "answer": "Billing questions go through the [contact form](/contact/) and can name the plan. Card numbers stay with the payment provider."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/#webpage",
+        "url": "https://site.example/",
+        "name": "AI Summarizer: Free Text Summary, No Sign-up",
+        "description": "AI Summarizer shortens pasted English into a copyable extractive summary on your device. No sign-up. A cleaner cloud summary is sold on a paid plan.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "about": {
+          "@id": "https://site.example/#app"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "AI Summarizer",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "AI Summarizer",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "AI Summarizer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Paste English and copy an extractive summary made on your device, with no sign-up.",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is pasted text used to train a model?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pasted text is not used to train a model, and it is not republished. A paid run is used for that generation only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I paste meeting notes that are already typed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, if they are English text you can already read. A live call is not transcribed here. Treat the notes as any other passage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I force one sentence to stay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The selection is automatic. A line you must keep has to be copied from the source into your own notes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the short version in a school paper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use it as a reading aid. Quote the source, not the short version, and follow your school's citation rules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install an app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The summary runs in the browser you already have open. There is nothing to download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do I ask about a bill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Billing questions go through the contact form and can name the plan. Card numbers stay with the payment provider."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

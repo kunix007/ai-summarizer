@@ -1,0 +1,1598 @@
+{
+  "title": "AI Summarizer",
+  "description": "Paste a long article, paper, or meeting note and get a short summary you can copy. No sign-up for the free extractive summary.",
+  "brandName": "AI Summarizer",
+  "domain": "ai-summarizer.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Summarizer: Free Text Summary, No Sign-up",
+      "description": "AI Summarizer shortens pasted English into a copyable extractive summary in your browser. No sign-up. A paid plan adds a cleaner cloud summary.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Summarizer",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8633e1d662c103028c1edde49a7fa3c1988ca54d7afdee60cf81a13f437a3f2b",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:94a8b961d7286ea63c433e1d5eb739eff0a8e4e694e9dc3b13b7ac64deaf0bd6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Summarizer pricing: Plus $7, Studio $12",
+      "description": "AI Summarizer pricing for a cleaner cloud summary. Plus is $7 a month for 40 generations. Studio is $12 a month for 80. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ff68c280d0f91066dd04c788d544de63f3adf8a1ecdb8f7097cd026f7b390731",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:2175ca9d802268580d57f69b6eea3c978dac5f5873c448704641284a687c3dc2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/account/",
+      "contentKey": "account",
+      "title": "AI Summarizer account: your summaries",
+      "description": "Signed-in buyers can reopen cloud summaries they already paid for. The free extractive summary stays on the device and is not stored here.",
+      "index": false,
+      "canonical": "/account/",
+      "navLabel": "Account",
+      "role": "account",
+      "routeArchetype": "account",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/account/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "de0b6563b03ea1a18c2d01eb39fe3cb3916adad9f1a3837431666ef8cad3b577",
+      "requiredStates": [
+        "unauthenticated_redirect",
+        "loading",
+        "ready",
+        "error",
+        "session_expired"
+      ],
+      "requiredActions": [
+        "load_session_identity",
+        "navigate_account_sections",
+        "logout"
+      ],
+      "copyContractRef": "copy:5055ed69d0deab0836b4e32abba4d1c70af186a53976cad360c934be8151b058",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Summarizer",
+      "description": "Write to AI Summarizer through the form on this page. Include the paste and the result you expected if a summary looks wrong.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "86f828c4f2a69e1161fd9390415d2ec51f20e18683f35ea2f865829b79034604",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b9d67dca1ca696daca55384d2e23f96ddde63217d7416254b9c66f24bcb83aa7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Summarizer privacy",
+      "description": "How AI Summarizer handles a paste: the free summary stays on your device, and a cloud generation sends the text to the site's server.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "baad3baa31dd358da3b3d2d02477305ad47ea0db6550c50794dda7194fc59157",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f41bf21caf25b74ea398a3fa33ddb9d486e77dae7499acdc7a946e8c96c961a4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Summarizer terms",
+      "description": "Terms for using AI Summarizer: an independent site, English paste only, paid cloud generations billed as the pricing page states.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "01df821d6622a8cad3be1358cda2980eb7e34cca683fd2414bc37db3f52a11f1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3e489797cf3c35302245a5bc86736a80215c13636b40e3e1167c16699e52000e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "AI Summarizer refunds",
+      "description": "How a refund works after you buy a plan on AI Summarizer: who decides it, where the money goes, and what to include if you write in.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "382e28efd774dd2b7ba8ef4c7c66522ca8d03af5adee536074deb2e559b60b81",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a20181539f8e417ea77c6c2511732c5a0e3ac21d003ea5f9b03eb89dfcfeb975",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/vs-summarizer-org/",
+      "contentKey": "vs-summarizer-org",
+      "title": "AI Summarizer compared with Summarizer.org",
+      "description": "An honest comparison of AI Summarizer and Summarizer.org: word limits, history, prices read on 2 December 2026, and what each tool actually returns.",
+      "index": false,
+      "canonical": "/vs-summarizer-org/",
+      "navLabel": "Compare",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/vs-summarizer-org/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "da76a146a8eaba24c3abde182235f2a4e61b3d7ffed17cb74fa1c9b6fd8434f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3b0b852cb463e46b9f2cc09071bbdd54f9bda56fcfbb717eaa2c4b42b60c4a31",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/how-summaries-are-made/",
+      "contentKey": "how-summaries-are-made",
+      "title": "AI Summarizer: how summaries are made",
+      "description": "How AI Summarizer makes a summary: original sentences chosen on your device, or one cleaner cloud summary on a paid plan. What each method leaves out.",
+      "index": false,
+      "canonical": "/how-summaries-are-made/",
+      "navLabel": "How it works",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-summaries-are-made/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4cb0e15e613fd1375353c8652fa145135c97545deef09e8845277b69fc213e96",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6480b52c081a6a810d2e0924b0b39c2fe2ce9bae33fdd896f3950f3eebc1ddcd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About AI Summarizer",
+      "description": "AI Summarizer is an independent site run by its owner. It turns a pasted English text into a copyable summary on your device, with a paid cloud summary when you want one.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "01e1010377ad951a229e4ab342030ef656c2bbce15daafaa11ff11e97507f747",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6fafeb2d7348478f91e0909af1df1bcfad4a303cc55ba48c942cc51c93412be0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Summarizer",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Account",
+      "href": "/account/"
+    }
+  ],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Compare",
+          "href": "/vs-summarizer-org/"
+        },
+        {
+          "label": "How it works",
+          "href": "/how-summaries-are-made/"
+        }
+      ]
+    }
+  ],
+  "navMore": [],
+  "design": {
+    "background": "#1c2433",
+    "surface": "#243044",
+    "text": "#f4f0e6",
+    "accent": "#e6b325",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "Ink stage with one tool card, then a reading column for ever",
+    "navigationModel": "Short header group, account and pricing at the right edge, t",
+    "heroComposition": "One headline line and one sentence on the ink field, the too",
+    "radiusFamily": "10px on the card, 8px on controls, sharper than a pill",
+    "buttonGeometry": "Filled rectangle, 48px tall, no shadow",
+    "surfaceTreatment": "The tool card is one step lighter than the ink field; the re",
+    "backgroundTexture": "None. The ink field is flat.",
+    "dataDisplay": "Plan facts in one table; kept sentences as marked lines, not",
+    "iconLanguage": "No icon tiles. The mark is three sentence rules, the middle",
+    "sectionSequence": [
+      "tool",
+      "what-it-does",
+      "example",
+      "limits",
+      "plans",
+      "prepare",
+      "after",
+      "not-this",
+      "public-pages",
+      "close"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Marker bar draws across a kept sentence when the result arri",
+      "Primary button deepens on press",
+      "Progress bar fills while sentences are scored"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#1c2433",
+      "surface": "#243044",
+      "text": "#f4f0e6",
+      "accent": "#e6b325",
+      "secondary": "#d7c4a3",
+      "gradient": {
+        "angle": 150,
+        "from": "#343531",
+        "to": "#594f2f"
+      },
+      "font": "\"Karla\", \"Avenir Next\", \"Segoe UI\", sans-serif",
+      "headingFont": "\"Literata\", \"Iowan Old Style\", Georgia, serif"
+    },
+    "variantDefaults": {
+      "hero": "headline and one sentence, no eyebrow, no picture",
+      "tool": "one bounded card, one filled button",
+      "cards": "fill one step from the ground, no icon, no outline",
+      "table": "paper sheet, rows separated by space not rules"
+    },
+    "aestheticDirection": "ink desk, marker keep",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.3
+      },
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "AI Summarizer for pasted text",
+      "lede": "Paste English and copy a shorter version before you finish reading."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one line of headline and one sentence on the ink field, no p",
+              "source": "tool",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "ink card: paste left, length and shape on one row, yellow ex",
+              "source": "tool",
+              "emphasis": "lead",
+              "capability": "extractive-summary",
+              "motion": "kept sentences arrive in place, marker bar draws across each"
+            },
+            {
+              "type": "tool",
+              "variant": "one underlined action under the free result, never a second",
+              "source": "tool",
+              "emphasis": "quiet",
+              "capability": "cloud-summary"
+            },
+            {
+              "type": "prose",
+              "source": "what-it-does",
+              "emphasis": "normal"
+            },
+            {
+              "type": "media",
+              "variant": "photograph set as a wide proof under the example heading, ca",
+              "source": "example"
+            },
+            {
+              "type": "steps",
+              "source": "example"
+            },
+            {
+              "type": "cards",
+              "variant": "four facts, no icons",
+              "source": "limits"
+            },
+            {
+              "type": "table",
+              "source": "plans",
+              "mobilePresentation": "cards"
+            },
+            {
+              "type": "steps",
+              "source": "prepare"
+            },
+            {
+              "type": "cards",
+              "variant": "plain list, no icons",
+              "source": "after"
+            },
+            {
+              "type": "cards",
+              "variant": "refusals as a short list",
+              "source": "not-this"
+            },
+            {
+              "type": "prose",
+              "source": "public-pages"
+            },
+            {
+              "type": "faq",
+              "source": "tool"
+            },
+            {
+              "type": "actions",
+              "variant": "one verb link back to the tool on this page",
+              "source": "close",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "source": "tool",
+            "emphasis": "lead",
+            "capability": "extractive-summary"
+          },
+          {
+            "type": "tool",
+            "source": "tool",
+            "emphasis": "quiet",
+            "capability": "cloud-summary"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-does"
+          },
+          {
+            "type": "media",
+            "source": "example"
+          },
+          {
+            "type": "steps",
+            "source": "example"
+          },
+          {
+            "type": "cards",
+            "source": "limits"
+          },
+          {
+            "type": "table",
+            "source": "plans",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "steps",
+            "source": "prepare"
+          },
+          {
+            "type": "cards",
+            "source": "after"
+          },
+          {
+            "type": "cards",
+            "source": "not-this"
+          },
+          {
+            "type": "prose",
+            "source": "public-pages"
+          },
+          {
+            "type": "faq",
+            "source": "tool"
+          },
+          {
+            "type": "actions",
+            "source": "close"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "plans"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/account/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "what-is-saved"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-saved"
+          },
+          {
+            "type": "steps",
+            "source": "not-stored"
+          },
+          {
+            "type": "cards",
+            "source": "delete-one"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "what-this-cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/vs-summarizer-org/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "where-they-are-stronger"
+          },
+          {
+            "type": "table",
+            "source": "word-limit",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "cards",
+            "source": "history"
+          },
+          {
+            "type": "cards",
+            "source": "price-checked"
+          },
+          {
+            "type": "cards",
+            "source": "what-this-site-does"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/how-summaries-are-made/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "answer"
+          },
+          {
+            "type": "prose",
+            "source": "extractive"
+          },
+          {
+            "type": "prose",
+            "source": "generative"
+          },
+          {
+            "type": "prose",
+            "source": "omissions"
+          },
+          {
+            "type": "prose",
+            "source": "privacy"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "who-it-is-for"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "source": "what-it-does-not-do"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-processed"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-not-done"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "plans-and-limits"
+          },
+          {
+            "type": "prose",
+            "source": "law"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "who-decides"
+          },
+          {
+            "type": "steps",
+            "source": "where-it-goes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "extractive-summary",
+      "title": "Extractive summary",
+      "jtbd": "Paste English text up to 1,200 words, choose short, medium, or long and paragraph or key points, then extract original sentences into a copyable summary in the browser.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Paste text",
+          "placeholder": "Paste the passage",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "An English article, paper section, or typed meeting note of a few hundred to 1,200 words"
+          }
+        },
+        {
+          "id": "length",
+          "kind": "select",
+          "label": "Short, medium, or long",
+          "required": true,
+          "options": [
+            {
+              "value": "short",
+              "label": "Short"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "long",
+              "label": "Long"
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "kind": "select",
+          "label": "Paragraph or key points",
+          "required": true,
+          "options": [
+            {
+              "value": "paragraph",
+              "label": "Paragraph"
+            },
+            {
+              "value": "points",
+              "label": "Key points"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Copyable extractive summary",
+        "description": "Split the paste into sentences on . ! ?. Drop stopwords a, an, the, of, and, or, to, in, on, for, with, at, by, from, is, are, was, were, be, it, its, this, that, as, if, so, not, no, but, into, over,"
+      },
+      "acceptance": [
+        {
+          "id": "short-paragraph",
+          "given": {
+            "source": "The library closes at eight. Students may renew books online before the library closes. Late fees start the next morning.",
+            "length": "short",
+            "shape": "paragraph"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "The library closes at eight."
+            },
+            {
+              "kind": "not-contains",
+              "value": "Late fees"
+            }
+          ]
+        },
+        {
+          "id": "medium-points",
+          "given": {
+            "source": "The library closes at eight. Students may renew books online before the library closes. Late fees start the next morning.",
+            "length": "medium",
+            "shape": "points"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "- The library closes at eight."
+            },
+            {
+              "kind": "contains",
+              "value": "- Students may renew books online before the library closes."
+            },
+            {
+              "kind": "not-contains",
+              "value": "Late fees"
+            }
+          ]
+        },
+        {
+          "id": "too-short",
+          "given": {
+            "source": "Too short to score.",
+            "length": "short",
+            "shape": "paragraph"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter at least 10 words."
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free extract stays on this device. A paid plan sends the paste to the site's server."
+    },
+    {
+      "id": "cloud-summary",
+      "title": "Cloud summary",
+      "jtbd": "For a paid plan with remaining runs, send the pasted text to Gemini Flash on the owner's billed key and return one cleaner summary the visitor can copy after the server checks the plan.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Paste text",
+          "placeholder": "Paste the passage",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "The same English paste the visitor already extracted, up to the plan length"
+          }
+        },
+        {
+          "id": "length",
+          "kind": "select",
+          "label": "Short, medium, or long",
+          "required": true,
+          "options": [
+            {
+              "value": "short",
+              "label": "Short"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "long",
+              "label": "Long"
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "kind": "select",
+          "label": "Paragraph or key points",
+          "required": true,
+          "options": [
+            {
+              "value": "paragraph",
+              "label": "Paragraph"
+            },
+            {
+              "value": "points",
+              "label": "Key points"
+            }
+          ]
+        },
+        {
+          "id": "plan-state",
+          "kind": "select",
+          "label": "Paid plan remaining cloud generations",
+          "required": true,
+          "options": [
+            {
+              "value": "ready",
+              "label": "Runs remaining"
+            },
+            {
+              "value": "empty",
+              "label": "None left this month"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Cleaner cloud summary",
+        "description": "When plan_state is ready, one cleaner summary the visitor can copy, wording from the model, non-empty, and it keeps a word from the paste. When plan_state is empty, the page says No cloud generations"
+      },
+      "acceptance": [
+        {
+          "id": "paid-run",
+          "given": {
+            "source": "The library closes at eight. Students may renew books online before the library closes.",
+            "length": "short",
+            "shape": "paragraph",
+            "plan-state": "ready"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "library"
+            }
+          ]
+        },
+        {
+          "id": "none-left",
+          "given": {
+            "source": "The library closes at eight. Students may renew books online before the library closes.",
+            "length": "short",
+            "shape": "paragraph",
+            "plan-state": "empty"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No cloud generations left this month."
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "A cloud generation sends the paste to the site's server, which calls Gemini Flash on the owner's billed key after it checks the plan. The free extract never takes this path."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "text-transform"
+    ],
+    "toolPromises": [
+      "Paste English text up to 1,200 words, choose short, medium, or long and paragraph or key points, then extract original sentences into a copyable summary in the browser.",
+      "For a paid plan with remaining runs, send the pasted text to Gemini Flash on the owner's billed key and return one cleaner summary the visitor can copy after the server checks the plan."
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "f644cdb7733e7383d86dc7da70ab922696446bdf4bf49f5f2b1d6cec376131fc",
+  "assetPlan": [
+    {
+      "path": "/images/marked-page.png",
+      "subject": "Hands marking one line on a printed page with a yellow highlighter",
+      "purpose": "",
+      "alt": "A hand drawing a yellow marker line under one sentence on a printed page",
+      "source": "https://images.pexels.com/photos/6958526/pexels-photo-6958526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Cropped tight and set as a short band under the example, not inside the tool card",
+      "shape": "wide band",
+      "caption": "A reader keeps one line and leaves the rest."
+    },
+    {
+      "path": "/images/open-book.png",
+      "subject": "An open book on a library table",
+      "purpose": "",
+      "alt": "An open book on a wooden library table",
+      "source": "https://images.pexels.com/photos/13183273/pexels-photo-13183273.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photograph-of-an-open-book-13183273/",
+      "license": "pexels-license",
+      "attribution": "Allan Carvalho via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Full width of the reading column, no frame, caption under it"
+    },
+    {
+      "path": "/images/typed-notes.png",
+      "subject": "Typed notes on a desk beside a laptop",
+      "purpose": "",
+      "alt": "Printed notes beside a laptop on a desk",
+      "source": "https://images.pexels.com/photos/12911699/pexels-photo-12911699.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/office-work-in-close-up-12911699/",
+      "license": "pexels-license",
+      "attribution": "Mizuno K via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "what-it-does",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set to the side of the meeting-notes item, not as a hero"
+    },
+    {
+      "path": "/images/page-stack.png",
+      "subject": "A stack of printed pages",
+      "purpose": "",
+      "alt": "A thick stack of printed pages on a table",
+      "source": "https://images.pexels.com/photos/30857714/pexels-photo-30857714.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/vintage-stacked-newspapers-close-up-image-30857714/",
+      "license": "pexels-license",
+      "attribution": "András Szakács via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small, beside the word-stop fact, not a banner"
+    },
+    {
+      "path": "/images/pricing-desk.png",
+      "subject": "A desk with a notebook and a pen, no screens",
+      "purpose": "",
+      "alt": "A notebook and a pen on a wooden desk",
+      "source": "https://images.pexels.com/photos/1174122/pexels-photo-1174122.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-photography-of-notebook-near-pens-1174122/",
+      "license": "pexels-license",
+      "attribution": "Suzy Hazelwood via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "plans",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Narrow, beside the headline, never between the plan cards and the table"
+    },
+    {
+      "path": "/images/folder-shelf.png",
+      "subject": "File folders on a shelf",
+      "purpose": "",
+      "alt": "Manila folders standing on a shelf",
+      "source": "https://images.pexels.com/photos/34293529/pexels-photo-34293529.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/colorful-office-binders-in-storage-shelf-34293529/",
+      "license": "pexels-license",
+      "attribution": "Zulfugar Karimov via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/account/",
+      "sectionId": "what-is-saved",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Beside the saved-list heading, small"
+    },
+    {
+      "path": "/images/letter-desk.png",
+      "subject": "An envelope and a sheet of paper on a desk",
+      "purpose": "",
+      "alt": "An envelope and a blank sheet on a desk",
+      "source": "https://images.pexels.com/photos/4968675/pexels-photo-4968675.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-woman-hand-holding-envelopes-4968675/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small, next to the form, never covering the fields"
+    },
+    {
+      "path": "/images/two-pages.png",
+      "subject": "Two printed pages side by side",
+      "purpose": "",
+      "alt": "Two printed pages lying side by side",
+      "source": "https://images.pexels.com/photos/39618768/pexels-photo-39618768.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-an-open-book-with-visible-text-39618768/",
+      "license": "pexels-license",
+      "attribution": "المتوسمون via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/vs-summarizer-org/",
+      "sectionId": "where-they-are-stronger",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Above the comparison, wide, caption names only what is visible"
+    },
+    {
+      "path": "/images/sentence-closeup.png",
+      "subject": "A close-up of printed sentences, one line marked",
+      "purpose": "",
+      "alt": "Printed sentences with one line marked in yellow",
+      "source": "https://images.pexels.com/photos/5703595/pexels-photo-5703595.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-words-printed-on-book-page-5703595/",
+      "license": "pexels-license",
+      "attribution": "Rahul Shah via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/how-summaries-are-made/",
+      "sectionId": "extractive",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Full reading-column width under the extractive heading"
+    },
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-plus.svg",
+      "subject": "Plus monthly",
+      "purpose": "",
+      "alt": "Plus monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-plus",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-plus-year.svg",
+      "subject": "Plus yearly",
+      "purpose": "",
+      "alt": "Plus yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-plus-year",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-studio.svg",
+      "subject": "Studio monthly",
+      "purpose": "",
+      "alt": "Studio monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-studio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-studio-year.svg",
+      "subject": "Studio yearly",
+      "purpose": "",
+      "alt": "Studio yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-studio-year",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-made.svg",
+      "subject": "Where the summary is made",
+      "purpose": "",
+      "alt": "Where the summary is made",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "where-made",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-allowance.svg",
+      "subject": "Cloud generations a month",
+      "purpose": "",
+      "alt": "Cloud generations a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cloud-allowance",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price-today.svg",
+      "subject": "What you pay today",
+      "purpose": "",
+      "alt": "What you pay today",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "price-today",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sign-in",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/this-site-words.svg",
+      "subject": "AI Summarizer",
+      "purpose": "",
+      "alt": "AI Summarizer",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "this-site-words",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/summarizer-org-words.svg",
+      "subject": "Summarizer.org",
+      "purpose": "",
+      "alt": "Summarizer.org",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "summarizer-org-words",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/so-go.svg",
+      "subject": "GO",
+      "purpose": "",
+      "alt": "GO",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "so-go",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/so-plus.svg",
+      "subject": "PLUS",
+      "purpose": "",
+      "alt": "PLUS",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "so-plus",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/so-pro.svg",
+      "subject": "PRO",
+      "purpose": "",
+      "alt": "PRO",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "so-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#1c2433;--surface:#243044;--text:#f4f0e6;--accent:#e6b325;--secondary:#d7c4a3;--ink:#1c2433;--sheet:#f7f3ea;--line:#9aa3b2;--heading-font:\"Literata\", \"Iowan Old Style\", Georgia, serif;--font:\"Karla\", \"Avenir Next\", \"Segoe UI\", sans-serif;--space-related:12px;--space-group:28px;--space-section:72px;--radius:10px;--content:1200px}html{background:var(--background);color:var(--text)}body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;background:var(--background);color:var(--text)}h1,h2,h3{font-family:var(--heading-font);font-weight:600;line-height:1.2;text-wrap:balance}h1{font-size:46px}h2{font-size:28px}h3{font-size:20px}p,li{text-wrap:pretty;font-size:17px}small,.hint,.count,.quiet{font-size:15px}a{color:var(--secondary)}a:hover{color:var(--text)}a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.page{max-width:var(--content);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}.tool-card{background:var(--surface);border-radius:var(--radius);padding:20px}.tool-card textarea,.tool-card select{background:var(--background);color:var(--text);border:2px solid var(--line);border-radius:8px;min-height:44px;font:inherit}.tool-card textarea:hover,.tool-card select:hover{border-color:#c5cedb}.btn{min-height:48px;padding:12px 22px;border-radius:8px;border:2px solid var(--accent);font:inherit;cursor:pointer}.btn-primary{background:var(--accent);color:var(--ink)}.btn-primary:hover{background:#f0c84a}.btn-primary:active{background:#c49612}.btn-primary[aria-disabled=true]{opacity:.45}.btn-primary:disabled{opacity:.45;cursor:not-allowed}.sheet{background:var(--sheet);color:var(--ink);border-radius:8px;padding:16px}.kept{background:var(--accent);color:var(--ink);padding:2px 6px}.dropped{text-decoration:line-through;opacity:.55}html[data-state=result] .sheet{animation:sheet-in .2s ease}@keyframes sheet-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:900px){.tool-card{padding:16px}h1{font-size:32px}}@media(prefers-reduced-motion:reduce){.kept,.sheet{transition:none;animation:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "extractive-summary",
+      "cloud-summary"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/marked-page.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Summarizer",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Account",
+          "href": "/account/"
+        }
+      ]
+    },
+    {
+      "title": "Read",
+      "links": [
+        {
+          "label": "How it works",
+          "href": "/how-summaries-are-made/"
+        },
+        {
+          "label": "Compare",
+          "href": "/vs-summarizer-org/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Summarizer is an independent site run by its owner. It is not affiliated with Summarizer.org, Summary AI, Quillbot, Scribbr, or Grammarly. A summary is a shorter reading of your paste, not legal, medical, or academic advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "AI Summarizer terms",
+  "description": "Terms for using AI Summarizer: an independent site, English paste only, paid cloud generations billed as the pricing page states.",
+  "h1": "Terms",
+  "heroText": "AI Summarizer is an independent site run by its owner. It is not affiliated with Summarizer.org, Summary AI, or any other tool named on this site for comparison.",
+  "ctas": [
+    {
+      "label": "Read the refunds page",
+      "href": "/refunds/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "You may paste English text and receive a summary of original sentences on your device. Free use stops at 1,200 words. Plus accepts 8,000 words a paste and Studio accepts 15,000. A paid plan may return one cleaner cloud summary after the server checks the plan.",
+      "items": [
+        {
+          "title": "Your paste",
+          "body": "You confirm you have the right to paste the text. The site does not claim ownership of it."
+        },
+        {
+          "title": "No professional advice",
+          "body": "A summary is a shorter reading of the paste. It is not legal, medical, or academic advice."
+        }
+      ]
+    },
+    {
+      "id": "plans-and-limits",
+      "title": "Plans and limits",
+      "body": "Prices, allowances, and billing periods are the ones on the [pricing page](/pricing/). A used-up month does not generate a cloud summary.",
+      "items": [
+        {
+          "title": "Cancel",
+          "body": "You can cancel anytime. The period already paid runs to its end."
+        },
+        {
+          "title": "Refunds",
+          "body": "Refund terms are stated on the [refunds page](/refunds/), not restated here."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Do not use the tool to break the law, to hide the source of a quotation, or to overload the service."
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "title": "Law",
+      "body": "The owner has not named a governing law on this page. A dispute starts with the form on the [contact page](/contact/), and a court applies the law that actually governs the owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms",
+    "url": "https://site.example/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Summarizer"
+    }
+  }
+}

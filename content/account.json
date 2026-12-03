@@ -1,0 +1,131 @@
+{
+  "title": "AI Summarizer account: your summaries",
+  "description": "Signed-in buyers can reopen cloud summaries they already paid for. The free extractive summary stays on the device and is not stored here.",
+  "h1": "Account: your summaries",
+  "heroText": "This page is the record of cloud summaries you already paid for. It is not a second summarizer, and it does not run a new generation. Sign-in exists because checkout created the account; the free path never asks for one.",
+  "ctas": [
+    {
+      "label": "Summarize pasted text",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Review plan prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-saved",
+      "title": "What this page keeps",
+      "body": "A cloud generation that the server accepted is stored so you can copy it again. The list shows the date and the summary, not a new length or format choice.",
+      "items": [
+        {
+          "title": "Copy a past result",
+          "body": "Each saved row is the summary you already received. Copying it does not spend another generation."
+        },
+        {
+          "title": "Only paid generations",
+          "body": "Nothing is listed until a plan has produced a cloud summary. An empty list means none have been stored yet."
+        },
+        {
+          "title": "Bullet points stay as returned",
+          "body": "If you asked for key points, the stored result keeps those bullet points. This page does not reshape them into a paragraph."
+        }
+      ]
+    },
+    {
+      "id": "not-stored",
+      "title": "What never appears here",
+      "body": "The free extractive summary is made on your device from the original text. That text is not uploaded, so this page has no row for it.",
+      "steps": [
+        {
+          "title": "Paste and extract on the home page",
+          "body": "Open [AI Summarizer](/) and paste. The sentences pulled from your text stay in that browser tab."
+        },
+        {
+          "title": "Copy before you leave",
+          "body": "Because the free result is not uploaded, closing the tab clears it. Copy it while the tab is open."
+        },
+        {
+          "title": "Buy only if you want a stored cloud summary",
+          "body": "Plans and the monthly generation counts are on [pricing](/pricing/). A cloud result is the one this page can show again."
+        }
+      ]
+    },
+    {
+      "id": "delete-one",
+      "title": "Remove a saved summary",
+      "body": "Each stored row can be deleted from this page. Deleting a row does not refund the generation that produced it, and it does not restore the allowance.",
+      "items": [
+        {
+          "title": "One row at a time",
+          "body": "Delete removes that summary from your list. It does not delete the plan or the payment."
+        },
+        {
+          "title": "Ask for the account itself to go",
+          "body": "A request to delete the account, not one summary, goes through the [contact form](/contact/), with the email you used at checkout."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is my free summary missing from this list?",
+      "answer": "The free result never leaves your device, so there is no record to show. Only a cloud generation that the server accepted is listed here."
+    },
+    {
+      "question": "Does opening this page use a generation?",
+      "answer": "No. Reading or copying a stored summary does not send the text again and does not spend the month's allowance."
+    },
+    {
+      "question": "Can I change a saved summary's length?",
+      "answer": "No. Length and shape were chosen when you ran it. To get a different summary, start again from the home page with the same text."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/account/#webpage",
+        "url": "https://site.example/account/",
+        "name": "AI Summarizer account: your summaries",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://site.example/account/#article",
+        "headline": "Account: your summaries",
+        "author": {
+          "@id": "https://site.example/#organization"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        },
+        "mainEntityOfPage": "https://site.example/account/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Summarizer",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "AI Summarizer",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}

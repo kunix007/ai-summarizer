@@ -1,0 +1,29 @@
+{
+  "available": [
+    "/images/folder-shelf.png",
+    "/images/letter-desk.png",
+    "/images/marked-page.png",
+    "/images/open-book.png",
+    "/images/page-stack.png",
+    "/images/pricing-desk.png",
+    "/images/sentence-closeup.png",
+    "/images/two-pages.png",
+    "/images/typed-notes.png",
+    "/images/vision-manifest.json",
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-plus.svg",
+    "/images/entities/plan-plus-year.svg",
+    "/images/entities/plan-studio.svg",
+    "/images/entities/plan-studio-year.svg",
+    "/images/entities/where-made.svg",
+    "/images/entities/cloud-allowance.svg",
+    "/images/entities/price-today.svg",
+    "/images/entities/sign-in.svg",
+    "/images/entities/this-site-words.svg",
+    "/images/entities/summarizer-org-words.svg",
+    "/images/entities/so-go.svg",
+    "/images/entities/so-plus.svg",
+    "/images/entities/so-pro.svg"
+  ],
+  "missing": []
+}
