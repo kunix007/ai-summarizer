@@ -13,7 +13,6 @@ import {
   type ShapeId,
 } from "../../lib/summarize";
 import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
-import { CloudSummary } from "./CloudSummary";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 const extractive = capabilityContracts.find((item) => item.id === "extractive-summary");
@@ -267,7 +266,6 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               </>
             ) : null}
           </div>
-          <CloudSummary source={source} length={length} shape={shape} />
         </div>
       </div>
     </section>

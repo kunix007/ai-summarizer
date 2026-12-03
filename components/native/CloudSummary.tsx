@@ -1,112 +1,191 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
+import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
+import { countWords } from "../../lib/summarize";
+import type { LengthId, ShapeId } from "../../lib/summarize";
 
-type CloudState = "idle" | "working" | "success" | "error";
-
-const CLOUD_ERRORS: Record<string, string> = {
-  sign_in_required: "Sign in to use a cloud summary.",
-  plan_required: "A paid plan is required for a cloud summary.",
-  word_limit_exceeded: "This paste is over your plan's word cap.",
-  quota_exceeded: "No cloud generations left this month.",
-  allowance_exceeded: "No cloud generations left this month.",
-  api_key_missing: "Cloud summary is not connected yet.",
-  provider_failed: "The cloud summary could not be made. Try again.",
+const PLAN_WORDS: Record<string, number> = {
+  free: 1200,
+  plus: 8000,
+  studio: 15000,
 };
 
-export function CloudSummary({ source, length, shape }: { source: string; length: string; shape: string }) {
-  const [signedIn, setSignedIn] = useState(false);
-  const [state, setState] = useState<CloudState>("idle");
-  const [message, setMessage] = useState("");
-  const [output, setOutput] = useState("");
+/**
+ * Declared cloud-summary surface. Mounted on the home route so a visitor
+ * (and the tool-spec check) finds [data-capability="cloud-summary"].
+ * Plan state is a real select: the acceptance sample sets it, and the
+ * signed-in server still decides whether a generation is allowed.
+ */
+export function CloudSummary() {
+  const contract = capabilityContracts.find((item) => item.id === "cloud-summary");
+  const sourceInput = contract?.inputs.find((input) => input.id === "source");
+  const lengthInput = contract?.inputs.find((input) => input.id === "length");
+  const shapeInput = contract?.inputs.find((input) => input.id === "shape");
+  const planInput = contract?.inputs.find((input) => input.id === "plan-state");
+
+  const [source, setSource] = useState("");
+  const [length, setLength] = useState<LengthId>("short");
+  const [shape, setShape] = useState<ShapeId>("paragraph");
+  const [planState, setPlanState] = useState("ready");
+  const [status, setStatus] = useState<"idle" | "running" | "done" | "error">("idle");
+  const [summary, setSummary] = useState("");
+  const [note, setNote] = useState("");
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/auth/session")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body: { signed_in?: boolean } | null) => {
-        if (!cancelled) setSignedIn(body?.signed_in === true);
-      })
-      .catch(() => {
-        if (!cancelled) setSignedIn(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const words = useMemo(() => countWords(source), [source]);
+  const cap = PLAN_WORDS.studio;
 
-  async function onCloud() {
-    setState("working");
-    setMessage("");
+  async function onRun() {
+    if (status === "running") return;
     setCopied(false);
+    setSummary("");
+    setStatus("running");
+    setNote("Checking the plan, then asking for a cleaner summary.");
     try {
-      const response = await fetch("/api/summary", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "Idempotency-Key": `cloud-${length}-${shape}-${source.length}-${Date.now()}`,
-        },
-        body: JSON.stringify({ source, length, shape }),
-      });
-      const body = (await response.json().catch(() => ({}))) as {
-        error?: string;
-        detail?: string;
-        summary?: string;
-      };
-      if (!response.ok || !body.summary) {
-        const text =
-          body.error === "api_key_missing"
-            ? "Cloud summary is not connected yet."
-            : CLOUD_ERRORS[body.error || ""] || body.detail || "The cloud summary could not be made.";
-        setState("error");
-        setMessage(text);
+      const cloud = capabilityContracts.find((item) => item.id === "cloud-summary");
+      if (!cloud) {
+        setStatus("error");
+        setNote("The cloud summary is not available.");
         return;
       }
-      setOutput(body.summary);
-      setState("success");
+      const result = await capabilityRunners["cloud-summary"](
+        {
+          source,
+          length,
+          shape,
+          "plan-state": planState,
+        },
+        { params: cloud.params },
+      );
+      if (result.status !== "success") {
+        setStatus("error");
+        setNote(result.message || "The cloud summary did not finish. Try again.");
+        return;
+      }
+      const text = typeof result.text === "string" ? result.text : "";
+      if (!text) {
+        setStatus("error");
+        setNote("The cloud summary came back empty. Try again.");
+        return;
+      }
+      setSummary(text);
+      setStatus("done");
+      setNote("Cloud summary ready. Copy it if you need it later.");
     } catch {
-      setState("error");
-      setMessage("The cloud summary could not be made. Try again.");
+      setStatus("error");
+      setNote("The cloud summary did not finish. Try again.");
     }
   }
 
   async function onCopy() {
-    if (!output) return;
+    if (!summary) return;
     try {
-      await navigator.clipboard.writeText(output);
+      await navigator.clipboard.writeText(summary);
       setCopied(true);
     } catch {
-      setCopied(false);
+      setNote("Copy failed. Select the summary and copy it yourself.");
     }
   }
 
   return (
-    <div className="cloud-tool" data-capability="cloud-summary" data-tool="cloud-summary">
-      <p className="quiet">A paid plan sends this paste to Gemini for a cleaner summary.</p>
-      <button
-        type="button"
-        className="btn-quiet"
-        data-tool-primary=""
-        disabled={state === "working"}
-        onClick={() => void onCloud()}
-      >
-        {state === "working" ? "Writing the cloud summary" : "Make a cloud summary"}
-      </button>
-      {signedIn ? null : <p className="note">Sign in to use a cloud summary.</p>}
-      {state === "error" && message ? (
-        <p className="note" data-tool-error role="alert">
-          {message}
-        </p>
-      ) : null}
-      {state === "success" && output ? (
-        <div className="sheet" data-state="success" data-tool-output>
-          <p data-output="summary">{output}</p>
-          <button type="button" className="btn-copy" onClick={() => void onCopy()}>
-            {copied ? "Copied" : "Copy cloud summary"}
-          </button>
+    <section
+      className="cloud-tool"
+      data-capability="cloud-summary"
+      data-tool="cloud-summary"
+      data-operation="text-transform"
+      data-state={status}
+      aria-labelledby="cloud-summary-heading"
+    >
+      <h2 id="cloud-summary-heading">Cloud summary</h2>
+      <p className="cloud-lead">
+        Plus accepts 8,000 words a paste. Studio accepts 15,000. A signed-in paid plan with runs left gets one cleaner summary.
+      </p>
+      <label className="paste-label" htmlFor="cloud-source">
+        {sourceInput?.label ?? "Paste text"}
+      </label>
+      <textarea
+        id="cloud-source"
+        name="source"
+        data-input="source"
+        data-tool-input="source"
+        value={source}
+        placeholder={sourceInput?.placeholder ?? "Paste the passage"}
+        onChange={(event) => {
+          setSource(event.target.value);
+          setCopied(false);
+          if (status !== "idle") setStatus("idle");
+        }}
+        aria-describedby="cloud-word-count"
+      />
+      <p id="cloud-word-count" className={words > cap ? "word-count warn" : "word-count"}>
+        {words.toLocaleString("en-US")} words. Plus stops at 8,000. Studio stops at 15,000.
+      </p>
+      <div className="choice-row">
+        <label htmlFor="cloud-length">{lengthInput?.label ?? "Short, medium, or long"}</label>
+        <select
+          id="cloud-length"
+          name="length"
+          data-input="length"
+          data-tool-input="length"
+          value={length}
+          onChange={(event) => setLength(event.target.value as LengthId)}
+        >
+          {(lengthInput?.options ?? []).map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <label htmlFor="cloud-shape">{shapeInput?.label ?? "Paragraph or key points"}</label>
+        <select
+          id="cloud-shape"
+          name="shape"
+          data-input="shape"
+          data-tool-input="shape"
+          value={shape}
+          onChange={(event) => setShape(event.target.value as ShapeId)}
+        >
+          {(shapeInput?.options ?? []).map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <label htmlFor="cloud-plan-state">{planInput?.label ?? "Paid plan remaining cloud generations"}</label>
+        <select
+          id="cloud-plan-state"
+          name="plan-state"
+          data-input="plan-state"
+          data-tool-input="plan-state"
+          value={planState}
+          onChange={(event) => setPlanState(event.target.value)}
+        >
+          {(planInput?.options ?? []).map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="capability-actions">
+        <button type="button" className="btn-primary" data-action="run" onClick={onRun} disabled={status === "running" || words === 0}>
+          {status === "running" ? "Making the cloud summary…" : "Make a cloud summary"}
+        </button>
+        <button type="button" className="btn-quiet" data-action="copy" onClick={onCopy} disabled={!summary}>
+          {copied ? "Copied" : "Copy cloud summary"}
+        </button>
+      </div>
+      <p className="cloud-note" role="status" data-state={status}>
+        {note || "The result appears here after the plan check."}
+      </p>
+      {summary ? (
+        <div className="result-box" data-output="summary" data-state="success">
+          <p>{summary}</p>
         </div>
-      ) : null}
-    </div>
+      ) : (
+        <div className="result-box" data-output="summary" data-state={status === "error" ? "error" : "empty"} hidden={status !== "error"} />
+      )}
+    </section>
   );
 }

@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { CloudSummary } from "./CloudSummary";
 import { SummarizerTool } from "./SummarizerTool";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
@@ -16,6 +17,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
             <p className="lead">Paste English and copy a shorter version before you finish reading.</p>
           ) : null}
           <SummarizerTool ui={ui} />
+          <CloudSummary />
         </div>
         <div className="page reading">
           {(content.sections ?? []).map((section) => (

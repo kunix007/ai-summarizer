@@ -468,14 +468,41 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
 .plan-buy .btn { width: 100%; }
 .example-credit { margin: 0; font-size: 15px; color: var(--muted); }
 .cloud-tool {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid #e4dcc4;
+  margin-top: 18px;
+  padding: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fffdf6;
+  box-shadow: 4px 4px 0 var(--ink);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
+  gap: 10px;
+  align-items: stretch;
 }
+.cloud-tool .btn-quiet {
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  width: 100%;
+  margin-top: 4px;
+  border: 2px solid #e6b325;
+  background: #e6b325;
+  color: #1c2433;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.cloud-tool .btn-quiet:hover:not(:disabled) { background: #f0c84a; }
+.cloud-tool .btn-quiet:disabled { cursor: not-allowed; color: #6b5a28; }
+.cloud-tool textarea { min-height: 120px; width: 100%; }
+.cloud-tool .choice-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.cloud-tool select { min-height: 44px; min-width: 10rem; }
+.cloud-lead { margin: 0; }
 .history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .history-list li {
   background: var(--surface);

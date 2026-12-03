@@ -96,11 +96,11 @@
     {
       "id": "limits",
       "title": "What the free result will not do",
-      "body": "The free path has a hard stop, and the paid path has the same one.",
+      "body": "The free path stops at 1,200 words. Plus and Studio accept a longer paste.",
       "items": [
         {
           "title": "1,200 words",
-          "body": "Free use stops at 1,200 words. Pastes, including Plus, stop at 1,200 words. Pastes, including Studio, stop at 1,200 words."
+          "body": "Free use stops at 1,200 words and still shortens that opening on this device. Plus accepts 8,000 words a paste. Studio accepts 15,000."
         },
         {
           "title": "English paste only",
@@ -127,7 +127,7 @@
         },
         {
           "title": "Plus monthly",
-          "body": "40 cloud generations a month. Each paste is capped at 1,200 words, the same as the free stop, and the result stays 30 days."
+          "body": "40 cloud generations a month. Each paste is capped at 8,000 words, and the result stays 30 days."
         },
         {
           "title": "Plus yearly",
@@ -135,7 +135,7 @@
         },
         {
           "title": "Studio monthly",
-          "body": "80 cloud generations a month. The paste cap is 1,200 words, not higher than Plus, and the result stays 90 days."
+          "body": "80 cloud generations a month. Each paste is capped at 15,000 words, and the result stays 90 days."
         },
         {
           "title": "Studio yearly",

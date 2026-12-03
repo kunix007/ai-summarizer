@@ -38,7 +38,7 @@
     {
       "id": "word-limit",
       "title": "Word limit",
-      "body": "Both free pastes stop at 1,200 words. Their paid word cap is a different number, and it is theirs.",
+      "body": "Both free pastes stop at 1,200 words. Plus accepts 8,000 words a paste and Studio accepts 15,000. Their paid word cap is a different number, and it is theirs.",
       "table": {
         "caption": "Words accepted per paste, as published on 2 December 2026",
         "columns": [
@@ -51,7 +51,7 @@
             "cells": [
               "AI Summarizer",
               "1,200 English words",
-              "Same 1,200-word paste, sent for one cleaner cloud summary"
+              "Plus 8,000 words, Studio 15,000 words, sent for one cleaner cloud summary"
             ],
             "status": "working",
             "recordKey": "this-site-words",
