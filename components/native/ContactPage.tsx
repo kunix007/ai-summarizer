@@ -18,13 +18,13 @@ export function ContactPage({ content, config }: NativeRouteProps) {
     setPending(true);
     setStatus("");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
-          page_url: window.location.href,
+          path: window.location.pathname || "/contact/",
         }),
       });
       const body = (await response.json()) as { stored?: boolean; message?: string };
@@ -41,10 +41,13 @@ export function ContactPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath="/contact/" />
       <main id="content">
-        <div className="page reading">
+        <div className="page contact-page">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
-          <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
+          <div className="contact-split">
+          <aside className="contact-aside">
+            {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
+          </aside>
+          <form className="contact-form" data-shipsite-contact onSubmit={onSubmit} noValidate>
             <label>
               {ui.contactEmail}
               <input type="email" name="email" required autoComplete="email" />
@@ -60,6 +63,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
               {status}
             </p>
           </form>
+          </div>
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id}>
               <h2>{section.title}</h2>

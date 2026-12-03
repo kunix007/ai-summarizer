@@ -124,12 +124,12 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
   font-weight: 700;
 }
 .sign-in:hover { background: #f0c84a; color: var(--ink); }
-.phone-menu { display: none; }
+.phone-menu { display: none; position: absolute; }
 .phone-menu summary {
   list-style: none;
   min-height: 44px;
   min-width: 44px;
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -190,7 +190,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
   box-sizing: border-box;
 }
 .desk textarea {
-  min-height: 168px;
+  min-height: 280px;
   padding: 12px;
   resize: vertical;
 }
@@ -392,7 +392,7 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
   min-height: 0;
   width: auto;
 }
-.tool-card textarea { min-height: 132px; padding: 10px 12px; resize: vertical; }
+.tool-card textarea { min-height: 220px; padding: 12px; resize: vertical; }
 .tool-card textarea:hover,
 .tool-card select:hover { border-color: #c5cedb; }
 
@@ -468,7 +468,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 
 .reading {
   max-width: 72ch;
-  margin-inline: 0;
+  margin-inline: auto;
   padding-inline: clamp(16px, 4vw, 32px);
   padding-block: 8px 48px;
 }
@@ -478,18 +478,35 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .reading ul { padding-left: 1.2em; }
 .reading li { margin: 0 0 8px; }
 
-.site-footer { padding: 40px 0 28px; background: #161d2b; }
-.footer-heading { margin: 0 0 8px; font-weight: 700; color: var(--text); font-size: 17px; }
+.site-footer { padding: 40px 0 28px; background: #161d2b; color: #f4efe4; }
+.site-footer a { color: #f4efe4; }
+.site-footer .page { padding-bottom: 0; }
+.footer-heading { margin: 0 0 8px; font-weight: 700; color: #f4efe4; font-size: 17px; }
+.sign-in {
+  margin-left: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 2px solid #e6b325;
+  color: #1c2433;
+  background: #e6b325;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sign-in:hover { background: #f0c84a; }
+.sign-in:active { background: #c49612; }
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
-.footer-title { margin: 0 0 8px; font-weight: 700; color: var(--text); }
+.footer-title { margin: 0 0 8px; font-weight: 700; color: #f4efe4; font-size: 17px; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; }
 .footer-grid li { margin: 0 0 6px; }
-.footer-grid a { color: var(--secondary); text-decoration: none; display: inline-block; padding: 4px 0; }
-.footer-note { margin-top: 24px; color: var(--secondary); font-size: 15px; }
+.footer-grid a { color: #f4efe4; text-decoration: none; display: inline-block; padding: 6px 0; }
+.footer-note { margin-top: 24px; color: #d5dbe4; font-size: 15px; }
 .footer-note p { margin: 0 0 8px; font-size: 15px; }
 
 .about-lead { max-width: 68ch; }
@@ -513,7 +530,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .refund-ask { margin: 16px 0 8px; }
 .refund-ask .btn { width: auto; min-width: 200px; }
 .faq { max-width: 72ch; margin-top: 36px; }
-.faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq details { padding: 14px 0; }
 .faq summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .prose-page { padding: 28px 0 64px; }
 .prose-page h1 { margin-bottom: 12px; }
@@ -543,24 +560,103 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 }
 .plan-card h2 { margin: 0; font-size: 22px; }
 .plan-feel { margin: 0; font-size: 17px; }
-.plan-price { margin: 4px 0; font-size: 36px; font-weight: 700; line-height: 1.1; }
+.plan-price, .plan-figure { margin: 8px 0; font-size: 40px; font-weight: 700; line-height: 1.1; color: #f4efe4; }
 .plan-price span { font-size: 16px; font-weight: 500; }
 .plan-card ul { margin: 0; padding-left: 1.1em; }
 .plan-card li { margin: 0 0 6px; }
 .plan-card .btn { margin-top: auto; align-self: flex-start; }
-.compare { width: 100%; border-collapse: collapse; margin-top: 12px; }
-.compare th, .compare td { text-align: left; padding: 10px 8px; vertical-align: top; }
-.compare { width: 100%; border-collapse: collapse; }
-.compare caption { text-align: left; margin-bottom: 8px; }
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: #fffdf6;
+  color: #1c2433;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.compare caption { text-align: left; margin-bottom: 8px; color: #5c6570; }
 .compare th,
-.compare td { text-align: left; padding: 10px 12px; vertical-align: top; }
-.compare th { font-weight: 700; }
-.compare tbody tr { border-top: 1px solid var(--line); }
+.compare td {
+  text-align: left;
+  padding: 12px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid #e4dcc4;
+  font-size: 15px;
+}
+.compare thead th { background: #1c2433; color: #f4efe4; font-weight: 700; }
+.compare tbody th { font-weight: 700; }
+.compare tbody tr { background: #fffdf6; }
+.plan-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 28px;
+  align-items: stretch;
+}
 .plan-row.is-off { display: none; }
-.compare tr:nth-child(even) { background: var(--surface); }
+.plan-card .price { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 8px 0; color: #f4efe4; }
+.plan-card .price span { font-size: 16px; font-weight: 500; }
+.plan-card.featured { background: #243044; outline: 3px solid #e6b325; }
+.plan-card .plan-wait { margin: 12px 0 0; color: #d5dbe4; }
+.plan-card .btn { width: 100%; margin-top: 12px; }
+.plan-row .plan-card { width: auto; min-width: 0; }
+.compare tbody tr:nth-child(even) { background: #f7f1e0; }
 .faq-list { margin: 0; }
 .faq-list dt { font-weight: 700; margin-top: 16px; }
 .faq-list dd { margin: 6px 0 0; }
+
+.contact-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 20px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 20px;
+}
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  min-height: 0;
+  width: auto;
+  margin: 0;
+}
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #fffdf6;
+  color: #1c2433;
+  border: 2px solid #6b5a28;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px;
+  min-height: 48px;
+}
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form input:hover,
+.contact-form textarea:hover { border-color: #1c2433; }
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible { outline: 3px solid #1c2433; outline-offset: 2px; }
+.contact-form .btn { align-self: flex-start; min-width: 160px; }
+.contact-aside { margin: 0; }
+.contact-aside p { margin: 0 0 12px; }
 
 @media (max-width: 800px) {
   h1 { font-size: 32px; }
@@ -569,7 +665,9 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
   .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; min-width: 0; }
   .compare tr { padding: 8px 0; }
   .header-nav, .sign-in { display: none; }
-  .phone-menu { display: block; }
+  .phone-menu { display: block; position: static; }
+  .phone-menu summary { display: inline-flex; }
+  .contact-split { grid-template-columns: 1fr; }
   .phone-menu summary {
     list-style: none;
     min-height: 44px;
@@ -605,4 +703,37 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 @media (prefers-reduced-motion: reduce) {
   .sheet, .progress > span { transition: none; animation: none; }
   html { scroll-behavior: auto; }
+}
+
+/* After the recipe stylesheet: the recipe sets .tool-card textarea min-height 44px. */
+.desk textarea,
+.tool-card textarea {
+  min-height: 280px;
+  padding: 12px;
+  resize: vertical;
+}
+.plan-card {
+  overflow: hidden;
+}
+.plan-card .btn,
+.plan-card a.btn {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.plan-card .plan-figure {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1c2433;
+}
+.plan-card.is-popular .plan-figure { color: #f4efe4; }
+@media (min-width: 801px) {
+  .phone-menu summary { display: none; }
+}
+@media (max-width: 800px) {
+  .desk textarea,
+  .tool-card textarea { min-height: 160px; }
 }

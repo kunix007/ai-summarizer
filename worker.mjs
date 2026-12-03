@@ -165,8 +165,11 @@ async function handleContact(request, env) {
     return json({ error: "invalid", message: "Enter an email and a message." }, 400);
   }
   if (!env.DB) return json({ error: "unavailable", message: "Messages cannot be stored yet." }, 503);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (email, message, page_url) VALUES (?, ?, ?)").bind(email, message.slice(0, 4000), body?.page_url ?? null).run();
-  return json({ ok: true, stored: true });
+  const id = `msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  const page = typeof body?.path === "string" && body.path ? body.path : "/contact/";
+  const payload = JSON.stringify({ email, message: message.slice(0, 4000), name: typeof body?.name === "string" ? body.name.slice(0, 200) : "" });
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)").bind(id, page.slice(0, 300), payload, new Date().toISOString()).run();
+  return json({ ok: true, stored: true, id });
 }
 
 async function handleEvent(request, env) {
@@ -200,7 +203,7 @@ async function handleApi(request, env) {
   }
   if (path === "/api/pay/return") return Response.redirect(new URL("/pricing/", url).toString(), 302);
   if (path === "/api/pay/webhook" && request.method === "POST") return json({ ok: true, ignored: true });
-  if (path === "/api/contact") return handleContact(request, env);
+  if (path === "/api/_site/contact" || path === "/api/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvent(request, env);
   return json({ error: "not_found" }, 404);
 }

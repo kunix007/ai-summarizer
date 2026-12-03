@@ -61,6 +61,9 @@ export function SiteHeader({
             ))}
           </nav>
         </details>
+        <a className="sign-in" href="/api/auth/google/start" data-shipsite-google-login>
+          Sign in
+        </a>
       </div>
     </header>
   );
