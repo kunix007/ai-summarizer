@@ -7,10 +7,9 @@ type Props = {
   yearlyLabel: string;
   monthly: ReactNode;
   yearly: ReactNode;
-  free: ReactNode;
 };
 
-export function PricingToggle({ monthlyLabel, yearlyLabel, monthly, yearly, free }: Props) {
+export function PricingToggle({ monthlyLabel, yearlyLabel, monthly, yearly }: Props) {
   const [yearlyOn, setYearly] = useState(false);
   return (
     <div className="price-switch">
@@ -36,7 +35,6 @@ export function PricingToggle({ monthlyLabel, yearlyLabel, monthly, yearly, free
         {monthly}
       </div>
       <div className={yearlyOn ? "plan-row" : "plan-row is-off"} data-billing="yearly">
-        {free}
         {yearly}
       </div>
     </div>

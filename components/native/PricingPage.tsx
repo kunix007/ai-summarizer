@@ -15,7 +15,6 @@ const monthly = [
     benefit: "Scored on this device, before you finish reading.",
     specs: ["No count", "Paragraph or key points"],
     cta: "Summarize free",
-    href: "/#summarizer",
     checkout: false,
     popular: false,
   },
@@ -28,7 +27,6 @@ const monthly = [
     benefit: "A cleaner version of the same paste.",
     specs: ["Read back against the paste before you copy"],
     cta: "Start Plus",
-    href: "/api/pay/checkout?plan=plus",
     checkout: true,
     popular: true,
   },
@@ -41,7 +39,6 @@ const monthly = [
     benefit: "Room for a busier month of the same job.",
     specs: ["Twice the monthly allowance of Plus"],
     cta: "Start Studio",
-    href: "/api/pay/checkout?plan=studio",
     checkout: true,
     popular: false,
   },
@@ -58,7 +55,6 @@ const yearly = [
     benefit: "Pay for the year and skip two monthly bills.",
     specs: ["Forty generations each month, all year"],
     cta: "Start Plus",
-    href: "/api/pay/checkout?plan=plus-yearly",
     checkout: true,
     popular: true,
   },
@@ -72,7 +68,6 @@ const yearly = [
     benefit: "A year of the larger allowance, paid once.",
     specs: ["Eighty generations each month, all year"],
     cta: "Start Studio",
-    href: "/api/pay/checkout?plan=studio-yearly",
     checkout: true,
     popular: false,
   },
@@ -128,7 +123,6 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             yearly={yearly.map((plan) => (
               <PlanCard key={plan.id} {...plan} />
             ))}
-            free={<PlanCard key="free-yearly" {...monthly[0]} />}
           />
           {sections.map((section) =>
             section.table ? null : (
