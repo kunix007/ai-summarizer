@@ -31,9 +31,9 @@ const monthly: Plan[] = [
     name: "Plus",
     price: "$7",
     period: "/mo",
-    note: "Cancel anytime.",
-    benefit: "A cleaner cloud summary, checked before it is returned.",
-    facts: ["40 a month", "Paste up to 8,000 words", "Saved 30 days"],
+    note: "Charged each month.",
+    benefit: "Plus returns a checked cloud summary of the same paste.",
+    facts: ["40 cloud generations a month", "A paste of up to 8,000 words", "Kept on your account for 30 days"],
     popular: true,
   },
   {
@@ -41,9 +41,9 @@ const monthly: Plan[] = [
     name: "Studio",
     price: "$12",
     period: "/mo",
-    note: "Cancel anytime.",
-    benefit: "The same cleaner summary, for a heavier month.",
-    facts: ["80 a month", "Paste up to 15,000 words", "Saved 90 days"],
+    note: "Renews every month.",
+    benefit: "Studio is the heavier month of that same checked summary.",
+    facts: ["80 cloud generations a month", "A paste of up to 15,000 words", "Kept on your account for 90 days"],
   },
 ];
 
@@ -54,8 +54,8 @@ const yearly: Plan[] = [
     price: "$0",
     period: "/mo",
     note: "Still free.",
-    benefit: "A short version from your own sentences, on this device.",
-    facts: ["Up to 1,200 words", "No sign-in and no count", "The extract is not saved"],
+    benefit: "The same on-device extract, with nothing billed for the year.",
+    facts: ["First 1,200 words of the paste", "No account and no monthly count", "Nothing from the free extract is stored"],
   },
   {
     id: "plus",
@@ -63,8 +63,8 @@ const yearly: Plan[] = [
     price: "$5.83",
     period: "/mo",
     note: "Billed $70 a year. Save $14.",
-    benefit: "A cleaner cloud summary, checked before it is returned.",
-    facts: ["40 a month", "Paste up to 8,000 words", "Saved 30 days"],
+    benefit: "The same checked cloud summary, prepaid for twelve months.",
+    facts: ["40 cloud generations a month", "A paste of up to 8,000 words", "Kept on your account for 30 days"],
     popular: true,
   },
   {
@@ -73,8 +73,8 @@ const yearly: Plan[] = [
     price: "$10",
     period: "/mo",
     note: "Billed $120 a year. Save $24.",
-    benefit: "The same cleaner summary, for a heavier month.",
-    facts: ["80 a month", "Paste up to 15,000 words", "Saved 90 days"],
+    benefit: "A heavier yearly allowance of the same checked summary.",
+    facts: ["80 cloud generations a month", "A paste of up to 15,000 words", "Kept on your account for 90 days"],
   },
 ];
 
@@ -152,7 +152,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             {comparison?.body ? <p>{renderCopy(comparison.body)}</p> : null}
             <div className="compare-wrap">
               <table className="compare">
-                <caption className="visually-hidden">{comparison?.title}</caption>
+                <caption className="visually-hidden">Plan differences</caption>
                 <thead>
                   <tr>
                     {table.columns.map((column) => (
