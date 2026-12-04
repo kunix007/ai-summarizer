@@ -22,6 +22,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
           path: window.location.pathname || "/contact/",
