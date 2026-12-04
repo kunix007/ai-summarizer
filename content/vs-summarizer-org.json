@@ -40,7 +40,7 @@
       "title": "Word limit",
       "body": "Both free pastes stop at 1,200 words. Plus accepts 8,000 words a paste and Studio accepts 15,000. Their paid word cap is a different number, and it is theirs.",
       "table": {
-        "caption": "Words accepted per paste, as published on 2 December 2026",
+        "caption": "Words accepted per paste",
         "columns": [
           "Tool",
           "Free paste",
