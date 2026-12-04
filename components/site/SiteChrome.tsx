@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
-import { SignInControl } from "./SignInControl";
-
 function pathOf(pathname: string | null, fallback: string) {
   const raw = pathname && pathname.length > 0 ? pathname : fallback;
   return raw.endsWith("/") ? raw : `${raw}/`;
@@ -47,7 +45,6 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
-        <SignInControl className="btn btn-quiet sign-in header-sign" />
         <details className="phone-menu" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
           <summary aria-label="Open menu">Menu</summary>
           <nav aria-label="Pages">

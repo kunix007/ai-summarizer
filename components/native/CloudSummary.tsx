@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import { countWords } from "../../lib/summarize";
 import type { LengthId, ShapeId } from "../../lib/summarize";
+import { reportTaskError, reportToolJob } from "../../lib/report-event";
 
 const PLAN_WORDS: Record<string, number> = {
   free: 1200,

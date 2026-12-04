@@ -78,6 +78,22 @@
           },
           {
             "cells": [
+              "Saved summaries",
+              "Not saved",
+              "30 days",
+              "90 days"
+            ]
+          },
+          {
+            "cells": [
+              "Paste length",
+              "1,200 words",
+              "8,000 words",
+              "15,000 words"
+            ]
+          },
+          {
+            "cells": [
               "What you pay today",
               "$0",
               "$7 a month, or $70 a year",
@@ -190,5 +206,6 @@
         ]
       }
     ]
-  }
+  },
+  "primaryKeyword": "AI summarizer pricing"
 }

@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderCopy } from "./render-copy";
-import type { NativeRouteProps } from "./registry";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import { renderCopy } from "./render-copy.tsx";
+import type { NativeRouteProps } from "./registry.tsx";
 
 export function RefundsPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath="/refunds/" />
-      <main id="content">
-        <div className="page refunds-page">
+      <main id="content" className="page refunds-page">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
           <p className="refund-ask">
@@ -41,7 +40,6 @@ export function RefundsPage({ content, config }: NativeRouteProps) {
               ))}
             </section>
           ) : null}
-        </div>
       </main>
       <SiteFooter config={config} />
     </>

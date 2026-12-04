@@ -68,6 +68,17 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
   z-index: 5;
 }
 .skip-link:focus { top: 8px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .site-header {
   background: var(--background);
@@ -516,6 +527,9 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
 .cloud-tool .cloud-note {
   color: var(--ink);
 }
+.cloud-tool .capability-actions { display: grid; gap: 8px; }
+.cloud-tool .capability-actions .btn,
+.cloud-tool .capability-actions .btn-quiet { width: 100%; box-sizing: border-box; }
 .cloud-tool .btn-quiet {
   align-self: stretch;
   display: inline-flex;
@@ -620,7 +634,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .legal-page section, .refunds-page section { max-width: 72ch; margin-top: 20px; }
 .terms-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 20px; max-width: 72ch; }
 .terms-n { color: var(--yellow); font-variant-numeric: tabular-nums; }
-.refund-ask { margin: 16px 0 8px; }
+.refund-ask { margin: 16px 0 8px; padding: 0; }
 .refund-ask .btn { width: auto; min-width: 200px; }
 .faq { max-width: 72ch; margin-top: 36px; }
 .faq details { padding: 14px 0; }
@@ -717,6 +731,47 @@ table.compare,
   align-items: stretch;
 }
 .plan-row.is-off { display: none; }
+.price-page { padding-block: 20px 48px; }
+.price-page h1 { margin-bottom: 8px; max-width: 22ch; }
+.price-page .lead { max-width: 62ch; margin: 0 0 16px; line-height: 1.5; }
+.price-plans > p,
+.price-compare > p { max-width: 68ch; margin: 0 0 8px; }
+.price-plans,
+.price-compare,
+.price-faq { margin-top: 36px; }
+.plan-benefit { margin: 0; font-size: 16px; line-height: 1.45; min-height: 2.9em; }
+.plan-figure { margin: 4px 0 0; }
+.plan-figure span { font-size: 16px; font-weight: 600; }
+.plan-note { margin: 0; font-size: 15px; line-height: 1.4; color: #4a5568; }
+.plan-facts { margin: 4px 0 0; padding-left: 1.1em; }
+.plan-facts li { margin: 0 0 6px; font-size: 15px; line-height: 1.45; }
+.plan-soon { margin: 12px 0 0; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.price-faq h2 { margin-bottom: 4px; }
+.plan-card.is-popular .plan-figure,
+.plan-card.is-popular .plan-figure span,
+.plan-card.is-popular .plan-note,
+.plan-card.is-popular .plan-benefit,
+.plan-card.is-popular .plan-facts,
+.plan-card.is-popular .plan-soon { color: #f4efe4; }
+.plan-mark {
+  margin: 0;
+  align-self: flex-start;
+  background: #e6b325;
+  color: #1c2433;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.plan-card.is-popular .plan-mark,
+.plan-card.is-popular > .plan-mark {
+  background: #e6b325;
+  color: #1c2433;
+}
+.price-return { margin: 28px 0 0; }
+.plan-copy { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.plan-copy li { margin: 0; font-size: 16px; line-height: 1.5; max-width: 72ch; }
 .plan-card .price { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 8px 0; color: var(--ink); }
 .plan-card .price span { font-size: 16px; font-weight: 500; }
 .plan-card.featured { background: #243044; outline: 3px solid #e6b325; }
@@ -811,13 +866,13 @@ table.compare,
     justify-content: center;
   }
   .compare-page { overflow-x: clip; }
-  .compare-wrap { overflow-x: visible; max-width: 100%; }
+  .compare-wrap { overflow-x: auto; max-width: 100%; width: 100%; }
   table.compare, .compare-wrap table, .compare {
     display: table;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    table-layout: fixed;
+    width: max-content;
+    min-width: 40rem;
+    max-width: none;
+    table-layout: auto;
     font-size: 15px;
   }
   .compare thead, .compare-wrap thead { display: table-header-group; }
@@ -826,12 +881,12 @@ table.compare,
   .compare th, .compare td, .compare-wrap th, .compare-wrap td {
     display: table-cell;
     width: auto;
-    min-width: 0;
+    min-width: 7.5rem;
     max-width: none;
     box-sizing: border-box;
     white-space: normal;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: normal;
     hyphens: manual;
     writing-mode: horizontal-tb;
     text-orientation: mixed;
@@ -917,11 +972,16 @@ table.compare,
 .plan-card.is-popular .plan-period,
 .plan-card.is-popular .plan-note,
 .plan-card.is-popular .plan-benefit,
-.plan-card.is-popular .plan-mark,
 .plan-card.is-popular h3,
 .plan-card.is-popular li,
 .plan-card.is-popular .plan-wait {
   color: #f4efe4;
+}
+.plan-card.is-popular .plan-mark,
+.plan-card.is-popular > .plan-mark,
+p.plan-mark {
+  background: #e6b325;
+  color: #1c2433;
 }
 @media (min-width: 801px) {
   .phone-menu summary { display: none; }
@@ -929,4 +989,63 @@ table.compare,
 @media (max-width: 800px) {
   .desk textarea,
   .tool-card textarea { min-height: 160px; }
+  .price-page h1 { font-size: 32px; }
+  .price-page .lead { font-size: 16px; line-height: 1.5; }
+  .price-page { overflow-x: clip; max-width: 100%; }
+  .price-page .compare-wrap {
+    overflow-x: visible;
+    max-width: 100%;
+    width: 100%;
+  }
+  .price-page .compare {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .price-page .compare thead { display: none; }
+  .price-page .compare tbody,
+  .price-page .compare tr { display: block; width: 100%; }
+  .price-page .compare tr {
+    background: #fffdf6;
+    color: #1c2433;
+    border-radius: 8px;
+    margin: 0 0 12px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  .price-page .compare th,
+  .price-page .compare td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: manual;
+    writing-mode: horizontal-tb;
+    font-size: 16px;
+    line-height: 1.45;
+    padding: 4px 0;
+    border: 0;
+  }
+  .price-page .compare th[scope="row"] {
+    font-size: 17px;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #e4dcc4;
+  }
+  .price-page .compare td::before {
+    content: attr(data-plan);
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #5c6570;
+  }
+  .plan-benefit { min-height: 0; }
+  .plan-card .btn,
+  .plan-card .plan-wait { min-height: 44px; }
 }

@@ -74,39 +74,6 @@
       "lastModified": "2026-12-03"
     },
     {
-      "path": "/account/",
-      "contentKey": "account",
-      "title": "AI Summarizer account: your summaries",
-      "description": "Signed-in buyers can reopen cloud summaries they already paid for. The free extractive summary stays on the device and is not stored here.",
-      "index": false,
-      "canonical": "/account/",
-      "navLabel": "Account",
-      "role": "account",
-      "routeArchetype": "account",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/account/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "de0b6563b03ea1a18c2d01eb39fe3cb3916adad9f1a3837431666ef8cad3b577",
-      "requiredStates": [
-        "unauthenticated_redirect",
-        "loading",
-        "ready",
-        "error",
-        "session_expired"
-      ],
-      "requiredActions": [
-        "load_session_identity",
-        "navigate_account_sections",
-        "logout"
-      ],
-      "copyContractRef": "copy:5055ed69d0deab0836b4e32abba4d1c70af186a53976cad360c934be8151b058",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact AI Summarizer",
@@ -311,10 +278,6 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
-    },
-    {
-      "label": "Account",
-      "href": "/account/"
     }
   ],
   "navGroups": [
@@ -1541,10 +1504,6 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
-        },
-        {
-          "label": "Account",
-          "href": "/account/"
         }
       ]
     },

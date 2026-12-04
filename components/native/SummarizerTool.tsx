@@ -14,6 +14,7 @@ import {
 } from "../../lib/summarize";
 import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { reportTaskError, reportToolJob } from "../../lib/report-event";
 
 const extractive = capabilityContracts.find((item) => item.id === "extractive-summary");
 const LENGTHS: LengthId[] = ["short", "medium", "long"];
