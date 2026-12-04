@@ -25,6 +25,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-04 · A checked date prints only on a table that links an outside source. The site's own word-limit table must not carry lastCheckedAt or a site.example source URL. — why: QA flagged "Words accepted per paste" for showing Checked 2026-12-02 with no outside source. The competitor price table still links summarizer.org and keeps its date. (from run_5e9078ee-594)
 - 2026-12-03 · Cloud summary's plan-state control is a preview fixture, not the live session. Runs remaining must finish a copyable summary that keeps a word from the paste, and move data-state off idle, even when Google and LLM keys a — why: QA blocked because the button was not the tool primary, stayed idle, and every click returned the 401 sign-in line, including the empty-plan sample. The tool spec's paid-run sample expects a non-empty summary containing a word from the paste. (from run_91c254a6-483)
 - 2026-12-03 · The cloud-summary check is a visible home-page surface with data-capability="cloud-summary" and a data-state that leaves idle, including the sign-in or not-connected answer. A server route alone does not mount it. — why: build_backend once left the attribute absent; QA and the real-use script still failed because the control lived inside the extractive tool and data-state stayed idle. (from run_2fdf8c20-37c-infra-qa)
 - 2026-12-03 · 首页冻结标题是 AI Summarizer for pasted text，品牌句不能替换 h1。正文字号不得小于 15px；跑动时主按钮保持可见并禁用，标签写 Scoring sentences。 — why: 渲染量到 14px 的字数行和提示，且草稿曾把品牌句放进 h1。 (from run_2879acae-d92-design)
