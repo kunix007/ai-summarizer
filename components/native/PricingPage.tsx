@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
-import type { NativeRouteProps } from "./registry.tsx";
-import { renderCopy } from "./render-copy.tsx";
-import { PricingToggle } from "./PricingToggle.tsx";
-import { EventReporter } from "../site/EventReporter.tsx";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import type { NativeRouteProps } from "./registry";
+import { renderCopy } from "./render-copy";
+import { PricingToggle } from "./PricingToggle";
+import { EventReporter } from "../site/EventReporter";
 
 type Plan = {
   id: string;

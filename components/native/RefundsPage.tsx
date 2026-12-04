@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
-import { renderCopy } from "./render-copy.tsx";
-import type { NativeRouteProps } from "./registry.tsx";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { renderCopy } from "./render-copy";
+import type { NativeRouteProps } from "./registry";
 
 export function RefundsPage({ content, config }: NativeRouteProps) {
   return (
