@@ -1,22 +1,29 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { uiStringsFor } from "../../lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
 import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
-import { PlanBuy } from "./PlanBuy";
-import type { NativeRouteProps } from "./registry";
 
-const monthly = [
+type Plan = {
+  id: string;
+  name: string;
+  price: string;
+  period: string;
+  note: string;
+  benefit: string;
+  facts: string[];
+  popular?: boolean;
+};
+
+const monthly: Plan[] = [
   {
     id: "free",
     name: "Free",
     price: "$0",
     period: "/mo",
-    note: "No sign-in.",
-    benefit: "Made on your device; the paste is not uploaded.",
-    specs: ["No monthly count", "Paragraph or key points"],
-    cta: "Summarize free",
-    popular: false,
+    note: "No card.",
+    benefit: "A short version from your own sentences, on this device.",
+    facts: ["Up to 1,200 words", "No sign-in and no count", "The extract is not saved"],
   },
   {
     id: "plus",
@@ -24,9 +31,8 @@ const monthly = [
     price: "$7",
     period: "/mo",
     note: "Cancel anytime.",
-    benefit: "A cleaner version of the same paste.",
-    specs: ["Read back against the paste before you copy"],
-    cta: "Get Plus",
+    benefit: "A cleaner cloud summary, checked before it is returned.",
+    facts: ["40 a month", "Paste up to 8,000 words", "Saved 30 days"],
     popular: true,
   },
   {
@@ -35,144 +41,135 @@ const monthly = [
     price: "$12",
     period: "/mo",
     note: "Cancel anytime.",
-    benefit: "Room for a busier month of the same job.",
-    specs: ["Twice the monthly allowance of Plus"],
-    cta: "Get Studio",
-    popular: false,
+    benefit: "The same cleaner summary, for a heavier month.",
+    facts: ["80 a month", "Paste up to 15,000 words", "Saved 90 days"],
   },
 ];
 
-const yearly = [
+const yearly: Plan[] = [
   {
-    id: "free-yearly",
+    id: "free",
     name: "Free",
     price: "$0",
-    period: "",
-    note: "On this device. No account.",
-    benefit: "A short version of a long paste, without waiting for a server.",
-    specs: ["Up to 1,200 words", "Short, medium, or long", "Nothing saved"],
-    cta: "Summarize free",
-    popular: false,
+    period: "/mo",
+    note: "Still free.",
+    benefit: "A short version from your own sentences, on this device.",
+    facts: ["Up to 1,200 words", "No sign-in and no count", "The extract is not saved"],
   },
   {
-    id: "plus-yearly",
+    id: "plus",
     name: "Plus",
     price: "$5.83",
     period: "/mo",
-    note: "billed $70 yearly",
-    save: "save 17%",
-    benefit: "Pay for the year and skip two monthly bills.",
-    specs: ["Forty generations each month, all year"],
-    cta: "Get Plus",
+    note: "Billed $70 a year. Save $14.",
+    benefit: "A cleaner cloud summary, checked before it is returned.",
+    facts: ["40 a month", "Paste up to 8,000 words", "Saved 30 days"],
     popular: true,
   },
   {
-    id: "studio-yearly",
+    id: "studio",
     name: "Studio",
     price: "$10",
     period: "/mo",
-    note: "billed $120 yearly",
-    save: "save 17%",
-    benefit: "A year of the larger allowance, paid once.",
-    specs: ["Eighty generations each month, all year"],
-    cta: "Get Studio",
-    popular: false,
+    note: "Billed $120 a year. Save $24.",
+    benefit: "The same cleaner summary, for a heavier month.",
+    facts: ["80 a month", "Paste up to 15,000 words", "Saved 90 days"],
   },
 ];
 
-function PlanCard(plan: (typeof monthly)[number] | (typeof yearly)[number]) {
-  const save = "save" in plan ? plan.save : "";
+function PlanCards({ plans }: { plans: Plan[] }) {
   return (
-    <article className={plan.popular ? "plan-card is-popular" : "plan-card"}>
-      <h3>{plan.name}</h3>
-      {plan.popular ? <p className="plan-mark">Most popular</p> : null}
-      <p className="plan-price">
-        <span className="plan-figure">{plan.price}</span>
-        <span className="plan-period">{plan.period}</span>
-      </p>
-      <p className="plan-note">
-        {save ? <span>{save} · </span> : null}
-        {plan.note}
-      </p>
-      <p className="plan-benefit">{plan.benefit}</p>
-      <ul>
-        {plan.specs.map((spec) => (
-          <li key={spec}>{spec}</li>
-        ))}
-      </ul>
-      {plan.cta === "Summarize free" ? (
-        <Link className="btn" href="/#summarizer" data-plan-cta="free">
-          {plan.cta}
-        </Link>
-      ) : (
-        <p className="plan-soon">Coming soon</p>
-      )}
-    </article>
+    <>
+      {plans.map((plan) => (
+        <article key={plan.id} className={plan.popular ? "plan-card is-popular" : "plan-card"} data-plan={plan.id}>
+          {plan.popular ? <p className="plan-mark">Most popular</p> : null}
+          <h3>{plan.name}</h3>
+          <p className="plan-benefit">{plan.benefit}</p>
+          <p className="plan-figure">
+            {plan.price}
+            <span>{plan.period}</span>
+          </p>
+          <p className="plan-note">{plan.note}</p>
+          <ul className="plan-facts">
+            {plan.facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+          {plan.id === "free" ? (
+            <Link className="btn" href="/#summarizer">
+              Summarize free
+            </Link>
+          ) : (
+            <p className="plan-soon" data-shipsite-plan-status="coming-soon">
+              Coming soon
+            </p>
+          )}
+        </article>
+      ))}
+    </>
   );
 }
 
 export function PricingPage({ content, config }: NativeRouteProps) {
-  const ui = uiStringsFor(config.language);
   const sections = content.sections ?? [];
+  const intro = sections.find((section) => section.id === "plans");
   const comparison = sections.find((section) => section.table);
   const table = comparison?.table;
-  const checked = table?.lastCheckedAt;
+  const questions = content.faq ?? [];
 
   return (
     <>
       <SiteHeader config={config} currentPath="/pricing/" />
-      <main id="content">
-        <div className="page price-page">
-          <h1>{content.h1}</h1>
-          {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
+      <main id="content" className="page price-page">
+        <h1>{content.h1}</h1>
+        {content.heroText ? <p className="lead">{content.heroText}</p> : null}
+
+        <section className="price-plans" aria-labelledby="plans-heading">
+          <h2 id="plans-heading">{intro?.title ?? "What each plan does"}</h2>
+          {intro?.body ? <p>{renderCopy(intro.body)}</p> : null}
+          {intro?.items?.length ? (
+            <ul className="plan-copy">
+              {intro.items.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}.</strong> {renderCopy(item.body)}
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <PricingToggle
-            monthlyLabel={ui.billingMonthly}
-            yearlyLabel={ui.billingYearly}
-            monthly={monthly.map((plan) => (
-              <PlanCard key={plan.id} {...plan} />
-            ))}
-            yearly={yearly.map((plan) => (
-              <PlanCard key={plan.id} {...plan} />
-            ))}
+            monthlyLabel="Monthly"
+            yearlyLabel="Yearly, save 17%"
+            monthly={<PlanCards plans={monthly} />}
+            yearly={<PlanCards plans={yearly} />}
           />
-          {sections.map((section) =>
-            section.table ? null : (
-              <section key={section.id} id={section.id} className="price-copy">
-                {section.title ? <h2>{section.title}</h2> : null}
-                {section.body ? <p>{renderCopy(section.body)}</p> : null}
-              </section>
-            ),
-          )}
-          {comparison && table ? (
-            <section id={comparison.id} className="compare-wrap" aria-labelledby="compare-heading">
-              <h2 id="compare-heading">{comparison.title}</h2>
-              {comparison.body ? <p>{renderCopy(comparison.body)}</p> : null}
-              {checked ? (
-                <p className="checked">
-                  Checked <time dateTime={checked}>{checked}</time>
-                </p>
-              ) : null}
+        </section>
+
+        {table ? (
+          <section id="comparison" className="price-compare" aria-labelledby="compare-heading">
+            <h2 id="compare-heading">{comparison?.title}</h2>
+            {comparison?.body ? <p>{renderCopy(comparison.body)}</p> : null}
+            <div className="compare-wrap">
               <table className="compare">
-                {table.caption ? <caption>{table.caption}</caption> : null}
+                <caption className="visually-hidden">{comparison?.title}</caption>
                 <thead>
                   <tr>
                     {table.columns.map((column) => (
-                      <th key={column} scope="col">
-                        {column}
+                      <th key={column || "feature"} scope="col">
+                        {column || "Feature"}
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {table.rows.map((row) => (
-                    <tr key={row.recordKey ?? row.cells[0]}>
+                    <tr key={row.cells[0]}>
                       {row.cells.map((cell, index) =>
                         index === 0 ? (
                           <th key={cell} scope="row">
                             {cell}
                           </th>
                         ) : (
-                          <td key={`${row.cells[0]}-${index}`} data-label={table.columns[index]}>
+                          <td key={`${row.cells[0]}-${index}`} data-plan={table.columns[index]}>
                             {cell}
                           </td>
                         ),
@@ -181,23 +178,29 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                   ))}
                 </tbody>
               </table>
-            </section>
-          ) : null}
-          {content.faq?.length ? (
-            <section id="faq" className="price-faq">
-              <h2>Questions</h2>
-              {content.faq.map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{renderCopy(item.answer)}</p>
-                </details>
+            </div>
+          </section>
+        ) : null}
+
+        {questions.length ? (
+          <section className="price-faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Common questions</h2>
+            <dl className="faq-list">
+              {questions.map((item) => (
+                <div key={item.question}>
+                  <dt>{item.question}</dt>
+                  <dd>{renderCopy(item.answer)}</dd>
+                </div>
               ))}
-            </section>
-          ) : null}
-          <p className="trust-line">
-            <Link href="/refunds/">Refunds and cancellation</Link>
-          </p>
-        </div>
+            </dl>
+          </section>
+        ) : null}
+
+        <p className="price-return">
+          <Link href="/#summarizer">Summarize pasted text</Link>
+          {" · "}
+          <Link href="/refunds/">Refunds and cancellation</Link>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>
