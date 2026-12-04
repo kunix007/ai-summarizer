@@ -54,9 +54,7 @@
               "Plus 8,000 words, Studio 15,000 words, sent for one cleaner cloud summary"
             ],
             "status": "working",
-            "recordKey": "this-site-words",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://site.example/vs-summarizer-org/"
+            "recordKey": "this-site-words"
           },
           {
             "cells": [
@@ -73,8 +71,7 @@
             "observedAt": "2026-12-02",
             "sourceUrl": "https://www.summarizer.org/pricing-plans"
           }
-        ],
-        "lastCheckedAt": "2026-12-02"
+        ]
       }
     },
     {

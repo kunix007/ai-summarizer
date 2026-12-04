@@ -53,7 +53,8 @@ export function VsSummarizerOrgPage({ content, config }: NativeRouteProps) {
               ) : null}
               {section.table ? (
                 <div className="compare-wrap">
-                  {section.table.lastCheckedAt ? (
+                  {section.table.lastCheckedAt &&
+                  section.table.rows.some((row) => row.sourceUrl && !/site\.example/.test(row.sourceUrl)) ? (
                     <p className="checked">
                       Checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
                     </p>
