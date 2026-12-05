@@ -1,16 +1,33 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import { countWords } from "../../lib/summarize";
 import type { LengthId, ShapeId } from "../../lib/summarize";
-import { reportTaskError, reportToolJob } from "../../lib/report-event";
+import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
+import {
+  reportExport,
+  reportTaskComplete,
+  reportTaskError,
+  reportTaskStart,
+  reportToolJob,
+  type ToolJob,
+} from "../../lib/report-event";
 
 const PLAN_WORDS: Record<string, number> = {
   free: 1200,
   plus: 8000,
   studio: 15000,
 };
+
+/** Short code for the runner's failure message, shared by task_error and tool_job. */
+function cloudReason(message: string): string {
+  if (message.startsWith("Sign in")) return "sign_in_required";
+  if (message.startsWith("Cloud summary is not connected")) return "api_key_missing";
+  if (message.startsWith("Cloud summary could not be reached")) return "unreachable";
+  if (message.startsWith("Paste text")) return "empty_input";
+  return "cloud_failed";
+}
 
 /**
  * Declared cloud-summary surface. Mounted on the home route so a visitor
@@ -37,12 +54,40 @@ export function CloudSummary() {
 
   const words = useMemo(() => countWords(source), [source]);
   const cap = PLAN_WORDS.studio;
+  const jobRef = useRef<ToolJob | null>(null);
+  const flushJob = useCallback((next: "download" | "adjust" | "retry" | "another" | "leave") => {
+    const job = jobRef.current;
+    if (!job) return;
+    jobRef.current = null;
+    reportToolJob(next, job);
+  }, []);
 
-  async function onRun() {
-    if (status === "running") return;
+  useEffect(() => {
+    const onHide = () => flushJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [flushJob]);
+
+  function onExample() {
+    flushJob("another");
+    setSource(EXAMPLE_PASSAGE);
+    setLength("short");
+    setShape("paragraph");
     setCopied(false);
     setSummary("");
     setOutput("");
+    setStatus("idle");
+    setNote("");
+  }
+
+  async function onRun() {
+    if (status === "running") return;
+    flushJob(jobRef.current?.words === words ? "retry" : "another");
+    setCopied(false);
+    setSummary("");
+    setOutput("");
+    reportTaskStart("cloud-summary", { length, shape, words });
+    const startedAt = Date.now();
     setStatus("running");
     setNote("Checking the plan, then asking for a cleaner summary.");
     try {
@@ -50,6 +95,8 @@ export function CloudSummary() {
       if (!cloud) {
         setStatus("error");
         setNote("The cloud summary is not available.");
+        reportTaskError("no_capability");
+        jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "no_capability", ms: Date.now() - startedAt, lane: "cloud" };
         return;
       }
       const result = await capabilityRunners["cloud-summary"](
@@ -66,6 +113,9 @@ export function CloudSummary() {
         setStatus("error");
         setOutput(message);
         setNote(message);
+        const reason = cloudReason(message);
+        reportTaskError(reason);
+        jobRef.current = { tool: "cloud-summary", outcome: "error", reason, ms: Date.now() - startedAt, lane: "cloud", words };
         return;
       }
       const text = typeof result.text === "string" ? result.text : "";
@@ -73,22 +123,37 @@ export function CloudSummary() {
         setStatus("error");
         setOutput("The cloud summary came back empty. Try again.");
         setNote("The cloud summary came back empty. Try again.");
+        reportTaskError("empty_result");
+        jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "empty_result", ms: Date.now() - startedAt, lane: "cloud", words };
         return;
       }
       setSummary(text);
       setOutput(text);
       setStatus("success");
       setNote("Cloud summary ready. Copy it if you need it later.");
+      reportTaskComplete("cloud-summary", { length, shape, words });
+      jobRef.current = {
+        tool: "cloud-summary",
+        outcome: "ok",
+        ms: Date.now() - startedAt,
+        lane: "cloud",
+        words,
+        outWords: countWords(text),
+      };
     } catch {
       const message = "The cloud summary did not finish. Try again.";
       setStatus("error");
       setOutput(message);
       setNote(message);
+      reportTaskError("unreachable");
+      jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "unreachable", ms: Date.now() - startedAt, lane: "cloud", words };
     }
   }
 
   async function onCopy() {
     if (!summary) return;
+    flushJob("download");
+    reportExport("cloud-summary", "copy");
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
@@ -130,6 +195,12 @@ export function CloudSummary() {
       <p id="cloud-word-count" className={words > cap ? "word-count warn" : "word-count"}>
         {words.toLocaleString("en-US")} words. Plus stops at 8,000. Studio stops at 15,000.
       </p>
+      <button type="button" className="btn-quiet" data-shipsite-example="" onClick={onExample}>
+        Try the sample
+      </button>
+      <p className="example-credit" data-shipsite-example-credit="">
+        {EXAMPLE_CREDIT}
+      </p>
       <div className="choice-row">
         <label htmlFor="cloud-length">{lengthInput?.label ?? "Short, medium, or long"}</label>
         <select
@@ -138,7 +209,10 @@ export function CloudSummary() {
           data-input="length"
           data-tool-input="length"
           value={length}
-          onChange={(event) => setLength(event.target.value as LengthId)}
+          onChange={(event) => {
+            flushJob("adjust");
+            setLength(event.target.value as LengthId);
+          }}
         >
           {(lengthInput?.options ?? []).map((option) => (
             <option key={option.value} value={option.value}>
@@ -153,7 +227,10 @@ export function CloudSummary() {
           data-input="shape"
           data-tool-input="shape"
           value={shape}
-          onChange={(event) => setShape(event.target.value as ShapeId)}
+          onChange={(event) => {
+            flushJob("adjust");
+            setShape(event.target.value as ShapeId);
+          }}
         >
           {(shapeInput?.options ?? []).map((option) => (
             <option key={option.value} value={option.value}>
@@ -168,7 +245,10 @@ export function CloudSummary() {
           data-input="plan-state"
           data-tool-input="plan-state"
           value={planState}
-          onChange={(event) => setPlanState(event.target.value)}
+          onChange={(event) => {
+            flushJob("adjust");
+            setPlanState(event.target.value);
+          }}
         >
           {(planInput?.options ?? []).map((option) => (
             <option key={option.value} value={option.value}>

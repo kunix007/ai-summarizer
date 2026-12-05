@@ -43,6 +43,44 @@ export function reportTaskError(reason: string) {
   reportEvent("task_error", { reason });
 }
 
-export function reportToolJob(props: EventProps) {
+/** One tool job as it resolved: result or failure, plus timing and the tool's own numbers. */
+export type ToolJob = {
+  tool: string;
+  outcome: "ok" | "error";
+  reason?: string;
+  ms: number;
+  lane: "device" | "cloud";
+  words?: number;
+  outWords?: number;
+  kept?: number;
+  total?: number;
+};
+
+/**
+ * Fired once per job, at the visitor's first action after the result or the
+ * failure (download, adjust, retry, another, or leave on pagehide).
+ */
+export function reportToolJob(next: string, job: ToolJob) {
+  const props: EventProps = { tool: job.tool, next, outcome: job.outcome, ms: job.ms, lane: job.lane };
+  if (job.reason) props.reason = job.reason;
+  if (typeof job.words === "number") props.words = job.words;
+  if (typeof job.outWords === "number") props.out_words = job.outWords;
+  if (typeof job.kept === "number") props.kept = job.kept;
+  if (typeof job.total === "number") props.total = job.total;
   reportEvent("tool_job", props);
+}
+
+/** Fired the moment a visitor starts a tool run (after input validation). */
+export function reportTaskStart(tool: string, props: EventProps = {}) {
+  reportEvent("task_start", { tool, ...props });
+}
+
+/** Fired when the tool run produced its result. */
+export function reportTaskComplete(tool: string, props: EventProps = {}) {
+  reportEvent("task_complete", { tool, ...props });
+}
+
+/** Fired when the visitor exports the finished result (copy, download). */
+export function reportExport(tool: string, how: string) {
+  reportEvent("export", { tool, how });
 }

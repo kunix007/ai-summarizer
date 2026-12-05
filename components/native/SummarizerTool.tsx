@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import {
   countWords,
@@ -14,7 +14,7 @@ import {
 } from "../../lib/summarize";
 import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { reportTaskError, reportToolJob } from "../../lib/report-event";
+import { reportExport, reportTaskComplete, reportTaskError, reportTaskStart, reportToolJob, type ToolJob } from "../../lib/report-event";
 
 const extractive = capabilityContracts.find((item) => item.id === "extractive-summary");
 const LENGTHS: LengthId[] = ["short", "medium", "long"];
@@ -43,12 +43,25 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
     [status, output, source, length],
   );
   const keptCount = marks.filter((line) => line.kept).length;
+  const jobRef = useRef<ToolJob | null>(null);
+  const flushJob = useCallback((next: "download" | "adjust" | "retry" | "another" | "leave") => {
+    const job = jobRef.current;
+    if (!job) return;
+    jobRef.current = null;
+    reportToolJob(next, job);
+  }, []);
 
   useEffect(() => {
     if (!copied) return;
     const timer = window.setTimeout(() => setCopied(false), 2400);
     return () => window.clearTimeout(timer);
   }, [copied]);
+
+  useEffect(() => {
+    const onHide = () => flushJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [flushJob]);
 
   function onSourceChange(next: string) {
     setSource(next);
@@ -60,6 +73,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
   }
 
   async function onExample() {
+    flushJob("another");
     setSource(EXAMPLE_PASSAGE);
     setStatus("idle");
     setMessage("");
@@ -72,12 +86,15 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
 
   async function onPrimary() {
     if (working) return;
+    flushJob(jobRef.current?.words === words ? "retry" : "another");
     if (words < MIN_WORDS) {
       document.getElementById("source")?.focus();
       setStatus("error");
       setMessage(words > 0 ? ui.tooShort : ui.pasteFirst);
       return;
     }
+    reportTaskStart("extractive-summary", { length, shape, words });
+    const startedAt = Date.now();
     setStatus("working");
     setMessage("");
     setOutput("");
@@ -93,14 +110,30 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
     if (ran.status !== "success" || !ran.text) {
       setStatus("error");
       setMessage(ran.text || ran.message || ui.nothingToKeep);
+      reportTaskError("extract_failed");
+      jobRef.current = { tool: "extractive-summary", outcome: "error", reason: "extract_failed", ms: Date.now() - startedAt, lane: "device", words };
       return;
     }
     setOutput(ran.text);
     setStatus("success");
+    reportTaskComplete("extractive-summary", { length, shape, words });
+    const scoredNow = markedPassage(source, length);
+    jobRef.current = {
+      tool: "extractive-summary",
+      outcome: "ok",
+      ms: Date.now() - startedAt,
+      lane: "device",
+      words,
+      outWords: countWords(ran.text),
+      kept: scoredNow.filter((line) => line.kept).length,
+      total: scoredNow.length,
+    };
   }
 
   async function onCopy() {
     if (!output) return;
+    flushJob("download");
+    reportExport("extractive-summary", "copy");
     try {
       await navigator.clipboard.writeText(output);
       setCopied(true);
@@ -152,7 +185,10 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               data-tool-input="length"
               data-input="length"
               value={length}
-              onChange={(event) => setLength(event.target.value as LengthId)}
+              onChange={(event) => {
+                flushJob("adjust");
+                setLength(event.target.value as LengthId);
+              }}
             >
               {LENGTHS.map((id) => (
                 <option key={id} value={id}>
@@ -169,7 +205,10 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               data-tool-input="shape"
               data-input="shape"
               value={shape}
-              onChange={(event) => setShape(event.target.value as ShapeId)}
+              onChange={(event) => {
+                flushJob("adjust");
+                setShape(event.target.value as ShapeId);
+              }}
             >
               {SHAPES.map((id) => (
                 <option key={id} value={id}>
