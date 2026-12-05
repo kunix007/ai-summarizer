@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "AI Summarizer pricing: Plus $7, Studio $12",
-      "description": "AI Summarizer pricing for a cleaner cloud summary. Plus is $7 a month for 40 generations. Studio is $12 a month for 80. Cancel anytime.",
+      "title": "AI Summarizer pricing: paid cloud plans coming soon",
+      "description": "AI Summarizer pricing: the on-device summary is free today, and the paid cloud summary plans are coming soon. Nothing to buy yet.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",

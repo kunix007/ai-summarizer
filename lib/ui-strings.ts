@@ -29,6 +29,7 @@ const primary = {
   freeHint: "The free extract stays on this device. A paid plan sends the paste to the site's server.",
   mayMiss: "These sentences come from your paste. A point can drop out of the selection.",
   backToTool: "Summarize another passage",
+  resultPlaceholder: "Your summary appears here after you press Summarize.",
   menu: "Menu",
   madeWith: "Made with ShipSite",
   needText: "Paste text first",

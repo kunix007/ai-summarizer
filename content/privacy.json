@@ -29,7 +29,7 @@
     {
       "id": "what-is-not-done",
       "title": "What is not done",
-      "body": "The site does not sell the paste, and it does not keep a history of summaries for you to reopen. Copy a summary if you need it later.",
+      "body": "The site does not sell the paste. The free extract is not kept anywhere — closing the tab is all it takes. A paid cloud summary is saved to your account so you can reopen it: 30 days on Plus, 90 days on Studio.",
       "items": [
         {
           "title": "Deletion",
@@ -43,13 +43,13 @@
     },
     {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is off unless you turn it on, and nothing is uploaded while it is off. Uploaded files are deleted within 24 hours. Files are processed to provide the tool and are not used to train models.",
+      "title": "Your files",
+      "body": "The tool takes pasted text only. There is no file upload and no upload control to switch on: nothing is uploaded from your device, and files you keep there are never read. Text you paste is processed as described above.",
       "items": [
-        "The switch beside the upload control is off unless you turn it on.",
-        "Nothing is uploaded while that switch is off.",
-        "Uploaded files are deleted within 24 hours.",
-        "Files are processed to provide the tool and are not used to train models."
+        "No file, link or image upload exists on the site.",
+        "Nothing is uploaded from your device.",
+        "Files kept on your device are never read.",
+        "Pasted text is processed as described above, and no model is trained on it."
       ]
     }
   ],

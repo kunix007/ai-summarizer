@@ -110,7 +110,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
   }
 
   const lengthLabel = (id: LengthId) => (id === "short" ? ui.short : id === "medium" ? ui.medium : ui.long);
-  const primaryLabel = working ? ui.scoring : words >= MIN_WORDS ? ui.summarize : words > 0 ? ui.tooShort : ui.pasteFirst;
+  const primaryLabel = working ? ui.scoring : ui.summarize;
 
   return (
     <section
@@ -225,6 +225,9 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
             </div>
           ) : null}
           <div className="result-block" data-tool-output>
+            {status !== "error" && !output ? (
+              <p className="quiet result-placeholder">{ui.resultPlaceholder}</p>
+            ) : null}
             {status === "error" && message ? (
               <p className="note" data-tool-error role="alert">
                 {message}
