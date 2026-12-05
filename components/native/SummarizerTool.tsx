@@ -147,7 +147,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
       ? markedPassage(textWithinFreeLimit(source), length).filter((line) => !line.kept)
       : [];
   const lengthLabel = (id: LengthId) => (id === "short" ? ui.short : id === "medium" ? ui.medium : ui.long);
-  const primaryLabel = working ? ui.scoring : words >= MIN_WORDS ? ui.summarize : words > 0 ? ui.tooShort : ui.pasteFirst;
+  const primaryLabel = working ? ui.scoring : ui.summarize;
 
   return (
     <section
@@ -267,18 +267,22 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               </div>
             </div>
           ) : null}
-          <div className="result-block" data-tool-output>
-            {status === "error" && message ? (
-              <p className="note" data-tool-error role="alert">
-                {message}
-              </p>
-            ) : null}
-            {status === "success" && output ? (
-              <>
-              <div className="sheet" data-state="success">
-                <h2>{ui.done}</h2>
-                <div className="result-cols">
-                  <div className="result-main">
+          <div className="result-cols" data-cols={status === "success" && output ? "two" : "one"}>
+            <div className="result-block result-main" data-tool-output>
+              {status === "idle" && !output ? (
+                <p className="result-placeholder" data-output="placeholder">
+                  Your summary appears here once you paste and press Summarize.
+                </p>
+              ) : null}
+              {status === "error" && message ? (
+                <p className="note" data-tool-error role="alert">
+                  {message}
+                </p>
+              ) : null}
+              {status === "success" && output ? (
+                <>
+                  <div className="sheet" data-state="success">
+                    <h2>{ui.done}</h2>
                     {shape === "points" ? (
                       <ul className="points" data-output="summary">
                         {output
@@ -306,30 +310,31 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
                       </span>
                     </div>
                   </div>
-                  <aside className="missed-points" aria-labelledby="missed-points-heading">
-                    <h3 id="missed-points-heading">Missed points</h3>
-                    <p className="quiet">Sentences the scoring left out of this extract.</p>
-                    {missedLines.length > 0 ? (
-                      <>
-                        <ul data-output="missed-points">
-                          {missedLines.slice(0, 6).map((line) => (
-                            <li key={line.index}>{line.text}</li>
-                          ))}
-                        </ul>
-                        {missedLines.length > 6 ? (
-                          <p className="quiet">…and {missedLines.length - 6} more were left out.</p>
-                        ) : null}
-                      </>
-                    ) : (
-                      <p className="quiet">Nothing was left out of this extract.</p>
-                    )}
-                  </aside>
-                </div>
-              </div>
-              <p className="cloud">
-                <a href="/pricing/">{ui.cleaner}</a>
-              </p>
-              </>
+                  <p className="cloud">
+                    <a href="/pricing/">{ui.cleaner}</a>
+                  </p>
+                </>
+              ) : null}
+            </div>
+            {status === "success" && output ? (
+              <aside className="missed-points" aria-labelledby="missed-points-heading">
+                <h3 id="missed-points-heading">Missed points</h3>
+                <p className="quiet">Sentences the scoring left out of this extract.</p>
+                {missedLines.length > 0 ? (
+                  <>
+                    <ul data-output="missed-points">
+                      {missedLines.slice(0, 6).map((line) => (
+                        <li key={line.index}>{line.text}</li>
+                      ))}
+                    </ul>
+                    {missedLines.length > 6 ? (
+                      <p className="quiet">…and {missedLines.length - 6} more were left out.</p>
+                    ) : null}
+                  </>
+                ) : (
+                  <p className="quiet">Nothing was left out of this extract.</p>
+                )}
+              </aside>
             ) : null}
           </div>
         </div>

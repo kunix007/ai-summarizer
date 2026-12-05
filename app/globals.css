@@ -270,6 +270,15 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 .desk .bar-fill { height: 100%; background: var(--accent); }
 .desk .note { color: #ffd0c8; font-weight: 700; margin: 8px 0 0; }
 .desk .result-block { margin-top: 14px; }
+.desk .result-placeholder {
+  border: 2px dashed #9aa3b2;
+  border-radius: 8px;
+  padding: 14px 12px;
+  margin: 0;
+  color: #f4efe4;
+  font-size: 15px;
+  background: rgba(255, 253, 246, 0.06);
+}
 .desk .sheet {
   background: #fffdf6;
   color: var(--ink);
@@ -572,12 +581,15 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
 
 .result-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: 1fr;
   gap: 16px;
   align-items: start;
   margin-top: 4px;
 }
 .result-main { min-width: 0; }
+@media (min-width: 901px) {
+  .result-cols[data-cols="two"] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
 .missed-points {
   background: #efe6cf;
   border-radius: 8px;
@@ -589,13 +601,10 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
 .missed-points ul { margin: 0; padding-left: 1.1em; }
 .missed-points li { margin: 0 0 6px; font-size: 15px; }
 .desk .sheet .quiet { color: #5f6b7a; }
-.desk .sheet .missed-points .quiet { color: #4d5866; }
+.missed-points .quiet { color: #4d5866; }
 .demo-tag { margin: 0 0 8px; font-size: 15px; }
 .demo-note { margin: 8px 0 0; font-size: 15px; }
 .demo-note a { color: var(--ink); }
-@media (max-width: 900px) {
-  .result-cols { grid-template-columns: 1fr; }
-}
 
 html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -958,8 +967,8 @@ table.compare,
   }
   .phone-menu a { color: var(--text); text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 0 12px; }
   .desk { padding: 12px; }
-  .desk .work { grid-template-columns: 1fr; }
-  .desk textarea { min-height: 120px; }
+.desk .work { grid-template-columns: 1fr; gap: 10px; }
+.desk textarea { min-height: 120px; }
   .footer-grid { grid-template-columns: 1fr; }
 }
 
@@ -974,6 +983,11 @@ table.compare,
   min-height: 280px;
   padding: 12px;
   resize: vertical;
+}
+/* Phones: the later phone block (~line 1031) owns the textarea height; this
+   block only trims the idle placeholder so it stays on the first screen. */
+@media (max-width: 800px) {
+  .desk .result-placeholder { padding: 10px; font-size: 14px; }
 }
 .plan-card {
   overflow: hidden;
@@ -1016,6 +1030,13 @@ p.plan-mark {
 @media (max-width: 800px) {
   .desk textarea,
   .tool-card textarea { min-height: 160px; }
+  /* Phone: shorter paste box, and the two selects side by side, so the
+     Summarize button and the idle result placeholder stay on one screen.
+     .paste-col raises specificity over the recipe sheet's later
+     .desk textarea { min-height: 160px } mobile rule. */
+  .desk .paste-col textarea { min-height: 112px; }
+  .desk .choices { grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 10px; }
+  .desk .choices select { width: 100%; min-width: 0; }
   .price-page h1 { font-size: 32px; }
   .price-page .lead { font-size: 16px; line-height: 1.5; }
   .price-page { overflow-x: clip; max-width: 100%; }

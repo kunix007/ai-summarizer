@@ -1,6 +1,6 @@
 {
   "title": "AI Summarizer refunds",
-  "description": "How a refund works after you buy a plan on AI Summarizer: who decides it, where the money goes, and what to include if you write in.",
+  "description": "How a refund will work on AI Summarizer once its paid plans launch (coming soon): who decides it, where the money goes, and what to include if you write in.",
   "h1": "Refunds",
   "heroText": "A refund, when it is approved, goes back to the card or payment method you used at checkout. AI Summarizer does not keep a separate refund account, and it does not promise a fixed number of days.",
   "ctas": [
@@ -77,7 +77,7 @@
         "@id": "https://site.example/refunds/#webpage",
         "url": "https://site.example/refunds/",
         "name": "AI Summarizer refunds",
-        "description": "How a refund works after you buy a plan on AI Summarizer.",
+        "description": "How a refund will work on AI Summarizer once its paid plans launch (coming soon).",
         "isPartOf": {
           "@id": "https://site.example/#website"
         },
