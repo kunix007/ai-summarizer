@@ -23,11 +23,11 @@
         },
         {
           "title": "Plus",
-          "body": "Coming soon. It will add a cleaner cloud summary, checked before it is returned, 40 cloud generations a month, and a saved result kept 30 days."
+          "body": "Coming soon. Its card below lists the word cap, the monthly generations, and how long a result stays saved."
         },
         {
           "title": "Studio",
-          "body": "Coming soon. For a heavier month: 80 cloud generations a month and a saved result kept 90 days."
+          "body": "Coming soon. The same checked summary with room for a heavier month; its card carries the numbers."
         }
       ]
     },
@@ -123,14 +123,6 @@
       "answer": "They are coming soon. When they open, this page will name what each plan costs; until then nothing is on sale here."
     },
     {
-      "question": "What will Plus add?",
-      "answer": "A cleaner cloud summary, 40 cloud generations a month, and a saved result kept 30 days."
-    },
-    {
-      "question": "What will Studio add?",
-      "answer": "The same cleaner cloud summary for a heavier month: 80 cloud generations a month, and a saved result kept 90 days."
-    },
-    {
       "question": "What happens to a paste longer than the free stop?",
       "answer": "The free path still runs: it shortens the opening on your device. A paid plan works through the whole paste, up to its cap, once it arrives."
     }
@@ -169,22 +161,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "They are coming soon. When they open, this page will name what each plan costs; until then nothing is on sale here."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What will Plus add?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A cleaner cloud summary, 40 cloud generations a month, and a saved result kept 30 days."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What will Studio add?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The same cleaner cloud summary for a heavier month: 80 cloud generations a month, and a saved result kept 90 days."
             }
           },
           {
