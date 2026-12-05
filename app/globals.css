@@ -634,8 +634,8 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .legal-page section, .refunds-page section { max-width: 72ch; margin-top: 20px; }
 .terms-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 20px; max-width: 72ch; }
 .terms-n { color: var(--yellow); font-variant-numeric: tabular-nums; }
-.refund-ask { margin: 16px 0 8px; padding: 0; }
-.refund-ask .btn { width: auto; min-width: 200px; }
+.refund-ask { margin: 16px 0 8px; padding: 0; display: flex; }
+.refund-ask .btn { width: auto; min-width: 200px; margin-left: calc(-1 * min(24px, clamp(16px, 4vw, 32px))); }
 .faq { max-width: 72ch; margin-top: 36px; }
 .faq details { padding: 14px 0; }
 .faq summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }

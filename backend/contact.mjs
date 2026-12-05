@@ -1,5 +1,12 @@
-import { randomId } from "./ids.mjs";
 import { json, readJson } from "./http.mjs";
+
+function messageId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (const byte of bytes) hex += byte.toString(16).padStart(2, "0");
+  return `msg_${hex}`;
+}
 
 export async function handleContact(request, env) {
   let body;
@@ -8,6 +15,7 @@ export async function handleContact(request, env) {
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
+  const name = String(body.name || "").trim().slice(0, 200);
   const email = String(body.email || "").trim();
   const message = String(body.message || "").trim();
   const path = String(body.path || body.page_url || "").slice(0, 300);
@@ -18,11 +26,11 @@ export async function handleContact(request, env) {
     return json({ error: "invalid_message" }, 400);
   }
   if (!env?.DB) return json({ error: "storage_unavailable" }, 503);
-  const id = randomId("msg_");
+  const id = messageId();
   await env.DB.prepare(
     "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
   )
-    .bind(id, path, JSON.stringify({ email, message }), new Date().toISOString())
+    .bind(id, path, JSON.stringify({ name, email, message }), new Date().toISOString())
     .run();
   return json({ ok: true, stored: true, id }, 200);
 }
