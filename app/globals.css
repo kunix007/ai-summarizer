@@ -505,6 +505,7 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
 .plan-buy { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
 .plan-buy .btn { width: 100%; }
 .example-credit { margin: 0; font-size: 15px; color: var(--muted); }
+.preview-tag { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .cloud-tool {
   margin-top: 18px;
   padding: 16px;

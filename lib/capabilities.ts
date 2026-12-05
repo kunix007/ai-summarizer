@@ -151,7 +151,12 @@ export const capabilityRunners: Record<string, CapabilityRunner> = {
     }
     const payload = (await response.json().catch(() => ({}))) as { summary?: string; detail?: string; error?: string };
     if (response.status === 401) {
-      return { status: "error", message: "Sign in to use a cloud summary.", text: "Sign in to use a cloud summary." };
+      return {
+        status: "error",
+        reason: "signed_out",
+        message: "Sign in to use a cloud summary.",
+        text: "Sign in to use a cloud summary.",
+      };
     }
     if (response.status === 503 && payload.error === "api_key_missing") {
       return { status: "error", message: "Cloud summary is not connected yet.", text: "Cloud summary is not connected yet." };

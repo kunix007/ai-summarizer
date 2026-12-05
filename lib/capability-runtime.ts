@@ -62,6 +62,8 @@ export type CapabilityRunContext = {
 
 export type CapabilityResult = {
   status: "success" | "error" | "empty";
+  /** Machine-readable cause of an error, e.g. "signed_out" for the sign-in gate. */
+  reason?: string;
   message?: string;
   detail?: string;
   diagnostics?: { label: string; value: string }[];

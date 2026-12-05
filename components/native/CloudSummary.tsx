@@ -5,6 +5,8 @@ import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import { countWords } from "../../lib/summarize";
 import type { LengthId, ShapeId } from "../../lib/summarize";
 import { reportTaskError, reportToolJob } from "../../lib/report-event";
+import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
+import { extractiveSummary, formatSummary, textWithinFreeLimit } from "../../lib/summarize";
 
 const PLAN_WORDS: Record<string, number> = {
   free: 1200,
@@ -34,6 +36,7 @@ export function CloudSummary() {
   const [output, setOutput] = useState("");
   const [note, setNote] = useState("");
   const [copied, setCopied] = useState(false);
+  const [preview, setPreview] = useState(false);
 
   const words = useMemo(() => countWords(source), [source]);
   const cap = PLAN_WORDS.studio;
@@ -41,6 +44,7 @@ export function CloudSummary() {
   async function onRun() {
     if (status === "running") return;
     setCopied(false);
+    setPreview(false);
     setSummary("");
     setOutput("");
     setStatus("running");
@@ -63,6 +67,22 @@ export function CloudSummary() {
       );
       if (result.status !== "success") {
         const message = result.message || "The cloud summary did not finish. Try again.";
+        // The credited sample can show what a summary looks like without the
+        // cloud: the same device-side engine the free tool uses, clearly
+        // labeled as a preview, with the honest sign-in note kept. A
+        // visitor's own paste still lands on the gate exactly as before.
+        if (result.reason === "signed_out" && source.trim() === EXAMPLE_PASSAGE) {
+          const local = extractiveSummary(textWithinFreeLimit(source), length);
+          if (local.ok) {
+            const text = formatSummary(local.sentences, shape);
+            setSummary(text);
+            setOutput(text);
+            setPreview(true);
+            setStatus("success");
+            setNote(message);
+            return;
+          }
+        }
         setStatus("error");
         setOutput(message);
         setNote(message);
@@ -97,6 +117,31 @@ export function CloudSummary() {
     }
   }
 
+  /**
+   * Fills the card with the shared public-domain sample and then presses the
+   * real primary. Signed out, that run is gated by the server's honest 401,
+   * and the card shows the sample's device-made preview (clearly labeled)
+   * beside the "Sign in to use a cloud summary." note; signed in, it runs
+   * exactly as a visitor's own press would. Nothing here fakes a plan, a
+   * cloud call or a result.
+   */
+  function onExample() {
+    setSource(EXAMPLE_PASSAGE);
+    setLength("short");
+    setShape("paragraph");
+    setCopied(false);
+    setPreview(false);
+    setSummary("");
+    setOutput("");
+    setNote("");
+    setStatus("idle");
+    window.setTimeout(() => {
+      document
+        .querySelector<HTMLButtonElement>('[data-capability="cloud-summary"] [data-tool-primary]')
+        ?.click();
+    }, 0);
+  }
+
   return (
     <section
       className="cloud-tool"
@@ -104,7 +149,7 @@ export function CloudSummary() {
       data-tool="cloud-summary"
       data-operation="text-transform"
       data-state={status}
-      aria-labelledby="cloud-summary-heading"
+      aria-label="Cloud summary"
     >
       <h2 id="cloud-summary-heading">Cloud summary</h2>
       <p className="cloud-lead">
@@ -181,6 +226,12 @@ export function CloudSummary() {
         <button type="button" className="btn btn-primary primary" data-tool-primary data-jtbd-action="run" data-action="run" onClick={onRun} disabled={status === "running"}>
           {status === "running" ? "Making the cloud summary…" : "Make a cloud summary"}
         </button>
+        <button type="button" className="btn-quiet" data-shipsite-example="" data-action="example" onClick={onExample}>
+          Try the sample
+        </button>
+        <p className="example-credit" data-shipsite-example-credit="">
+          {EXAMPLE_CREDIT}
+        </p>
         <button type="button" className="btn-quiet" data-action="copy" onClick={onCopy} disabled={!summary}>
           {copied ? "Copied" : "Copy cloud summary"}
         </button>
@@ -195,6 +246,7 @@ export function CloudSummary() {
         data-state={status}
         aria-live="polite"
       >
+        {preview ? <p className="preview-tag">Preview of a cloud summary, made on your device.</p> : null}
         {output ? <p>{output}</p> : null}
       </div>
     </section>
