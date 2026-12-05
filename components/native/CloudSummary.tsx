@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import { countWords } from "../../lib/summarize";
 import type { LengthId, ShapeId } from "../../lib/summarize";
-import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
+import { EXAMPLE_PASSAGE } from "../../lib/example-passage";
 import {
   reportExport,
   reportTaskComplete,
@@ -199,7 +199,7 @@ export function CloudSummary() {
         Try the sample
       </button>
       <p className="example-credit" data-shipsite-example-credit="">
-        {EXAMPLE_CREDIT}
+        Loads the same public-domain opening as the free extract above.
       </p>
       <div className="choice-row">
         <label htmlFor="cloud-length">{lengthInput?.label ?? "Short, medium, or long"}</label>
