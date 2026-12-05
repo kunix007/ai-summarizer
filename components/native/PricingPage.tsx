@@ -3,7 +3,6 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
-import { EventReporter } from "../site/EventReporter";
 
 type Plan = {
   id: string;
@@ -120,7 +119,6 @@ export function PricingPage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <EventReporter />
       <SiteHeader config={config} currentPath="/pricing/" />
       <main id="content" className="page price-page">
         <h1>{content.h1}</h1>
