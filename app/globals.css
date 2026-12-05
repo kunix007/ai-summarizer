@@ -570,6 +570,33 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
 .points { margin: 0; padding-left: 0; list-style: none; }
 .points li { margin: 0 0 6px; }
 
+.result-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 4px;
+}
+.result-main { min-width: 0; }
+.missed-points {
+  background: #efe6cf;
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.missed-points h3 { margin: 0 0 4px; font-size: 16px; }
+.missed-points p { margin: 0 0 8px; font-size: 14px; }
+.missed-points ul { margin: 0; padding-left: 1.1em; }
+.missed-points li { margin: 0 0 6px; font-size: 15px; }
+.desk .sheet .quiet { color: #5f6b7a; }
+.desk .sheet .missed-points .quiet { color: #4d5866; }
+.demo-tag { margin: 0 0 8px; font-size: 15px; }
+.demo-note { margin: 8px 0 0; font-size: 15px; }
+.demo-note a { color: var(--ink); }
+@media (max-width: 900px) {
+  .result-cols { grid-template-columns: 1fr; }
+}
+
 html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 

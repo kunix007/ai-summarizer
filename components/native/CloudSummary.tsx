@@ -51,10 +51,13 @@ export function CloudSummary() {
   const [output, setOutput] = useState("");
   const [note, setNote] = useState("");
   const [copied, setCopied] = useState(false);
+  const [demo, setDemo] = useState(false);
+  const [lane, setLane] = useState<"cloud" | "device">("cloud");
 
   const words = useMemo(() => countWords(source), [source]);
   const cap = PLAN_WORDS.studio;
   const jobRef = useRef<ToolJob | null>(null);
+  const exampleArmed = useRef(false);
   const flushJob = useCallback((next: "download" | "adjust" | "retry" | "another" | "leave") => {
     const job = jobRef.current;
     if (!job) return;
@@ -76,17 +79,39 @@ export function CloudSummary() {
     setCopied(false);
     setSummary("");
     setOutput("");
+    setDemo(false);
     setStatus("idle");
     setNote("");
+    exampleArmed.current = true;
+    // Done criterion D22: the example itself must finish with a result. The
+    // scheduled run lands in the on-device demo below for a signed-out visitor.
+    window.setTimeout(() => void onRun({ source: EXAMPLE_PASSAGE, length: "short", shape: "paragraph" }), 0);
   }
 
-  async function onRun() {
+  async function onRun(overrides?: { source?: string; length?: LengthId; shape?: ShapeId }) {
     if (status === "running") return;
-    flushJob(jobRef.current?.words === words ? "retry" : "another");
+    const runSource = overrides?.source ?? source;
+    const runLength = overrides?.length ?? length;
+    const runShape = overrides?.shape ?? shape;
+    const runPlan = planState;
+    const runWords = countWords(runSource);
+    // The built-in sample, with no plan state chosen, runs honestly where the
+    // visitor is: a real extractive result labeled as a demo, never a fake
+    // cloud summary and never the sign-in wall. A visitor's own paste still
+    // goes to the server, which answers with the honest sign-in requirement.
+    const sampleRun = exampleArmed.current || runSource.trim() === EXAMPLE_PASSAGE.trim();
+    exampleArmed.current = false;
+    if (!runPlan && sampleRun) {
+      await runDeviceDemo(runSource.trim() ? runSource : EXAMPLE_PASSAGE, runLength, runShape);
+      return;
+    }
+    flushJob(jobRef.current?.words === runWords ? "retry" : "another");
     setCopied(false);
     setSummary("");
     setOutput("");
-    reportTaskStart("cloud-summary", { length, shape, words });
+    setDemo(false);
+    setLane("cloud");
+    reportTaskStart("cloud-summary", { length: runLength, shape: runShape, words: runWords });
     const startedAt = Date.now();
     setStatus("running");
     setNote("Checking the plan, then asking for a cleaner summary.");
@@ -101,10 +126,10 @@ export function CloudSummary() {
       }
       const result = await capabilityRunners["cloud-summary"](
         {
-          source,
-          length,
-          shape,
-          "plan-state": planState,
+          source: runSource,
+          length: runLength,
+          shape: runShape,
+          "plan-state": runPlan,
         },
         { params: cloud.params },
       );
@@ -115,7 +140,7 @@ export function CloudSummary() {
         setNote(message);
         const reason = cloudReason(message);
         reportTaskError(reason);
-        jobRef.current = { tool: "cloud-summary", outcome: "error", reason, ms: Date.now() - startedAt, lane: "cloud", words };
+        jobRef.current = { tool: "cloud-summary", outcome: "error", reason, ms: Date.now() - startedAt, lane: "cloud", words: runWords };
         return;
       }
       const text = typeof result.text === "string" ? result.text : "";
@@ -124,20 +149,20 @@ export function CloudSummary() {
         setOutput("The cloud summary came back empty. Try again.");
         setNote("The cloud summary came back empty. Try again.");
         reportTaskError("empty_result");
-        jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "empty_result", ms: Date.now() - startedAt, lane: "cloud", words };
+        jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "empty_result", ms: Date.now() - startedAt, lane: "cloud", words: runWords };
         return;
       }
       setSummary(text);
       setOutput(text);
       setStatus("success");
       setNote("Cloud summary ready. Copy it if you need it later.");
-      reportTaskComplete("cloud-summary", { length, shape, words });
+      reportTaskComplete("cloud-summary", { length: runLength, shape: runShape, words: runWords });
       jobRef.current = {
         tool: "cloud-summary",
         outcome: "ok",
         ms: Date.now() - startedAt,
         lane: "cloud",
-        words,
+        words: runWords,
         outWords: countWords(text),
       };
     } catch {
@@ -146,8 +171,54 @@ export function CloudSummary() {
       setOutput(message);
       setNote(message);
       reportTaskError("unreachable");
-      jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "unreachable", ms: Date.now() - startedAt, lane: "cloud", words };
+      jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "unreachable", ms: Date.now() - startedAt, lane: "cloud", words: runWords };
     }
+  }
+
+  /**
+   * The sample, run honestly where the visitor is: the same extractive
+   * summarizer the free card uses, in the browser, labeled as a demo. It is
+   * never presented as a cloud result.
+   */
+  async function runDeviceDemo(demoSource: string, demoLength: LengthId, demoShape: ShapeId) {
+    flushJob("another");
+    setCopied(false);
+    setSummary("");
+    setOutput("");
+    setLane("device");
+    const startedAt = Date.now();
+    const demoWords = countWords(demoSource);
+    reportTaskStart("cloud-summary", { length: demoLength, shape: demoShape, words: demoWords, lane: "device", demo: true });
+    setStatus("running");
+    setNote("Running the on-device demo — scoring sentences in your browser.");
+    await new Promise((resolve) => window.setTimeout(resolve, 40));
+    const ran = await capabilityRunners["extractive-summary"](
+      { source: demoSource, length: demoLength, shape: demoShape },
+      { params: {} },
+    );
+    if (ran.status !== "success" || !ran.text) {
+      const message = "The demo could not score this passage. Paste your own text and try the extractive method.";
+      setStatus("error");
+      setOutput(message);
+      setNote(message);
+      reportTaskError("demo_failed");
+      jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "demo_failed", ms: Date.now() - startedAt, lane: "device", words: demoWords };
+      return;
+    }
+    setSummary(ran.text);
+    setOutput(ran.text);
+    setDemo(true);
+    setStatus("success");
+    setNote("The demo above is ready to copy.");
+    reportTaskComplete("cloud-summary", { length: demoLength, shape: demoShape, words: demoWords, lane: "device", demo: true });
+    jobRef.current = {
+      tool: "cloud-summary",
+      outcome: "ok",
+      ms: Date.now() - startedAt,
+      lane: "device",
+      words: demoWords,
+      outWords: countWords(ran.text),
+    };
   }
 
   async function onCopy() {
@@ -173,7 +244,7 @@ export function CloudSummary() {
     >
       <h2 id="cloud-summary-heading">Cloud summary</h2>
       <p className="cloud-lead">
-        A signed-in paid plan with runs left gets one cleaner summary. The paste is sent only after the plan is checked.
+        Paid runs return one cleaner summary in seconds and take pastes past the free 1,200-word stop — Plus 8,000 words, Studio 15,000. The paste is sent only after the plan is checked.
       </p>
       <label className="paste-label" htmlFor="cloud-source">
         {sourceInput?.label ?? "Paste text"}
@@ -188,6 +259,7 @@ export function CloudSummary() {
         onChange={(event) => {
           setSource(event.target.value);
           setCopied(false);
+          exampleArmed.current = false;
           if (status !== "idle") setStatus("idle");
         }}
         aria-describedby="cloud-word-count"
@@ -258,11 +330,11 @@ export function CloudSummary() {
         </select>
       </div>
       <div className="capability-actions">
-        <button type="button" className="btn btn-primary primary" data-tool-primary data-jtbd-action="run" data-action="run" onClick={onRun} disabled={status === "running"}>
-          {status === "running" ? "Making the cloud summary…" : "Make a cloud summary"}
+        <button type="button" className="btn btn-primary primary" data-tool-primary data-jtbd-action="run" data-action="run" onClick={() => void onRun()} disabled={status === "running"}>
+          {status === "running" ? (lane === "device" ? "Running the on-device demo…" : "Making the cloud summary…") : "Make a cloud summary"}
         </button>
         <button type="button" className="btn-quiet" data-action="copy" onClick={onCopy} disabled={!summary}>
-          {copied ? "Copied" : "Copy cloud summary"}
+          {copied ? "Copied" : demo ? "Copy the demo" : "Copy cloud summary"}
         </button>
       </div>
       <p className="cloud-note" role="status" data-state={status}>
@@ -275,7 +347,20 @@ export function CloudSummary() {
         data-state={status}
         aria-live="polite"
       >
-        {output ? <p>{output}</p> : null}
+        {output && demo && status === "success" ? (
+          <>
+            <p className="demo-tag">
+              <strong>Demo</strong> — made on your device; the cloud summary needs sign-in.
+            </p>
+            <p data-output="summary">{output}</p>
+            <p className="demo-note">
+              Sign in with a paid plan to send a paste for a real cloud summary in seconds — past the free 1,200-word stop.{" "}
+              <a href="/pricing/">See plans</a>
+            </p>
+          </>
+        ) : output ? (
+          <p>{output}</p>
+        ) : null}
       </div>
     </section>
   );

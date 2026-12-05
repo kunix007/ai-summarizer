@@ -142,6 +142,10 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
     }
   }
 
+  const missedLines =
+    status === "success" && output
+      ? markedPassage(textWithinFreeLimit(source), length).filter((line) => !line.kept)
+      : [];
   const lengthLabel = (id: LengthId) => (id === "short" ? ui.short : id === "medium" ? ui.medium : ui.long);
   const primaryLabel = working ? ui.scoring : words >= MIN_WORDS ? ui.summarize : words > 0 ? ui.tooShort : ui.pasteFirst;
 
@@ -273,31 +277,53 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
               <>
               <div className="sheet" data-state="success">
                 <h2>{ui.done}</h2>
-                {shape === "points" ? (
-                  <ul className="points" data-output="summary">
-                    {output
-                      .split("\n")
-                      .filter((line) => line.trim().length > 0)
-                      .map((line) => (
-                        <li key={line} className="kept">
-                          {line}
-                        </li>
-                      ))}
-                  </ul>
-                ) : (
-                  <p data-output="summary">{output}</p>
-                )}
-                <p className="quiet" data-diff="sentences-from-paste">{ui.mayMiss}</p>
-                {status === "success" ? (
-                  <p className="confirm" role="status">{ui.done}</p>
-                ) : null}
-                <div className="sheet-foot">
-                  <button type="button" className="btn-copy" onClick={() => void onCopy()}>
-                    {copied ? ui.copied : ui.copy}
-                  </button>
-                  <span className="quiet">
-                    {formatMessage(ui.keptCount, { kept: keptCount, total: marks.length })}
-                  </span>
+                <div className="result-cols">
+                  <div className="result-main">
+                    {shape === "points" ? (
+                      <ul className="points" data-output="summary">
+                        {output
+                          .split("\n")
+                          .filter((line) => line.trim().length > 0)
+                          .map((line) => (
+                            <li key={line} className="kept">
+                              {line}
+                            </li>
+                          ))}
+                      </ul>
+                    ) : (
+                      <p data-output="summary">{output}</p>
+                    )}
+                    <p className="quiet" data-diff="sentences-from-paste">{ui.mayMiss}</p>
+                    {status === "success" ? (
+                      <p className="confirm" role="status">{ui.done}</p>
+                    ) : null}
+                    <div className="sheet-foot">
+                      <button type="button" className="btn-copy" onClick={() => void onCopy()}>
+                        {copied ? ui.copied : ui.copy}
+                      </button>
+                      <span className="quiet">
+                        {formatMessage(ui.keptCount, { kept: keptCount, total: marks.length })}
+                      </span>
+                    </div>
+                  </div>
+                  <aside className="missed-points" aria-labelledby="missed-points-heading">
+                    <h3 id="missed-points-heading">Missed points</h3>
+                    <p className="quiet">Sentences the scoring left out of this extract.</p>
+                    {missedLines.length > 0 ? (
+                      <>
+                        <ul data-output="missed-points">
+                          {missedLines.slice(0, 6).map((line) => (
+                            <li key={line.index}>{line.text}</li>
+                          ))}
+                        </ul>
+                        {missedLines.length > 6 ? (
+                          <p className="quiet">…and {missedLines.length - 6} more were left out.</p>
+                        ) : null}
+                      </>
+                    ) : (
+                      <p className="quiet">Nothing was left out of this extract.</p>
+                    )}
+                  </aside>
                 </div>
               </div>
               <p className="cloud">
