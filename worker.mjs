@@ -93,9 +93,17 @@ async function handleEvent(request, env) {
     return json({ error: "server_event" }, 400);
   }
   if (env.DB) {
-    await env.DB.prepare("INSERT INTO shipsite_events (name, props) VALUES (?, ?)")
-      .bind(name, JSON.stringify(body?.props ?? {}).slice(0, 2000))
-      .run();
+    // Best-effort telemetry: telemetry must not fail the route that wrote it
+    // (backend/events.mjs recordEvent sets this policy). A database the
+    // migrations have not reached yet drops the event instead of 500ing the
+    // visitor's page_view beacon.
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (name, props) VALUES (?, ?)")
+        .bind(name, JSON.stringify(body?.props ?? {}).slice(0, 2000))
+        .run();
+    } catch {
+      // The event is dropped; the route still answers ok.
+    }
   }
   return json({ ok: true });
 }
