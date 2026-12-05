@@ -15,3 +15,7 @@ export const EXAMPLE_PASSAGE =
 
 export const EXAMPLE_CREDIT =
   "Example: the opening of The Adventures of Sherlock Holmes (1892), public domain.";
+
+/** The cloud card's credit: same source, its own sentence (the page says each fact once). */
+export const EXAMPLE_CLOUD_CREDIT =
+  "Sample paste: the opening of The Adventures of Sherlock Holmes by Arthur Conan Doyle (1892), public domain.";

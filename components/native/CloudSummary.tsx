@@ -5,7 +5,7 @@ import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import { countWords } from "../../lib/summarize";
 import type { LengthId, ShapeId } from "../../lib/summarize";
 import { reportTaskError, reportToolJob } from "../../lib/report-event";
-import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
+import { EXAMPLE_CLOUD_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
 import { extractiveSummary, formatSummary, textWithinFreeLimit } from "../../lib/summarize";
 
 const PLAN_WORDS: Record<string, number> = {
@@ -230,7 +230,7 @@ export function CloudSummary() {
           Try the sample
         </button>
         <p className="example-credit" data-shipsite-example-credit="">
-          {EXAMPLE_CREDIT}
+          {EXAMPLE_CLOUD_CREDIT}
         </p>
         <button type="button" className="btn-quiet" data-action="copy" onClick={onCopy} disabled={!summary}>
           {copied ? "Copied" : "Copy cloud summary"}
