@@ -14,4 +14,4 @@ export const EXAMPLE_PASSAGE =
   "And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.";
 
 export const EXAMPLE_CREDIT =
-  "Example: the opening of The Adventures of Sherlock Holmes by Arthur Conan Doyle (1892), public domain, Project Gutenberg.";
+  "Example: the opening of The Adventures of Sherlock Holmes (1892), public domain.";
