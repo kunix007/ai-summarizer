@@ -100,7 +100,7 @@
       "items": [
         {
           "title": "1,200 words",
-          "body": "Free use shortens that opening on this device. A longer paste needs a paid plan, and the table below names each cap."
+          "body": "Free use still shortens the opening on this device. When a paid plan arrives, it works through the whole paste instead; the table below names each plan's cap."
         },
         {
           "title": "English paste only",
@@ -119,7 +119,7 @@
     {
       "id": "plans",
       "title": "Paid plans",
-      "body": "Plans are for readers who want a cleaner cloud summary, a saved result, or both. Prices and counts are on the cards.",
+      "body": "Plans are for readers who want a cleaner cloud summary, a saved result, or both. Counts and what each adds are on the pricing page, which also says what is free today.",
       "items": [
         {
           "title": "Free",
@@ -147,10 +147,10 @@
         }
       ],
       "table": {
-        "caption": "What you pay and what each plan changes",
+        "caption": "What each plan costs and what it changes",
         "columns": [
           "Plan",
-          "Today",
+          "Price",
           "Cloud runs",
           "Each paste",
           "Kept"

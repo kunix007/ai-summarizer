@@ -1,29 +1,21 @@
 {
-  "title": "AI Summarizer pricing: Plus $7, Studio $12",
-  "description": "AI Summarizer pricing for a cleaner cloud summary. Plus is $7 a month for 40 generations. Studio is $12 a month for 80. Cancel anytime.",
+  "title": "AI Summarizer pricing: free summary now, plans coming soon",
+  "description": "AI Summarizer pricing today: shorten pasted English free on your device. Plus and Studio, which add a cleaner cloud summary and a saved result, are coming soon.",
   "h1": "AI Summarizer pricing",
-  "heroText": "These plans are for someone who already has a device summary and wants one cleaner cloud summary of the same paste. The free result stays on the first screen, with no sign-in.",
+  "heroText": "The extractive summary is free today, made on your own device. Plus and Studio are coming soon: each adds one cleaner cloud summary of the same paste. Nothing is on sale today.",
   "ctas": [
     {
-      "label": "Start Plus",
-      "href": "/pricing/",
+      "label": "Use the free summarizer",
+      "href": "/",
       "primary": true,
-      "action": "link",
-      "product": "plus"
-    },
-    {
-      "label": "Start Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "link",
-      "product": "studio"
+      "action": "link"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Monthly billing is the view this page opens on. Annual billing shows the same allowance, paid once for the year.",
+      "body": "Free works today, on your device. Plus and Studio are coming soon; each card names what that plan will add.",
       "items": [
         {
           "title": "Free",
@@ -31,18 +23,18 @@
         },
         {
           "title": "Plus",
-          "body": "A cleaner cloud summary, checked before it is returned. $7 a month, or $5.83 a month when billed $70 yearly (save 17%)."
+          "body": "Coming soon. It will add a cleaner cloud summary, checked before it is returned, 40 cloud generations a month, and a saved result kept 30 days."
         },
         {
           "title": "Studio",
-          "body": "For a heavier month of the same cloud summary. $12 a month, or $10 a month when billed $120 yearly (save 17%)."
+          "body": "Coming soon. For a heavier month: 80 cloud generations a month and a saved result kept 90 days."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What changes between plans",
-      "body": "Rows below are the only differences that decide the plan. Secure checkout. Cancel anytime.",
+      "body": "Rows below are what each plan is planned to change. They are the facts this comparison is built on.",
       "table": {
         "caption": "Plan differences",
         "columns": [
@@ -94,22 +86,22 @@
           },
           {
             "cells": [
-              "What you pay today",
-              "$0",
-              "$7 a month, or $70 a year",
-              "$12 a month, or $120 a year"
+              "Available today",
+              "Yes — free on your device",
+              "Coming soon",
+              "Coming soon"
             ],
             "status": "working",
-            "recordKey": "price-today",
-            "observedAt": "2026-12-02",
+            "recordKey": "available-today",
+            "observedAt": "2026-12-05",
             "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
               "Sign-in",
               "Not required",
-              "Comes with buying",
-              "Comes with buying"
+              "Included when it arrives",
+              "Included when it arrives"
             ],
             "status": "working",
             "recordKey": "sign-in",
@@ -123,24 +115,24 @@
   ],
   "faq": [
     {
-      "question": "When does a plan renew?",
-      "answer": "Renewal is charged on the same day next month, or on the anniversary for a yearly plan. The card on this page is the amount that charge uses."
+      "question": "What is free today?",
+      "answer": "The extractive summary. Paste English up to 1,200 words, pick a length and a shape, and copy the result. It runs on your device, and no account is needed."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "You can cancel anytime. The period already paid keeps running until its end date, with no further charge after that. The [refunds page](/refunds/) covers money already taken."
+      "question": "When do Plus and Studio open?",
+      "answer": "They are coming soon. When they open, this page will name what each plan costs; until then nothing is on sale here."
     },
     {
-      "question": "What is the refund?",
-      "answer": "Refund terms are on the [refunds page](/refunds/). This page does not add a second rule."
+      "question": "What will Plus add?",
+      "answer": "A cleaner cloud summary, 40 cloud generations a month, and a saved result kept 30 days."
     },
     {
-      "question": "What if this month's allowance is used?",
-      "answer": "The tool states that the month is used and names the next step: a larger plan, or the free result on your device. It does not fill in a cloud summary."
+      "question": "What will Studio add?",
+      "answer": "The same cleaner cloud summary for a heavier month: 80 cloud generations a month, and a saved result kept 90 days."
     },
     {
-      "question": "Does buying start a free trial?",
-      "answer": "No trial days are attached to checkout. The charge on the card is what is taken today."
+      "question": "What happens to a paste longer than the free stop?",
+      "answer": "The free path still runs: it shortens the opening on your device. A paid plan works through the whole paste, up to its cap, once it arrives."
     }
   ],
   "schema": {
@@ -165,42 +157,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When does a plan renew?",
+            "name": "What is free today?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Renewal is charged on the same day next month, or on the anniversary for a yearly plan. The card on this page is the amount that charge uses."
+              "text": "The extractive summary. Paste English up to 1,200 words, pick a length and a shape, and copy the result. It runs on your device, and no account is needed."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I cancel?",
+            "name": "When do Plus and Studio open?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can cancel anytime. The period already paid keeps running until its end date, with no further charge after that. The refunds page covers money already taken."
+              "text": "They are coming soon. When they open, this page will name what each plan costs; until then nothing is on sale here."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the refund?",
+            "name": "What will Plus add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refund terms are on the refunds page. This page does not add a second rule."
+              "text": "A cleaner cloud summary, 40 cloud generations a month, and a saved result kept 30 days."
             }
           },
           {
             "@type": "Question",
-            "name": "What if this month's allowance is used?",
+            "name": "What will Studio add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The tool states that the month is used and names the next step: a larger plan, or the free result on your device. It does not fill in a cloud summary."
+              "text": "The same cleaner cloud summary for a heavier month: 80 cloud generations a month, and a saved result kept 90 days."
             }
           },
           {
             "@type": "Question",
-            "name": "Does buying start a free trial?",
+            "name": "What happens to a paste longer than the free stop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No trial days are attached to checkout. The charge on the card is what is taken today."
+              "text": "The free path still runs: it shortens the opening on your device. A paid plan works through the whole paste, up to its cap, once it arrives."
             }
           }
         ]

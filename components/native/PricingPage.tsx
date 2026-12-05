@@ -2,83 +2,42 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { renderCopy } from "./render-copy";
-import { PricingToggle } from "./PricingToggle";
 import { EventReporter } from "../site/EventReporter";
 
 type Plan = {
   id: string;
   name: string;
-  price: string;
-  period: string;
-  note: string;
   benefit: string;
   facts: string[];
   popular?: boolean;
 };
 
-const monthly: Plan[] = [
+// Free-first launch (owner-accounts.md): sign-in is not connected, so paid plans
+// render as honest "coming soon" cards — no price, no billing copy, no buy control.
+// The contract's prices return on this page when the owner connects sign-in and payments.
+const plans: Plan[] = [
   {
     id: "free",
     name: "Free",
-    price: "$0",
-    period: "/mo",
-    note: "No card.",
     benefit: "A short version from your own sentences, on this device.",
     facts: ["Up to 1,200 words", "No sign-in and no count", "The extract is not saved"],
   },
   {
     id: "plus",
     name: "Plus",
-    price: "$7",
-    period: "/mo",
-    note: "Charged each month.",
     benefit: "Plus returns a checked cloud summary of the same paste.",
-    facts: ["A paste of up to 8,000 words", "Kept on your account for 30 days", "The card is charged on the same day next month"],
+    facts: ["A paste of up to 8,000 words", "40 cloud generations a month", "Kept on your account for 30 days"],
     popular: true,
   },
   {
     id: "studio",
     name: "Studio",
-    price: "$12",
-    period: "/mo",
-    note: "Renews every month.",
     benefit: "Studio is the heavier month of that same checked summary.",
-    facts: ["A paste of up to 15,000 words", "Kept on your account for 90 days", "A used month names the next step and does not fill a summary"],
+    facts: ["A paste of up to 15,000 words", "80 cloud generations a month", "Kept on your account for 90 days"],
   },
 ];
 
-const yearly: Plan[] = [
-  {
-    id: "free",
-    name: "Free",
-    price: "$0",
-    period: "/mo",
-    note: "Still free.",
-    benefit: "The same on-device extract, with nothing billed for the year.",
-    facts: ["First 1,200 words of the paste", "No account and no monthly count", "Nothing from the free extract is stored"],
-  },
-  {
-    id: "plus",
-    name: "Plus",
-    price: "$5.83",
-    period: "/mo",
-    note: "Billed $70 a year. Save $14.",
-    benefit: "The same checked cloud summary, prepaid for twelve months.",
-    facts: ["A paste of up to 8,000 words", "Kept on your account for 30 days", "The yearly charge uses the anniversary, not a monthly date"],
-    popular: true,
-  },
-  {
-    id: "studio",
-    name: "Studio",
-    price: "$10",
-    period: "/mo",
-    note: "Billed $120 a year. Save $24.",
-    benefit: "A heavier yearly allowance of the same checked summary.",
-    facts: ["A paste of up to 15,000 words", "Kept on your account for 90 days", "Canceling keeps the paid year running until its end date"],
-  },
-];
-
-function PlanCards({ plans }: { plans: Plan[] }) {
+function PlanCards() {
   return (
     <>
       {plans.map((plan) => (
@@ -86,11 +45,19 @@ function PlanCards({ plans }: { plans: Plan[] }) {
           {plan.popular ? <p className="plan-mark">Most popular</p> : null}
           <h3>{plan.name}</h3>
           <p className="plan-benefit">{plan.benefit}</p>
-          <p className="plan-figure">
-            {plan.price}
-            <span>{plan.period}</span>
-          </p>
-          <p className="plan-note">{plan.note}</p>
+          {plan.id === "free" ? (
+            <>
+              <p className="plan-figure">
+                Free
+                <span>today</span>
+              </p>
+              <p className="plan-note">No card.</p>
+            </>
+          ) : (
+            <p className="plan-figure" data-shipsite-plan-status="coming-soon">
+              Coming soon
+            </p>
+          )}
           <ul className="plan-facts">
             {plan.facts.map((fact) => (
               <li key={fact}>{fact}</li>
@@ -100,11 +67,7 @@ function PlanCards({ plans }: { plans: Plan[] }) {
             <Link className="btn" href="/#summarizer">
               Summarize free
             </Link>
-          ) : (
-            <p className="plan-soon" data-shipsite-plan-status="coming-soon">
-              Coming soon
-            </p>
-          )}
+          ) : null}
         </article>
       ))}
     </>
@@ -138,12 +101,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
               ))}
             </ul>
           ) : null}
-          <PricingToggle
-            monthlyLabel="Monthly"
-            yearlyLabel="Yearly, save 17%"
-            monthly={<PlanCards plans={monthly} />}
-            yearly={<PlanCards plans={yearly} />}
-          />
+          <PlanCards />
         </section>
 
         {table ? (

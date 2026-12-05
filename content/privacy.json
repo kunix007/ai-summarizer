@@ -29,7 +29,7 @@
     {
       "id": "what-is-not-done",
       "title": "What is not done",
-      "body": "The site does not sell the paste, and it does not keep a history of summaries for you to reopen. Copy a summary if you need it later.",
+      "body": "The site does not sell the paste. The free extract is made on your device and is not kept anywhere, so copy it if you need it later. A paid cloud summary is saved with your plan so you can reopen it: 30 days on Plus, 90 days on Studio, then it is deleted.",
       "items": [
         {
           "title": "Deletion",
@@ -43,13 +43,13 @@
     },
     {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is off unless you turn it on, and nothing is uploaded while it is off. Uploaded files are deleted within 24 hours. Files are processed to provide the tool and are not used to train models.",
+      "title": "Your paste",
+      "body": "You paste text, and that is all the site takes. It never reads files, links, images, or video from your device, so there is nothing of yours to upload. The pasted text is processed to return your summary and is not used to train models.",
       "items": [
-        "The switch beside the upload control is off unless you turn it on.",
-        "Nothing is uploaded while that switch is off.",
-        "Uploaded files are deleted within 24 hours.",
-        "Files are processed to provide the tool and are not used to train models."
+        "The free extract never leaves your browser.",
+        "A paid cloud summary sends the pasted text only — never a file, link, image, or video.",
+        "The pasted text is not used to train models.",
+        "A saved cloud summary stays 30 days on Plus or 90 days on Studio, then it is deleted."
       ]
     }
   ],
