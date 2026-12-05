@@ -82,6 +82,14 @@ export function ContactPage({ content, config }: NativeRouteProps) {
             </section>
           ))}
         </div>
+        <section className="contact-close" id="back-to-the-tool">
+          <h2>Back to the tool</h2>
+          <p>
+            When the message is sent, the next step is the work itself:{" "}
+            <a href="/">open AI Summarizer</a>, paste the passage, and copy the
+            shorter version.
+          </p>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
