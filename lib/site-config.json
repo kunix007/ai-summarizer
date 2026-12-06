@@ -81,7 +81,7 @@
       "index": true,
       "canonical": "/ai-summarizer-pricing/",
       "navLabel": "Pricing guide",
-      "role": "pricing_guide",
+      "role": "article_guide",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
