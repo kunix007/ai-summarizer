@@ -668,7 +668,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .how-return a { color: var(--yellow); min-height: 44px; display: inline-flex; align-items: center; }
 .legal-grid { display: grid; gap: 8px 32px; }
 .legal-page section, .refunds-page section { max-width: 72ch; margin-top: 20px; }
-.terms-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 20px; max-width: 72ch; }
+.terms-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 20px; max-width: 56ch; }
 .terms-n { color: var(--yellow); font-variant-numeric: tabular-nums; }
 .refund-ask { margin: 16px 0 8px; padding: 0; display: flex; }
 .refund-ask .btn { width: auto; min-width: 200px; margin-left: calc(-1 * min(24px, clamp(16px, 4vw, 32px))); }
@@ -1097,3 +1097,23 @@ p.plan-mark {
   .plan-card .btn,
   .plan-card .plan-wait { min-height: 44px; }
 }
+
+/* Planned page media (asset plan): a short band under the tool area, a
+   full-width figure in the example section, side figures beside the items
+   they illustrate. */
+.section-media { margin: 18px 0 0; }
+.section-media img { display: block; width: 100%; border-radius: 8px; }
+.section-media figcaption { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--secondary); }
+.media-band img { max-height: 190px; object-fit: cover; }
+.media-full img { max-height: 460px; object-fit: cover; }
+.media-side, .media-small { float: right; margin: 2px 0 14px 20px; }
+.media-side { width: min(340px, 44%); }
+.media-small { width: min(230px, 34%); }
+@media (max-width: 720px) {
+  .media-band img { max-height: 150px; }
+  .media-side, .media-small { float: none; width: 100%; margin: 14px 0 0; }
+}
+
+/* Terms reading measure: body lines land in the 45-75 character range. */
+.terms-page .lead { max-width: 56ch; margin: 0 0 8px; line-height: 1.5; }
+.has-media::after { content: ""; display: block; clear: both; }

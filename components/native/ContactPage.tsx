@@ -5,9 +5,11 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
+import { MediaFigure, pageMedia } from "./PageMedia";
 
 export function ContactPage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
+  const writeMedia = pageMedia(config, "/contact/", "what-to-write");
   const [status, setStatus] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -66,9 +68,14 @@ export function ContactPage({ content, config }: NativeRouteProps) {
           </form>
           </div>
           {(content.sections ?? []).map((section) => (
-            <section key={section.id} id={section.id}>
+            <section
+              key={section.id}
+              id={section.id}
+              className={section.id === "what-to-write" && writeMedia ? "has-media" : undefined}
+            >
               <h2>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.id === "what-to-write" ? <MediaFigure media={writeMedia} variant="side" /> : null}
               {section.items?.length ? (
                 <ul>
                   {section.items.map((item) => (

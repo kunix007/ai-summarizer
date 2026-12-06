@@ -2,9 +2,11 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
+import { MediaFigure, pageMedia } from "./PageMedia";
 
 export function VsSummarizerOrgPage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
+  const strongerMedia = pageMedia(config, "/vs-summarizer-org/", "where-they-are-stronger");
   return (
     <>
       <SiteHeader config={config} currentPath="/vs-summarizer-org/" />
@@ -28,9 +30,14 @@ export function VsSummarizerOrgPage({ content, config }: NativeRouteProps) {
             </div>
           ) : null}
           {sections.map((section) => (
-            <section key={section.id} id={section.id}>
+            <section
+              key={section.id}
+              id={section.id}
+              className={section.id === "where-they-are-stronger" && strongerMedia ? "has-media" : undefined}
+            >
               {section.title ? <h2>{section.title}</h2> : null}
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.id === "where-they-are-stronger" ? <MediaFigure media={strongerMedia} variant="side" /> : null}
               {section.items ? (
                 <ul>
                   {section.items.map((item) => (

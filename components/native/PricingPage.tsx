@@ -3,6 +3,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
+import { MediaFigure, pageMedia } from "./PageMedia";
 
 type Plan = {
   id: string;
@@ -113,6 +114,7 @@ function PlanCards({ plans }: { plans: Plan[] }) {
 export function PricingPage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const intro = sections.find((section) => section.id === "plans");
+  const plansMedia = pageMedia(config, "/pricing/", "plans");
   const comparison = sections.find((section) => section.table);
   const table = comparison?.table;
   const questions = content.faq ?? [];
@@ -127,6 +129,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
         <section id="plans" className="price-plans" aria-labelledby="plans-heading">
           <h2 id="plans-heading">{intro?.title ?? "What each plan does"}</h2>
           {intro?.body ? <p>{renderCopy(intro.body)}</p> : null}
+          <MediaFigure media={plansMedia} variant="side" />
           {intro?.items?.length ? (
             <ul className="plan-copy">
               {intro.items.map((item) => (

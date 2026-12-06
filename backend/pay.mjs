@@ -141,6 +141,9 @@ export async function handleWebhook(request, env) {
     period_end: periodEnd.toISOString(),
     provider_customer: typeof body.customer === "string" ? body.customer : "",
   });
-  await env.DB.prepare("INSERT INTO shipsite_events (name, props) VALUES (?, ?)").bind("webhook", eventId).run();
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, NULL, ?, ?, NULL)")
+    .bind(`evs_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, "webhook", eventId, new Date().toISOString())
+    .run();
   return json({ ok: true });
 }

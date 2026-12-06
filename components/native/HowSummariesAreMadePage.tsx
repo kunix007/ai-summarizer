@@ -2,8 +2,10 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
+import { MediaFigure, pageMedia } from "./PageMedia";
 
 export function HowSummariesAreMadePage({ content, config }: NativeRouteProps) {
+  const extractMedia = pageMedia(config, "/how-summaries-are-made/", "extractive");
   return (
     <>
       <SiteHeader config={config} currentPath="/how-summaries-are-made/" />
@@ -12,9 +14,14 @@ export function HowSummariesAreMadePage({ content, config }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
           {(content.sections ?? []).map((section) => (
-            <section key={section.id} id={section.id} className="how-block">
+            <section
+              key={section.id}
+              id={section.id}
+              className={section.id === "extractive" && extractMedia ? "how-block has-media" : "how-block"}
+            >
               <h2>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.id === "extractive" ? <MediaFigure media={extractMedia} variant="side" /> : null}
               {section.steps?.length ? (
                 <ol className="how-steps">
                   {section.steps.map((step) => (

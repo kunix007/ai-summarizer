@@ -46,7 +46,7 @@
     {
       "id": "what-it-does",
       "title": "What this page is for",
-      "body": "The free path is an extractive summary: it keeps original sentences and drops the rest. It does not write new sentences.",
+      "body": "The free path is an extractive summary: it keeps original sentences and drops the rest. It does not write new sentences. The free AI summarizer cannot add what the paste leaves out: if the source never states its method, the short version cannot state it either.",
       "items": [
         {
           "title": "Articles and papers",
@@ -251,7 +251,7 @@
     {
       "id": "after",
       "title": "After you copy the summary",
-      "body": "The copy is yours to use in notes. What you do next depends on whether you still need the source open.",
+      "body": "The copy is yours to use in notes. What you do next depends on whether you still need the source open. AI Summarizer holds none of it in storage: the on-device summary is not saved, and a paid cloud generation is kept only for the plan's retention window.",
       "items": [
         {
           "title": "Quote with the source",
@@ -320,7 +320,7 @@
     {
       "id": "close",
       "title": "Shorten the page you have open",
-      "body": "Paste it and copy the short version."
+      "body": "Paste the passage into the AI summarizer and copy the short version."
     }
   ],
   "faq": [

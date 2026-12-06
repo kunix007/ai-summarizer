@@ -7,7 +7,7 @@ export function TermsPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath="/terms/" />
       <main id="content">
-        <div className="page legal-page">
+        <div className="page legal-page terms-page">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
           <ol className="terms-list">
