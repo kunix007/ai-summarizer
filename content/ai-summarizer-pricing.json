@@ -1,8 +1,8 @@
 {
   "title": "AI summarizer pricing: what free and paid plans cost",
-  "description": "What AI summarizer pricing looks like across free and paid tools, what AI Summarizer charges today, and what to check before you subscribe.",
+  "description": "What AI summarizer pricing looks like across free and paid tools. AI Summarizer's plans are coming soon; the free summary runs today with no account.",
   "h1": "AI summarizer pricing, explained",
-  "heroText": "The three pricing shapes AI summarizers use, what this site charges today, and what to check before a subscription. The free summarizer runs right now, with no account.",
+  "heroText": "The three pricing shapes AI summarizers use, what this site's plans will cost, and what to check before a subscription. The free summarizer runs right now, with no account.",
   "primaryKeyword": "AI summarizer pricing",
   "ctas": [
     {
@@ -45,7 +45,7 @@
         "columns": ["What you get", "Free", "Plus", "Studio"],
         "rows": [
           {
-            "cells": ["Price today", "$0", "$7 a month", "$12 a month"]
+            "cells": ["Monthly price", "$0", "$7 a month", "$12 a month"]
           },
           {
             "cells": ["Billed yearly", "—", "$70 ($5.83 a month)", "$120 ($10 a month)"]
