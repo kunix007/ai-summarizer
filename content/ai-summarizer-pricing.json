@@ -1,0 +1,208 @@
+{
+  "title": "AI summarizer pricing: what free and paid plans cost",
+  "description": "What AI summarizer pricing looks like across free and paid tools, what AI Summarizer charges today, and what to check before you subscribe.",
+  "h1": "AI summarizer pricing, explained",
+  "heroText": "The three pricing shapes AI summarizers use, what this site charges today, and what to check before a subscription. The free summarizer runs right now, with no account.",
+  "primaryKeyword": "AI summarizer pricing",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Try the free summarizer",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "models",
+      "title": "What AI summarizer pricing looks like",
+      "body": "Summarizer tools sell in three shapes. Which one a site uses tells you what its cap really limits: the words in one paste, the summaries in a month, or a bucket of credits shared across tools.",
+      "items": [
+        {
+          "title": "Free tools",
+          "body": "The meter is the paste length. [Scribbr's summarizer](https://www.scribbr.com/text-summarizer/) takes 600 words per paste, with no account."
+        },
+        {
+          "title": "Monthly subscriptions",
+          "body": "A fixed price raises the paste ceiling and unlocks a cleaner method, the way [Plus and Studio](/pricing/) will here."
+        },
+        {
+          "title": "Credit meters",
+          "body": "One credit bucket is shared across tools, so a summary competes with paraphrasing; [Summarizer.org](https://www.summarizer.org/pricing-plans) starts at 300,000 credits."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "What AI Summarizer charges",
+      "body": "The device summary is free today: no account, an English paste up to the free limit, and a result you copy straight away. Plus and Studio are announced at the prices below — the same figures the [pricing page](/pricing/) names — and the step that charges for them is not open yet.",
+      "table": {
+        "caption": "AI Summarizer plans",
+        "columns": ["What you get", "Free", "Plus", "Studio"],
+        "rows": [
+          {
+            "cells": ["Price today", "$0", "$7 a month", "$12 a month"]
+          },
+          {
+            "cells": ["Billed yearly", "—", "$70 ($5.83 a month)", "$120 ($10 a month)"]
+          },
+          {
+            "cells": ["Longest paste", "1,200 words", "8,000 words", "15,000 words"]
+          },
+          {
+            "cells": ["Cloud generations", "None", "40 a month", "80 a month"]
+          },
+          {
+            "cells": ["Summaries kept", "Not kept", "30 days", "90 days"]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Where the numbers come from",
+          "body": "They are the same allowances the pricing page states for each plan. This page adds no plan and no price of its own."
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "title": "What other AI summarizers charge",
+      "body": "Paste summarizers share the market with tools that summarize recordings: [Summary.ai](https://summary.ai/pricing/) works on meetings and audio, so it bills by the week or the year. The figures below were read from each tool's own pricing pages.",
+      "table": {
+        "caption": "Read from each tool's own pricing pages on 6 December 2026",
+        "columns": ["Tool", "Free tier", "Paid plans"],
+        "lastCheckedAt": "2026-12-06",
+        "rows": [
+          {
+            "cells": ["Summarizer.org", "A credited free tier", "GO $7, PLUS $10, PRO $25 a month; $67 to $200 billed yearly"],
+            "sourceUrl": "https://www.summarizer.org/pricing-plans"
+          },
+          {
+            "cells": ["Scribbr's summarizer", "600 words per paste, no sign-up", "None — the tool is free"],
+            "sourceUrl": "https://www.scribbr.com/text-summarizer/"
+          },
+          {
+            "cells": ["Summary.ai", "One summary to try", "Pro $8.99 a week or $79.99 a year"],
+            "sourceUrl": "https://summary.ai/pricing/"
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Reading it against ours",
+          "body": "Summarizer.org's entry plan matches Plus on price, but its credit bucket is shared across tools while ours counts finished summaries. The row-by-row reading is on the [comparison page](/vs-summarizer-org/)."
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "How to read a summarizer price",
+      "items": [
+        {
+          "title": "What the meter counts",
+          "body": "A paste-length cap limits one job; a monthly allowance limits how many jobs; a credit bucket limits both and shares the bucket with other tools."
+        },
+        {
+          "title": "What happens past the cap",
+          "body": "Ask whether the tool stops or still returns something. Here the free path keeps running past the free limit and names what it shortened."
+        },
+        {
+          "title": "Where results live",
+          "body": "A kept history has a retention length. Ours keeps paid cloud summaries 30 days on Plus and 90 on Studio, and keeps nothing from the free path."
+        },
+        {
+          "title": "The yearly math",
+          "body": "A yearly figure is a discount, not a different plan: $70 a year works out to $5.83 a month against $7 month to month. Check the billed-once-a-year total before you click."
+        },
+        {
+          "title": "Cancel and refunds",
+          "body": "Both plans can be cancelled anytime, and approved refunds go back by the original payment method — the [refunds page](/refunds/) has the rules."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "The short version",
+      "body": "The free summarizer on the [home page](/) runs today with no account, and the [pricing page](/pricing/) carries the Plus and Studio detail behind these prices."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is AI Summarizer free to use?",
+      "answer": "Yes. The device summary runs in the browser with no account and no charge. Plus and Studio add the cloud summary on top; the free result does not need them."
+    },
+    {
+      "question": "What will Plus and Studio cost?",
+      "answer": "$7 a month for Plus and $12 for Studio, or $70 and $120 billed once a year. Each raises the paste ceiling, adds monthly cloud generations, and keeps summaries 30 or 90 days."
+    },
+    {
+      "question": "Why does the pricing page say the plans are coming soon?",
+      "answer": "The prices are named and the plans are described, but the step that charges for them is not open yet. The free device summary runs meanwhile, on the home page."
+    },
+    {
+      "question": "How do summarizer subscriptions usually bill?",
+      "answer": "Month to month, or yearly at a discount billed once a year, and some meeting tools bill weekly. Read a yearly figure as twelve months before comparing it with a monthly price."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI summarizer pricing",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Summarizer"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Summarizer"
+        },
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "mainEntityOfPage": "https://site.example/ai-summarizer-pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is AI Summarizer free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The device summary runs in the browser with no account and no charge. Plus and Studio add the cloud summary on top; the free result does not need them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What will Plus and Studio cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "$7 a month for Plus and $12 for Studio, or $70 and $120 billed once a year. Each raises the paste ceiling, adds monthly cloud generations, and keeps summaries 30 or 90 days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the pricing page say the plans are coming soon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The prices are named and the plans are described, but the step that charges for them is not open yet. The free device summary runs meanwhile, on the home page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do summarizer subscriptions usually bill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Month to month, or yearly at a discount billed once a year, and some meeting tools bill weekly. Read a yearly figure as twelve months before comparing it with a monthly price."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -74,6 +74,34 @@
       "lastModified": "2026-12-03"
     },
     {
+      "path": "/ai-summarizer-pricing/",
+      "contentKey": "ai-summarizer-pricing",
+      "title": "AI summarizer pricing: what free and paid plans cost",
+      "description": "What AI summarizer pricing looks like across free and paid tools, what AI Summarizer charges today, and what to check before you subscribe.",
+      "index": true,
+      "canonical": "/ai-summarizer-pricing/",
+      "navLabel": "Pricing guide",
+      "role": "pricing_guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ai-summarizer-pricing/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact AI Summarizer",
@@ -1517,6 +1545,10 @@
         {
           "label": "Compare",
           "href": "/vs-summarizer-org/"
+        },
+        {
+          "label": "Pricing guide",
+          "href": "/ai-summarizer-pricing/"
         },
         {
           "label": "About",
