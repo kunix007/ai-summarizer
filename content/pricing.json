@@ -141,6 +141,10 @@
     {
       "question": "Does buying start a free trial?",
       "answer": "No trial days are attached to checkout. The charge on the card is what is taken today."
+    },
+    {
+      "question": "Is there a text summarizer I can use today?",
+      "answer": "Yes. The same free device summary is preset on its own page as a [text summarizer](/text-summarizer/): no account, an English paste up to 1,200 words, and a result you copy."
     }
   ],
   "schema": {
@@ -201,6 +205,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No trial days are attached to checkout. The charge on the card is what is taken today."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a text summarizer I can use today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The same free device summary is preset on its own page as a text summarizer: no account, an English paste up to 1,200 words, and a result you copy."
             }
           }
         ]

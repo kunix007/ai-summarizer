@@ -1,0 +1,114 @@
+{
+  "title": "Free Text Summarizer – Paste Text, Copy Summary",
+  "description": "A free text summarizer that runs on the same engine as our AI summarizer. Paste English text, pick a summary length, and copy the result. No account needed.",
+  "h1": "Text Summarizer",
+  "heroText": "A free text summarizer: paste English text, choose a summary length, and get the summary in seconds — no account needed. The tool on this page is the same engine as our AI summarizer, preset for plain text, and every result is ready to copy.",
+  "ctas": [
+    {
+      "label": "Summarize your text",
+      "href": "/text-summarizer/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What this tool is",
+      "body": "This is a text summarizer running the same engine as the home AI summarizer, set up here for plain pasted text. It is built for students, writers and professionals who need to skim a long document instead of reading every line. It is free today, and its limits are on the page, not in small print.",
+      "items": [
+        {
+          "title": "The paste cap",
+          "body": "The free tier accepts a paste of up to 1,200 words. Longer texts need trimming before they fit."
+        },
+        {
+          "title": "The language",
+          "body": "It is built for English text. Other languages can return a weak selection and are not claimed here."
+        },
+        {
+          "title": "What a summary is not",
+          "body": "A summary is not a substitute for the original. Quote the source you pasted when a sentence has to be exact."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "Three steps, no account in any of them.",
+      "items": [
+        {
+          "title": "Paste the text",
+          "body": "Drop your English text into the box on this page. The word count sits beside the input so you can see the cap."
+        },
+        {
+          "title": "Pick the length",
+          "body": "Choose short, medium or long, and whether you want the result as a paragraph or as bullet points."
+        },
+        {
+          "title": "Copy the summary",
+          "body": "The summary appears in the result box. Copy it, or go back and pick a different length and try again."
+        }
+      ]
+    },
+    {
+      "id": "keeps-drops",
+      "title": "What a good summary keeps and drops",
+      "body": "A summary is a selection, and the selection has rules. Knowing them tells you whether the result fits your job.",
+      "items": [
+        {
+          "title": "What stays",
+          "body": "The main ideas, the key facts, and the names and numbers that carry them stay in the result."
+        },
+        {
+          "title": "What goes",
+          "body": "Filler, repetition and supporting examples go. They pad the text without adding a point."
+        },
+        {
+          "title": "One honest caveat",
+          "body": "This is an extractive summary: it keeps sentences from your original text rather than writing new ones. A point that lived in a dropped sentence can be missed, so check the paste before you rely on the result."
+        }
+      ]
+    },
+    {
+      "id": "short-vs-long",
+      "title": "Short or long: let the text's purpose decide",
+      "body": "Neither length is better in general; the right one depends on what you need from the text.",
+      "items": [
+        {
+          "title": "When short wins",
+          "body": "Skimming a report or meeting notes: you want the gist and can live without the detail. A short summary gets you there fastest."
+        },
+        {
+          "title": "When long wins",
+          "body": "Checking an article's argument: you need its steps in order, and a short summary can drop a step you were looking for. A longer summary keeps more of the line of reasoning."
+        }
+      ]
+    },
+    {
+      "id": "summarize-yours",
+      "title": "Summarize your text now",
+      "body": "The tool is on this page, preset and waiting. Scroll up, paste your English text, pick a length, and copy the summary. If you regularly hit the paste cap, paid plans on the [pricing page](/pricing/) handle longer input — but for today's text, the free result is the one you need."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it free?",
+      "answer": "Yes. The text summarizer on this page is free to use and needs no account."
+    },
+    {
+      "question": "What is the word limit?",
+      "answer": "1,200 words per paste on the free tier."
+    },
+    {
+      "question": "Is my text stored?",
+      "answer": "No. The summary runs in your browser and your text is not uploaded."
+    },
+    {
+      "question": "Does it work on essays and articles?",
+      "answer": "Yes. Any English prose — essays, articles, reports, meeting notes — can be pasted and summarized."
+    },
+    {
+      "question": "Which languages does it support?",
+      "answer": "English. It is built for English text and does not claim to handle other languages."
+    }
+  ]
+}

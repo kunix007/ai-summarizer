@@ -296,6 +296,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/text-summarizer/",
+      "contentKey": "text-summarizer",
+      "role": "tool_variant",
+      "title": "Free Text Summarizer – Paste Text, Copy Summary",
+      "description": "A free text summarizer that runs on the same engine as our AI summarizer. Paste English text, pick a summary length, and copy the result. No account needed.",
+      "index": true,
+      "navLabel": "Text summarizer",
+      "lastModified": "2026-12-07",
+      "canonical": "/text-summarizer/"
     }
   ],
   "nav": [
@@ -306,6 +317,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Text summarizer",
+      "href": "/text-summarizer/"
     }
   ],
   "navGroups": [
