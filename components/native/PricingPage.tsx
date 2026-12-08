@@ -202,6 +202,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
         <p className="price-return">
           <Link href="/#summarizer">Summarize pasted text</Link>
           {" · "}
+          <Link href="/article-summarizer/">Article summarizer</Link>
+          {" · "}
           <Link href="/refunds/">Refunds and cancellation</Link>
         </p>
       </main>

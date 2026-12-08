@@ -1,0 +1,101 @@
+{
+  "title": "Free Article Summarizer – Paste an Article, Copy the Summary",
+  "description": "Paste a long article, essay or paper and get a short summary in seconds — free, no sign-up, the same extractive engine, English text up to 1,200 words.",
+  "h1": "Article Summarizer",
+  "heroText": "Paste a long article, essay or paper and get a short summary in seconds — free, with no account. It runs the same extractive engine as the home AI summarizer, on English text up to 1,200 words per paste. The paste box is at the top of this page.",
+  "ctas": [
+    {
+      "label": "See paid plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What this is, and who it is for",
+      "body": "This page holds a working summarizer built for long-form reading: you give it the whole text, it hands back a shorter version you can copy.",
+      "items": [
+        {
+          "title": "Who uses it",
+          "body": "Students working through assigned reading, researchers scanning papers, and professionals skimming long articles before a meeting."
+        },
+        {
+          "title": "The limits",
+          "body": "Two: a paste cap of 1,200 words, and English text only. Longer or faster summarizing belongs to the paid plans."
+        }
+      ]
+    },
+    {
+      "id": "same-engine",
+      "title": "The same engine, set for long articles",
+      "body": "The engine is extractive, the one the [home summarizer](/) runs: it selects sentences from your paste instead of writing new ones. Because every sentence in the summary is the author's original, any sentence you quote stays exact — a generative AI rewrite cannot promise that, since it rephrases as it shortens.",
+      "items": [
+        {
+          "title": "Why that matters for articles",
+          "body": "Articles and papers carry claims in the author's own words. An extractive summary keeps those words, so what you quote or cite matches the source."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "Three steps, all on this page. The word count sits beside the input, so you can see where your paste stands against the cap.",
+      "items": [
+        {
+          "title": "Paste the article text",
+          "body": "Copy the full text of the article, essay or paper and drop it into the paste box."
+        },
+        {
+          "title": "Pick length and shape",
+          "body": "Choose short, medium or long, and whether you want a paragraph or key points."
+        },
+        {
+          "title": "Copy the summary",
+          "body": "Read it against the paste, then copy it in one click."
+        }
+      ]
+    },
+    {
+      "id": "keeps-and-drops",
+      "title": "What a good article summary keeps — and drops",
+      "body": "A summary of a long read is a judgment about what carries the argument. This tool makes that judgment by ranking sentences; here is what tends to survive and what tends to go.",
+      "items": [
+        {
+          "title": "It keeps",
+          "body": "The thesis, the key claims that support it, and the conclusion. In a well-written article those live in the strongest sentences, which is what the engine scores highest."
+        },
+        {
+          "title": "It drops",
+          "body": "Examples, asides, and repetition. They help a full read feel alive, but a summary can carry the argument without them."
+        },
+        {
+          "title": "Check before you rely on it",
+          "body": "A caveat or a number in a low-ranked sentence can disappear. Read the summary against the paste before you quote it."
+        }
+      ]
+    },
+    {
+      "id": "summarize-now",
+      "title": "Summarize your article",
+      "body": "Scroll to the paste box at the top of this page, paste your article, pick a length, and summarize it now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is this different from the text summarizer page and the home tool?",
+      "answer": "It is the same engine, not a different method. The [text summarizer](/text-summarizer/) and the home page are the general entry point for any paste; this page is the same tool framed and preset for full articles, essays and papers."
+    },
+    {
+      "question": "Does my paste leave my device?",
+      "answer": "No. The free summary is computed in your browser. The text you paste is never uploaded to a server."
+    },
+    {
+      "question": "Can I summarize from a URL or a PDF?",
+      "answer": "No. The tool reads pasted text only — it does not fetch links or accept PDF uploads. Copy the text out of the article or file and paste it here."
+    },
+    {
+      "question": "Is it acceptable to use for schoolwork?",
+      "answer": "Use it to understand and check your reading, not as a substitute for it. A generated summary is not your analysis, and passing one off as your own work breaks most institutions' rules. Cite the source you pasted, and follow your school's academic-integrity policy."
+    }
+  ]
+}

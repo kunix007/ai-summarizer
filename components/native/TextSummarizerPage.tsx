@@ -4,15 +4,24 @@ import { SummarizerTool } from "./SummarizerTool";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
 
-export function TextSummarizerPage({ content, config }: NativeRouteProps) {
+export function TextSummarizerPage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   const cta = content.ctas?.[0];
+  const updated = route.lastModified
+    ? new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC",
+      })
+    : null;
   return (
     <>
       <SiteHeader config={config} currentPath="/text-summarizer/" />
       <main id="content">
         <div className="page how-page">
           <h1>{content.h1}</h1>
+          {updated ? <p className="page-updated">Last updated {updated}.</p> : null}
           {content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
           <SummarizerTool ui={ui} />
           {(content.sections ?? []).map((section) => (
@@ -44,6 +53,9 @@ export function TextSummarizerPage({ content, config }: NativeRouteProps) {
               </a>
             </p>
           ) : null}
+          <p className="how-return">
+            Related: <a href="/article-summarizer/">Article summarizer</a> — the same engine, preset for long articles, essays and papers.
+          </p>
         </div>
       </main>
       <SiteFooter config={config} />

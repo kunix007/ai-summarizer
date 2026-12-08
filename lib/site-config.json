@@ -307,6 +307,17 @@
       "navLabel": "Text summarizer",
       "lastModified": "2026-12-07",
       "canonical": "/text-summarizer/"
+    },
+    {
+      "path": "/article-summarizer/",
+      "contentKey": "article-summarizer",
+      "role": "tool_adjacent",
+      "title": "Free Article Summarizer – Paste an Article, Copy the Summary",
+      "description": "Paste a long article, essay or paper and get a short summary in seconds — free, no sign-up, the same extractive engine, English text up to 1,200 words.",
+      "index": true,
+      "navLabel": "Article summarizer",
+      "lastModified": "2026-12-08",
+      "canonical": "/article-summarizer/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
     {
       "label": "Text summarizer",
       "href": "/text-summarizer/"
+    },
+    {
+      "label": "Article summarizer",
+      "href": "/article-summarizer/"
     }
   ],
   "navGroups": [

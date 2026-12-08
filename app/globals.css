@@ -666,6 +666,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
 .how-return { margin-top: 36px; }
 .how-return a { color: var(--yellow); min-height: 44px; display: inline-flex; align-items: center; }
+.page-updated { color: var(--ink); opacity: 0.75; font-size: 0.9rem; margin: -4px 0 0; max-width: 72ch; }
 .legal-grid { display: grid; gap: 8px 32px; }
 .legal-page section, .refunds-page section { max-width: 72ch; margin-top: 20px; }
 .terms-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 20px; max-width: 56ch; }
