@@ -21,7 +21,12 @@ export function TextSummarizerPage({ route, content, config }: NativeRouteProps)
       <main id="content">
         <div className="page how-page">
           <h1>{content.h1}</h1>
-          {updated ? <p className="page-updated">Last updated {updated}.</p> : null}
+          {updated ? (
+            <p className="page-updated">
+              Last updated{" "}
+              <time dateTime={route.lastModified}>{updated}</time>.
+            </p>
+          ) : null}
           {content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
           <SummarizerTool ui={ui} />
           {(content.sections ?? []).map((section) => (
