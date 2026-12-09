@@ -13,6 +13,9 @@ import { PrivacyPage } from "./PrivacyPage";
 import { RefundsPage } from "./RefundsPage";
 import { TermsPage } from "./TermsPage";
 import { VsSummarizerOrgPage } from "./VsSummarizerOrgPage";
+import { AiSummarizerPricingPage } from "./AiSummarizerPricingPage";
+import { TextSummarizerPage } from "./TextSummarizerPage";
+import { ArticleSummarizerPage } from "./ArticleSummarizerPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +37,8 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refunds/": RefundsPage,
   "/terms/": TermsPage,
   "/vs-summarizer-org/": VsSummarizerOrgPage,
+  "/ai-summarizer-pricing/": AiSummarizerPricingPage,
+  "/text-summarizer/": TextSummarizerPage,
+  "/article-summarizer/": ArticleSummarizerPage,
 };
 

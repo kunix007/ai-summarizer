@@ -4,8 +4,49 @@ export type EventProps = Record<string, string | number | boolean>;
 
 const TAB_KEY = "shipsite-tab-seen";
 
+declare global {
+  interface Window {
+    __shipsiteEvents?: Array<{ name: string; path: string; at: string }>;
+  }
+}
+
+// attempt ids live in memory per page load; a tool's second start in the same
+// page load is a retry of the task.
+const attemptNumbers = new Map<string, number>();
+let lastAttemptId = "";
+
+function pagePath(): string {
+  const p = window.location.pathname;
+  return p.endsWith("/") ? p : `${p}/`;
+}
+
+/**
+ * One helper, three ways (owner-accounts.md, Analytics): the page's own event
+ * record (window.__shipsiteEvents, on preview and production), the owner's
+ * analytics platform when the page loaded one, and the site's own Worker
+ * (POST /api/_site/events with {name, path, props, sid}). This site measures
+ * in the aggregate mode, so sid is not sent.
+ */
 export function reportEvent(name: string, props: EventProps = {}) {
-  const body = JSON.stringify({ name, props });
+  if (typeof window === "undefined") return;
+  const path = pagePath();
+  const at = new Date().toISOString();
+
+  window.__shipsiteEvents = window.__shipsiteEvents ?? [];
+  if (window.__shipsiteEvents.length < 200) window.__shipsiteEvents.push({ name, path, at });
+
+  const w = window as typeof window & {
+    gtag?: (...args: unknown[]) => void;
+    plausible?: (event: string, options?: { props?: Record<string, unknown> }) => void;
+  };
+  try {
+    w.gtag?.("event", name, { ...props });
+    w.plausible?.(name, { props: { path, ...props } });
+  } catch {
+    // Analytics must never break the tool.
+  }
+
+  const body = JSON.stringify({ name, path, props });
   try {
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {
       const sent = navigator.sendBeacon(
@@ -40,9 +81,57 @@ export function reportPageView(path: string) {
 }
 
 export function reportTaskError(reason: string) {
-  reportEvent("task_error", { reason });
+  reportEvent("task_error", { reason, attempt_id: lastAttemptId });
 }
 
-export function reportToolJob(props: EventProps) {
+/** One tool job as it resolved: result or failure, plus timing and the tool's own numbers. */
+export type ToolJob = {
+  tool: string;
+  outcome: "ok" | "error";
+  reason?: string;
+  ms: number;
+  lane: "device" | "cloud";
+  words?: number;
+  outWords?: number;
+  kept?: number;
+  total?: number;
+};
+
+/**
+ * Fired once per job, at the visitor's first action after the result or the
+ * failure (download, adjust, retry, another, or leave on pagehide).
+ */
+export function reportToolJob(next: string, job: ToolJob) {
+  const props: EventProps = {
+    tool: job.tool,
+    attempt_id: lastAttemptId || `${job.tool}-unknown`,
+    next,
+    outcome: job.outcome,
+    ms: job.ms,
+    lane: job.lane,
+  };
+  if (job.reason) props.reason = job.reason;
+  if (typeof job.words === "number") props.words = job.words;
+  if (typeof job.outWords === "number") props.out_words = job.outWords;
+  if (typeof job.kept === "number") props.kept = job.kept;
+  if (typeof job.total === "number") props.total = job.total;
   reportEvent("tool_job", props);
+}
+
+/** Fired the moment a visitor starts a tool run (after input validation). */
+export function reportTaskStart(tool: string, props: EventProps = {}) {
+  const n = (attemptNumbers.get(tool) ?? 0) + 1;
+  attemptNumbers.set(tool, n);
+  lastAttemptId = `${tool}-${n}-${Date.now().toString(36)}`;
+  reportEvent("task_start", { tool, attempt_id: lastAttemptId, retry: n > 1, ...props });
+}
+
+/** Fired when the tool run produced its result. */
+export function reportTaskComplete(tool: string, props: EventProps = {}) {
+  reportEvent("task_complete", { tool, attempt_id: lastAttemptId || `${tool}-unknown`, ...props });
+}
+
+/** Fired when the visitor exports the finished result (copy, download). */
+export function reportExport(tool: string, how: string) {
+  reportEvent("export", { tool, attempt_id: lastAttemptId || `${tool}-unknown`, how });
 }

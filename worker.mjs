@@ -8,6 +8,7 @@ import { handleAuthConfig, handleGoogleCallback, handleGoogleStart, handleSessio
 import { handleCheckout, handlePlan, handlePortal, handleWebhook } from "./backend/pay.mjs";
 import { handleContact } from "./backend/contact.mjs";
 import { handleHistory, handleSummary } from "./backend/summary.mjs";
+import { handleEvents } from "./backend/events.mjs";
 
 const PRODUCTION_HOSTS = new Set(
   (process.env.NEXT_PUBLIC_SITE_URL || "")
@@ -53,7 +54,13 @@ function securityHeaders(response, request) {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) {
       headers.set("X-Frame-Options", "DENY");
-      headers.set("Content-Security-Policy", "frame-ancestors 'none'");
+      // frame-ancestors keeps the site unframed; the script/connect hosts are the
+      // owner's measurement tags (lib/site-config.json analyticsTags), loaded on
+      // the production build: GA4, Clarity, GTM, Cloudflare Web Analytics, Plausible.
+      headers.set(
+        "Content-Security-Policy",
+        "frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://static.cloudflareinsights.com https://plausible.shipsolo.io; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://cloudflareinsights.com https://plausible.shipsolo.io; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://cloudflareinsights.com https://plausible.shipsolo.io"
+      );
     }
   }
   if (url.pathname.startsWith("/_next/static/")) {
@@ -84,22 +91,6 @@ async function readJson(request) {
   }
 }
 
-async function handleEvent(request, env) {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const body = await readJson(request);
-  const name = typeof body?.name === "string" ? body.name.slice(0, 80) : "";
-  if (!name) return json({ error: "invalid" }, 400);
-  if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) {
-    return json({ error: "server_event" }, 400);
-  }
-  if (env.DB) {
-    await env.DB.prepare("INSERT INTO shipsite_events (name, props) VALUES (?, ?)")
-      .bind(name, JSON.stringify(body?.props ?? {}).slice(0, 2000))
-      .run();
-  }
-  return json({ ok: true });
-}
-
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -116,7 +107,7 @@ async function handleApi(request, env) {
   if (path === "/api/pay/plan") return handlePlan(request, env);
   if (path === "/api/pay/portal") return handlePortal(request, env);
   if (path === "/api/_site/contact" || path === "/api/contact") return handleContact(request, env);
-  if (path === "/api/_site/events") return handleEvent(request, env);
+  if (path === "/api/_site/events") return handleEvents(request, env);
   return json({ error: "not_found" }, 404);
 }
 

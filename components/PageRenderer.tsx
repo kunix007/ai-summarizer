@@ -10,6 +10,8 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import { EventReporter } from "./site/EventReporter";
+import { AnalyticsTags } from "./site/AnalyticsTags";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -418,6 +420,15 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {/* The site's own page-view beacon, the site's own code: EventReporter
+            is mounted here so EVERY route through this renderer reports
+            page_view exactly once on load (path + entrance, lib/report-event).
+            Pages must not mount their own copy, or the visit is counted twice. */}
+        <EventReporter />
+        {/* The owner's measurement tags from lib/site-config.json
+            (analyticsTags): loaded in one "use client" effect on the
+            production build only, never on a preview. */}
+        <AnalyticsTags />
       </body>
     </html>
   );

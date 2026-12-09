@@ -3,10 +3,15 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { CloudSummary } from "./CloudSummary";
 import { SummarizerTool } from "./SummarizerTool";
 import { renderCopy } from "./render-copy";
+import { MediaFigure, pageMedia } from "./PageMedia";
 import type { NativeRouteProps } from "./registry";
 
 export function HomePage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
+  const band = pageMedia(config, "/", null, "hero-subject");
+  const exampleMedia = pageMedia(config, "/", "example");
+  const whatMedia = pageMedia(config, "/", "what-it-does");
+  const limitsMedia = pageMedia(config, "/", "limits");
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
@@ -18,12 +23,16 @@ export function HomePage({ content, config }: NativeRouteProps) {
           ) : null}
           <SummarizerTool ui={ui} />
           <CloudSummary />
+          <MediaFigure media={band} variant="band" />
         </div>
         <div className="page reading">
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id}>
               {section.title ? <h2>{section.title}</h2> : null}
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.id === "example" ? <MediaFigure media={exampleMedia} variant="full" /> : null}
+              {section.id === "what-it-does" ? <MediaFigure media={whatMedia} variant="side" /> : null}
+              {section.id === "limits" ? <MediaFigure media={limitsMedia} variant="small" /> : null}
               {section.steps ? (
                 <ol>
                   {section.steps.map((step, index) => (

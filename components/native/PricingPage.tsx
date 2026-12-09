@@ -3,7 +3,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
-import { EventReporter } from "../site/EventReporter";
+import { MediaFigure, pageMedia } from "./PageMedia";
 
 type Plan = {
   id: string;
@@ -114,13 +114,13 @@ function PlanCards({ plans }: { plans: Plan[] }) {
 export function PricingPage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const intro = sections.find((section) => section.id === "plans");
+  const plansMedia = pageMedia(config, "/pricing/", "plans");
   const comparison = sections.find((section) => section.table);
   const table = comparison?.table;
   const questions = content.faq ?? [];
 
   return (
     <>
-      <EventReporter />
       <SiteHeader config={config} currentPath="/pricing/" />
       <main id="content" className="page price-page">
         <h1>{content.h1}</h1>
@@ -129,6 +129,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
         <section id="plans" className="price-plans" aria-labelledby="plans-heading">
           <h2 id="plans-heading">{intro?.title ?? "What each plan does"}</h2>
           {intro?.body ? <p>{renderCopy(intro.body)}</p> : null}
+          <MediaFigure media={plansMedia} variant="side" />
           {intro?.items?.length ? (
             <ul className="plan-copy">
               {intro.items.map((item) => (
@@ -200,6 +201,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
 
         <p className="price-return">
           <Link href="/#summarizer">Summarize pasted text</Link>
+          {" · "}
+          <Link href="/article-summarizer/">Article summarizer</Link>
           {" · "}
           <Link href="/refunds/">Refunds and cancellation</Link>
         </p>

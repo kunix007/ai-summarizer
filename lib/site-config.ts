@@ -104,6 +104,7 @@ export type AssetPlanEntry = {
   role: "atmospheric-background" | "hero-subject" | "entity-icon" | "nav-icon" | "section-media" | "gallery-media" | "decorative-texture";
   route?: string | null;
   sectionId?: string | null;
+  caption?: string | null;
   recordKey?: string | null;
 };
 

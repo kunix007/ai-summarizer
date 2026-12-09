@@ -1,6 +1,6 @@
 {
-  "title": "AI Summarizer pricing: Plus $7, Studio $12",
-  "description": "AI Summarizer pricing for a cleaner cloud summary. Plus is $7 a month for 40 generations. Studio is $12 a month for 80. Cancel anytime.",
+  "title": "AI Summarizer pricing: Plus and Studio are coming soon",
+  "description": "AI Summarizer pricing: the free summary runs on your device today. The Plus and Studio cloud plans are coming soon; this page names what each will add.",
   "h1": "AI Summarizer pricing",
   "heroText": "These plans are for someone who already has a device summary and wants one cleaner cloud summary of the same paste. The free result stays on the first screen, with no sign-in.",
   "ctas": [
@@ -141,6 +141,10 @@
     {
       "question": "Does buying start a free trial?",
       "answer": "No trial days are attached to checkout. The charge on the card is what is taken today."
+    },
+    {
+      "question": "Is there a text summarizer I can use today?",
+      "answer": "Yes. The same free device summary is preset on its own page as a [text summarizer](/text-summarizer/): no account, an English paste up to 1,200 words, and a result you copy. Long articles, essays and papers have their own preset on the [article summarizer](/article-summarizer/) page, free on the same terms."
     }
   ],
   "schema": {
@@ -201,6 +205,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No trial days are attached to checkout. The charge on the card is what is taken today."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a text summarizer I can use today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The same free device summary is preset on its own page as a text summarizer: no account, an English paste up to 1,200 words, and a result you copy."
             }
           }
         ]
