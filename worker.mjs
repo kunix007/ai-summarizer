@@ -54,7 +54,13 @@ function securityHeaders(response, request) {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) {
       headers.set("X-Frame-Options", "DENY");
-      headers.set("Content-Security-Policy", "frame-ancestors 'none'");
+      // frame-ancestors keeps the site unframed; the script/connect hosts are the
+      // owner's measurement tags (lib/site-config.json analyticsTags), loaded on
+      // the production build: GA4, Clarity, GTM, Cloudflare Web Analytics, Plausible.
+      headers.set(
+        "Content-Security-Policy",
+        "frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://static.cloudflareinsights.com https://plausible.shipsolo.io; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://cloudflareinsights.com https://plausible.shipsolo.io; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://cloudflareinsights.com https://plausible.shipsolo.io"
+      );
     }
   }
   if (url.pathname.startsWith("/_next/static/")) {

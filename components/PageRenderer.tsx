@@ -11,6 +11,7 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 import { EventReporter } from "./site/EventReporter";
+import { AnalyticsTags } from "./site/AnalyticsTags";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -424,6 +425,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             page_view exactly once on load (path + entrance, lib/report-event).
             Pages must not mount their own copy, or the visit is counted twice. */}
         <EventReporter />
+        {/* The owner's measurement tags from lib/site-config.json
+            (analyticsTags): loaded in one "use client" effect on the
+            production build only, never on a preview. */}
+        <AnalyticsTags />
       </body>
     </html>
   );
