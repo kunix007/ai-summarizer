@@ -8,7 +8,7 @@ import { handleAuthConfig, handleGoogleCallback, handleGoogleStart, handleSessio
 import { handleCheckout, handlePlan, handlePortal, handleWebhook } from "./backend/pay.mjs";
 import { handleContact } from "./backend/contact.mjs";
 import { handleHistory, handleSummary } from "./backend/summary.mjs";
-import { handleEvents } from "./backend/events.mjs";
+import { handleEvents, handleProof } from "./backend/events.mjs";
 
 const PRODUCTION_HOSTS = new Set(
   (process.env.NEXT_PUBLIC_SITE_URL || "")
@@ -108,6 +108,7 @@ async function handleApi(request, env) {
   if (path === "/api/pay/portal") return handlePortal(request, env);
   if (path === "/api/_site/contact" || path === "/api/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvents(request, env);
+  if (path === "/api/proof") return handleProof(request, env);
   return json({ error: "not_found" }, 404);
 }
 

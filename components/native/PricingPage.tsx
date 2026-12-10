@@ -3,6 +3,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
+import { OfferProof } from "./OfferProof";
 import { MediaFigure, pageMedia } from "./PageMedia";
 
 type Plan = {
@@ -91,6 +92,11 @@ function PlanCards({ plans }: { plans: Plan[] }) {
             <span>{plan.period}</span>
           </p>
           <p className="plan-note">{plan.note}</p>
+          <p className="plan-refund">
+            {plan.id === "free"
+              ? "Nothing is charged, so there is nothing to refund. Cancel is not needed."
+              : <>Cancel anytime. The period already paid runs to its end, and that period is not refunded. A refund is not automatic: the owner reviews each request. <Link href="/refunds/">Refunds</Link>.</>}
+          </p>
           <ul className="plan-facts">
             {plan.facts.map((fact) => (
               <li key={fact}>{fact}</li>
@@ -139,6 +145,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
               ))}
             </ul>
           ) : null}
+          <OfferProof />
           <PricingToggle
             monthlyLabel="Monthly"
             yearlyLabel="Yearly, save 17%"

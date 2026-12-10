@@ -1,4 +1,8 @@
 {
+  "path": "/",
+  "index": true,
+  "primary_keyword": "AI summarizer",
+  "primaryKeyword": "AI summarizer",
   "title": "AI Summarizer: Free Text Summary, No Sign-up",
   "description": "AI Summarizer shortens pasted English into a copyable extractive summary in your browser. No sign-up. A paid plan adds a cleaner cloud summary.",
   "h1": "AI Summarizer for pasted text",
@@ -7,12 +11,14 @@
     {
       "label": "Summarize pasted text",
       "href": "/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
       "label": "See plans",
       "href": "/pricing/",
-      "primary": false
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
@@ -46,7 +52,7 @@
     {
       "id": "what-it-does",
       "title": "What this page is for",
-      "body": "The free path is an extractive summary: it keeps original sentences and drops the rest. It does not write new sentences. The free AI summarizer cannot add what the paste leaves out: if the source never states its method, the short version cannot state it either.",
+      "body": "The free path is an extractive summary: it keeps original sentences and drops the rest. It does not write new sentences.",
       "items": [
         {
           "title": "Articles and papers",
@@ -96,11 +102,11 @@
     {
       "id": "limits",
       "title": "What the free result will not do",
-      "body": "The free path stops at 1,200 words. Plus and Studio accept a longer paste.",
+      "body": "The free path has a hard stop, and the paid path has the same one.",
       "items": [
         {
           "title": "1,200 words",
-          "body": "Free use shortens that opening on this device, whatever the paste's length. A cloud run of a longer paste needs a paid plan, and the table below names each cap."
+          "body": "Free use stops at 1,200 words. Pastes, including Plus, stop at 1,200 words. Pastes, including Studio, stop at 1,200 words."
         },
         {
           "title": "English paste only",
@@ -127,7 +133,7 @@
         },
         {
           "title": "Plus monthly",
-          "body": "40 cloud generations a month. A Plus result is the one a reader copies into notes and checks against the source still open."
+          "body": "40 cloud generations a month. Each paste is capped at 1,200 words, the same as the free stop, and the result stays 30 days."
         },
         {
           "title": "Plus yearly",
@@ -135,7 +141,7 @@
         },
         {
           "title": "Studio monthly",
-          "body": "80 cloud generations a month. Studio is the heavier month: twice the cloud count, for a paper section or a long set of notes."
+          "body": "80 cloud generations a month. The paste cap is 1,200 words, not higher than Plus, and the result stays 90 days."
         },
         {
           "title": "Studio yearly",
@@ -222,7 +228,8 @@
             "sourceUrl": "https://site.example/pricing/"
           }
         ],
-        "lastCheckedAt": null
+        "lastCheckedAt": "2026-12-02",
+        "_replace": true
       }
     },
     {
@@ -249,9 +256,86 @@
       ]
     },
     {
+      "id": "after",
+      "title": "After you copy the summary",
+      "body": "The copy is yours to use in notes. What you do next depends on whether you still need the source open.",
+      "items": [
+        {
+          "title": "Quote with the source",
+          "body": "If you cite a sentence, keep the article title and the author beside it. The short version is not a citation."
+        },
+        {
+          "title": "Mark the gaps",
+          "body": "Write the missing number or condition in your own notes before you close the original tab."
+        },
+        {
+          "title": "Wording can change",
+          "body": "A cloud result may use different wording than the free sentences. Check both against the source if you run one."
+        },
+        {
+          "title": "A result that looks wrong",
+          "body": "Send the input and the result you expected through the [contact form](/contact/). Do not paste a password or a card number."
+        },
+        {
+          "title": "How the sentences are chosen",
+          "body": "The method page explains [how this summary is made](/how-summaries-are-made/), including why a point can drop out."
+        }
+      ]
+    },
+    {
+      "id": "not-this",
+      "title": "Jobs this page refuses",
+      "body": "Several nearby tools do a different job. This page stays on one paste and one short version.",
+      "items": [
+        {
+          "title": "Not a checker",
+          "body": "It does not score originality, flag AI writing, or grade a citation."
+        },
+        {
+          "title": "Not a rewriter",
+          "body": "A paraphrase, a humanizer, and a grammar pass are other products."
+        },
+        {
+          "title": "Not a meeting app",
+          "body": "It does not record a call, transcribe speech, or join a calendar."
+        },
+        {
+          "title": "Not official",
+          "body": "AI Summarizer is an independent site run by its owner. It is not affiliated with the tools named below."
+        }
+      ]
+    },
+    {
+      "id": "public-pages",
+      "title": "What other pages charge",
+      "body": "Public pages for the same job name a price or a sign-up rule. The [Summarizer.org comparison](/vs-summarizer-org/) sets those pages beside this one.",
+      "items": [
+        {
+          "title": "Summarizer.org",
+          "body": "As of 2 Dec 2026, [Summarizer.org pricing](https://www.summarizer.org/pricing-plans) lists three monthly plans: GO, PLUS, and PRO."
+        },
+        {
+          "title": "Summary.ai",
+          "body": "As of 2 Dec 2026, [Summary.ai pricing](https://summary.ai/pricing/) is a meeting app with one free summary, then a weekly or yearly price."
+        },
+        {
+          "title": "Scribbr and Grammarly",
+          "body": "[Scribbr's summarizer](https://www.scribbr.com/text-summarizer/) and [Grammarly's summarizer](https://www.grammarly.com/ai/ai-writing-tools/summarizing-tool) are separate products. AI Summarizer is not affiliated with either."
+        }
+      ]
+    },
+    {
       "id": "close",
-      "title": "Summarize pasted text",
-      "body": "Paste English above and copy a shorter version. [Summarize pasted text](#summarizer)."
+      "title": "Shorten the page you have open",
+      "body": "Paste it and copy the short version.",
+      "ctas": [
+        {
+          "label": "Summarize pasted text",
+          "href": "/",
+          "primary": true,
+          "action": "link"
+        }
+      ]
     }
   ],
   "faq": [
@@ -277,7 +361,7 @@
     },
     {
       "question": "Where do I ask about a bill?",
-      "answer": "Billing questions can name the plan on the contact page. Card numbers stay with the payment provider. To shorten another passage, [summarize pasted text](#summarizer)."
+      "answer": "Billing questions go through the [contact form](/contact/) and can name the plan. Card numbers stay with the payment provider."
     }
   ],
   "schema": {
@@ -376,7 +460,7 @@
             "name": "Where do I ask about a bill?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Billing questions can name the plan on the contact page. Card numbers stay with the payment provider. To shorten another passage, summarize pasted text."
+              "text": "Billing questions go through the contact form and can name the plan. Card numbers stay with the payment provider."
             }
           }
         ]

@@ -62,6 +62,31 @@ export async function recordServerEvent(env, name, props, path = null) {
   }
 }
 
+/** Public proof for the offer: completed summaries in the last 7 days.
+ *  A result is a task_complete the tool recorded, excluding the signed-out
+ *  sample demo. Never a user count, never a review, and zero when the record
+ *  is empty or unread. */
+export async function handleProof(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method_not_allowed" }, 405);
+  const since = new Date(Date.now() - 7 * 86400000).toISOString();
+  let results7d = 0;
+  if (env.DB) {
+    try {
+      const row = await env.DB
+        .prepare(
+          "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ? AND (props IS NULL OR props NOT LIKE '%\"demo\":true%')",
+        )
+        .bind(since)
+        .first();
+      const n = Number(row?.n);
+      if (Number.isFinite(n) && n > 0) results7d = Math.floor(n);
+    } catch {
+      results7d = 0;
+    }
+  }
+  return json({ results7d, windowDays: 7, reviews: 0 });
+}
+
 export async function handleEvents(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   let body = null;
