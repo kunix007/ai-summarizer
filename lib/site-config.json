@@ -1617,7 +1617,9 @@
       "live_payment_keys"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
+    "cloudflare": "bca3cc073ed3492c8795297062a4795b",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aisummarizer.net"
