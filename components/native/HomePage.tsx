@@ -22,54 +22,17 @@ export function HomePage({ content, config }: NativeRouteProps) {
             <p className="lead">Paste English and copy a shorter version before you finish reading.</p>
           ) : null}
           <SummarizerTool ui={ui} />
+          {(content.sections ?? [])
+            .filter((section) => section.id === "close")
+            .map((section) => (
+              <p className="page-close" key={section.id}>
+                {section.body ? renderCopy(section.body) : "Paste English above and copy a shorter version."}
+              </p>
+            ))}
           <CloudSummary />
           <MediaFigure media={band} variant="band" />
         </div>
-        <div className="page reading">
-          {(content.sections ?? []).map((section) => (
-            <section key={section.id} id={section.id}>
-              {section.title ? <h2>{section.title}</h2> : null}
-              {section.body ? <p>{renderCopy(section.body)}</p> : null}
-              {section.id === "example" ? <MediaFigure media={exampleMedia} variant="full" /> : null}
-              {section.id === "what-it-does" ? <MediaFigure media={whatMedia} variant="side" /> : null}
-              {section.id === "limits" ? <MediaFigure media={limitsMedia} variant="small" /> : null}
-              {section.steps ? (
-                <ol>
-                  {section.steps.map((step, index) => (
-                    <li key={index}>
-                      {step.title ? <strong>{renderCopy(step.title)}. </strong> : null}
-                      {renderCopy(step.body)}
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-              {section.items ? (
-                <ul>
-                  {section.items.map((item, index) => (
-                    <li key={index}>
-                      {item.title ? <strong>{renderCopy(item.title)}. </strong> : null}
-                      {renderCopy(item.body)}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          ))}
-          {content.faq && content.faq.length ? (
-            <section id="faq">
-              <h2>Questions</h2>
-              {content.faq.map((item) => (
-                <details key={item.question}>
-                  <summary>{renderCopy(item.question)}</summary>
-                  <p>{renderCopy(item.answer)}</p>
-                </details>
-              ))}
-            </section>
-          ) : null}
-          <p>
-            <a href="#summarizer">{ui.backToTool}</a>
-          </p>
-        </div>
+
       </main>
       <SiteFooter config={config} />
     </>
