@@ -16,6 +16,7 @@ import { VsSummarizerOrgPage } from "./VsSummarizerOrgPage";
 import { AiSummarizerPricingPage } from "./AiSummarizerPricingPage";
 import { TextSummarizerPage } from "./TextSummarizerPage";
 import { ArticleSummarizerPage } from "./ArticleSummarizerPage";
+import { HowToSummarizeAnArticlePage } from "./HowToSummarizeAnArticlePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,5 +41,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/ai-summarizer-pricing/": AiSummarizerPricingPage,
   "/text-summarizer/": TextSummarizerPage,
   "/article-summarizer/": ArticleSummarizerPage,
+  "/how-to-summarize-an-article/": HowToSummarizeAnArticlePage,
 };
 

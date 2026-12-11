@@ -318,6 +318,17 @@
       "navLabel": "Article summarizer",
       "lastModified": "2026-12-08",
       "canonical": "/article-summarizer/"
+    },
+    {
+      "path": "/how-to-summarize-an-article/",
+      "contentKey": "how-to-summarize-an-article",
+      "role": "guide",
+      "title": "How to Summarize an Article: Steps + Free Tool",
+      "description": "A step-by-step method for summarizing an article in your own words, plus a free on-device summarizer for English text up to 1,200 words — no sign-up, nothing saved.",
+      "index": true,
+      "navLabel": "How to summarize",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-to-summarize-an-article/"
     }
   ],
   "nav": [
@@ -336,6 +347,10 @@
     {
       "label": "Article summarizer",
       "href": "/article-summarizer/"
+    },
+    {
+      "label": "How to summarize",
+      "href": "/how-to-summarize-an-article/"
     }
   ],
   "navGroups": [
@@ -1571,6 +1586,10 @@
         {
           "label": "How it works",
           "href": "/how-summaries-are-made/"
+        },
+        {
+          "label": "How to summarize an article",
+          "href": "/how-to-summarize-an-article/"
         },
         {
           "label": "Compare",

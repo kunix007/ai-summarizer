@@ -62,7 +62,8 @@ export function ArticleSummarizerPage({ route, content, config }: NativeRoutePro
             </p>
           ) : null}
           <p className="how-return">
-            Related: <a href="/text-summarizer/">Text summarizer</a> — the same engine, for any paste.
+            Related: <a href="/text-summarizer/">Text summarizer</a> — the same engine, for any paste;{" "}
+            <a href="/how-to-summarize-an-article/">how to summarize an article</a> — the reader's steps, one at a time.
           </p>
         </div>
       </main>

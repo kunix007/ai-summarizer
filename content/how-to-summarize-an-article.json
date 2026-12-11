@@ -1,0 +1,106 @@
+{
+  "title": "How to Summarize an Article: Steps + Free Tool",
+  "description": "A step-by-step method for summarizing an article in your own words, plus a free on-device summarizer for English text up to 1,200 words — no sign-up, nothing saved.",
+  "h1": "How to Summarize an Article",
+  "heroText": "Read for the thesis, keep the author's points in your own words, and cut examples and quotes. Or paste the article into the free on-device summarizer, which handles English text up to 1,200 words with no sign-up. This page shows both ways and when each one is worth it.",
+  "ctas": [
+    {
+      "label": "Summarize an article now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "manual-method",
+      "title": "The manual method, step by step",
+      "body": "Summarizing by hand takes a few minutes and leaves you with a summary you actually understand, because you wrote it. Work through the article in this order.",
+      "items": [
+        {
+          "title": "1. Skim the title and headings",
+          "body": "The title states the topic; the headings show how the argument is built. You are mapping the article before reading it, so nothing in it can surprise you later."
+        },
+        {
+          "title": "2. Read the first and last paragraphs",
+          "body": "Most articles state the thesis up front and return to it at the end. These two paragraphs usually give you the claim the whole piece exists to support."
+        },
+        {
+          "title": "3. List the main argument and 3-5 key points",
+          "body": "Write the thesis as one line, then list the points that support it. If a point does not attach to the argument, it is decoration — leave it off the list."
+        },
+        {
+          "title": "4. Write the summary in your own words, without quotes",
+          "body": "Turn your list into a short paragraph. No quotation marks and no copied sentences: if you catch yourself lifting the author's phrasing, close the article and say the point from your list."
+        },
+        {
+          "title": "5. Check the length against your target",
+          "body": "Whatever length the summary is for — a note, a paragraph, a single sentence — cut until it fits. Every line that survives should be one of your listed points."
+        }
+      ]
+    },
+    {
+      "id": "keeps-and-drops",
+      "title": "What a good summary keeps and drops",
+      "body": "A summary is not a shorter version of the article. It is the article's argument, stripped of everything that was carrying it rather than making it.",
+      "items": [
+        {
+          "title": "It keeps the argument",
+          "body": "The thesis and the points that support it. This is the extractive idea: pull out the sentences that carry the argument, so every point in your summary traces back to the original text. If you cannot point to where a claim came from, it does not belong in the summary."
+        },
+        {
+          "title": "It drops examples and quotes",
+          "body": "Anecdotes, statistics used as illustration, and direct quotations support the points but are not points themselves. They come back only when your reader needs the evidence, not the summary."
+        }
+      ]
+    },
+    {
+      "id": "manual-vs-tool",
+      "title": "When to summarize by hand, when to use a tool",
+      "body": "Both routes reach a summary. The right one depends on what you need to do with the article afterwards.",
+      "items": [
+        {
+          "title": "Summarize by hand when you must remember it",
+          "body": "Studying for an exam, preparing for a discussion, taking notes you will rely on later. Writing the summary yourself is the part that makes it stick — a tool's output skips the work your memory needed."
+        },
+        {
+          "title": "Use a tool when the article is long and time is short",
+          "body": "A long report you only need the gist of, a stack of articles to triage, a deadline in the next ten minutes. A tool makes a usable extract in seconds; the manual method makes a better one at a cost of minutes per article."
+        }
+      ]
+    },
+    {
+      "id": "tool-limits",
+      "title": "What the free summarizer here does and does not do",
+      "body": "The tool on this site is free and runs on your device: your paste is not uploaded, there is no sign-up, and the extract is not saved — copy the summary before you leave the page. It takes English text up to 1,200 words pasted in, and the word limit is shown next to the input as you type.",
+      "items": [
+        {
+          "title": "What you get",
+          "body": "An extractive summary: sentences lifted from your paste, in their original order, at a length you choose. You can copy it immediately."
+        },
+        {
+          "title": "What to check",
+          "body": "Extraction can miss a point — a caveat or a number in a low-ranked sentence may not survive. Read the summary against the article before you rely on it, the same way you would check your own."
+        }
+      ]
+    },
+    {
+      "id": "fast-path",
+      "title": "When the article is too long to read",
+      "body": "If the piece in front of you is longer than the time you have, the steps above are a luxury. Paste it into the [article summarizer](/article-summarizer/) or the [text summarizer](/text-summarizer/), pick a length, and copy the result — then skim the extract against the original for anything it dropped."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long should a summary be?",
+      "answer": "As long as its job needs and no longer. A note to yourself can be a few lines; a summary for someone who will not read the article usually runs about a tenth of the original. Set the target before you write, then cut to it."
+    },
+    {
+      "question": "Can a summary be one sentence?",
+      "answer": "Yes, if one sentence holds the thesis. For most articles that sentence is in the first or last paragraph. A one-sentence summary keeps the claim and drops every point that supports it, so use it when someone only needs to know what the article argues."
+    },
+    {
+      "question": "Is using an AI summarizer okay for school or work?",
+      "answer": "It depends on what the summary is for. Using one to triage reading or draft your own notes is ordinary tool use; submitting a tool's output as your own work usually is not, because the assignment is the summarizing. Check the rules of your course or workplace, and treat the extract as a starting point you verify against the article."
+    }
+  ]
+}
