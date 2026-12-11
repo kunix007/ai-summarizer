@@ -71,7 +71,7 @@
     {
       "id": "tool-limits",
       "title": "What the free summarizer here does and does not do",
-      "body": "The tool on this site is free and runs on your device: your paste is not uploaded, there is no sign-up, and the extract is not saved — copy the summary before you leave the page. It takes English text up to 1,200 words pasted in, and the word limit is shown next to the input as you type.",
+      "body": "The tool on this site is free and runs on your device: your paste is not uploaded, there is no sign-up, and the extract is not saved — copy the summary before you leave the page. It takes English text up to 1,200 words pasted in, and the word limit is shown next to the input as you type. A paid plan adds a cleaner cloud summary; the [AI summarizer pricing guide](/ai-summarizer-pricing/) compares the free and paid shapes AI summarizers use.",
       "items": [
         {
           "title": "What you get",
