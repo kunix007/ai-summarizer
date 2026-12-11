@@ -675,7 +675,8 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 /* A page-level button's label starts at the shared text edge, not 24px in
    (border 2px + padding 22px). The pull is capped by the page's own side
    padding so the box never leaves the viewport on a narrow screen. */
-.how-return .btn { margin-left: calc(-1 * min(24px, clamp(16px, 4vw, 32px))); }
+.how-return .btn, .home-close .btn { margin-left: calc(-1 * min(24px, clamp(16px, 4vw, 32px))); }
+.home-close { margin-top: 36px; max-width: 72ch; }
 .page-updated { color: var(--text); font-size: 0.9rem; margin: -4px 0 0; max-width: 72ch; }
 .page-close { margin: 12px 0 4px; max-width: 62ch; font-size: 15px; line-height: 1.5; }
 .page-close a { color: var(--accent); font-weight: 700; }
