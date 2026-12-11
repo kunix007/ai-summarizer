@@ -131,6 +131,21 @@ export function reportTaskComplete(tool: string, props: EventProps = {}) {
   reportEvent("task_complete", { tool, attempt_id: lastAttemptId || `${tool}-unknown`, ...props });
 }
 
+// "Used the tool" is a funnel step of its own (conversion check, step 1): the
+// visitor went past the page view and actually put text into the tool. Once
+// per tool per page load.
+const toolsUsed = new Set<string>();
+
+/**
+ * Fired the first time a visitor puts their own text into a tool's input on
+ * this page load (typed or pasted), or fills it with the offered example.
+ */
+export function reportToolUsed(tool: string, props: EventProps = {}) {
+  if (toolsUsed.has(tool)) return;
+  toolsUsed.add(tool);
+  reportEvent("tool_used", { tool, ...props });
+}
+
 /** Fired when the visitor exports the finished result (copy, download). */
 export function reportExport(tool: string, how: string) {
   reportEvent("export", { tool, attempt_id: lastAttemptId || `${tool}-unknown`, how });
