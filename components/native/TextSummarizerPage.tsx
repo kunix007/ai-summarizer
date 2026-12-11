@@ -59,7 +59,8 @@ export function TextSummarizerPage({ route, content, config }: NativeRouteProps)
             </p>
           ) : null}
           <p className="how-return">
-            Related: <a href="/article-summarizer/">Article summarizer</a> — the same engine, preset for long articles, essays and papers.
+            Related: <a href="/article-summarizer/">Article summarizer</a> — the same engine, preset for long articles, essays and papers;{" "}
+            <a href="/how-to-summarize-an-article/">how to summarize an article</a> — the steps, in your own words.
           </p>
         </div>
       </main>
