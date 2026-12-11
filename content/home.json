@@ -331,7 +331,7 @@
       "ctas": [
         {
           "label": "Summarize pasted text",
-          "href": "/",
+          "href": "#summarizer",
           "primary": true,
           "action": "link"
         }

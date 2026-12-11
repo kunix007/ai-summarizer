@@ -16,6 +16,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const close = sections.find((section) => section.id === "close");
   const rest = sections.filter((section) => section.id !== "close");
+  const closingCta = (close?.ctas ?? content.ctas)?.find((cta) => cta.primary);
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
@@ -26,17 +27,6 @@ export function HomePage({ content, config }: NativeRouteProps) {
             <p className="lead">{renderCopy(content.heroText)}</p>
           ) : null}
           <SummarizerTool ui={ui} />
-          {close ? (
-            <p className="page-close" id={close.id}>
-              {close.title ? <strong>{renderCopy(close.title)}. </strong> : null}
-              {close.body ? renderCopy(close.body) : null}{" "}
-              {(close.ctas ?? content.ctas)?.filter((cta) => cta.primary).map((cta) => (
-                <Link key={cta.href + cta.label} href={cta.href}>
-                  {cta.label}
-                </Link>
-              ))}
-            </p>
-          ) : null}
           <CloudSummary />
           <MediaFigure media={band} variant="band" />
         </div>
@@ -126,20 +116,22 @@ export function HomePage({ content, config }: NativeRouteProps) {
               ))}
             </section>
           ) : null}
-          {content.ctas?.length ? (
-            <p className="how-return">
-              {content.ctas.map((cta) =>
-                cta.primary ? (
-                  <Link key={cta.href + cta.label} href={cta.href} className="btn btn-primary">
-                    {cta.label}
-                  </Link>
+          {close ? (
+            <section className="home-close" id={close.id} aria-labelledby={`${close.id}-title`}>
+              {close.title ? <h2 id={`${close.id}-title`}>{renderCopy(close.title)}</h2> : null}
+              {close.body ? <p>{renderCopy(close.body)}</p> : null}
+              {closingCta ? (
+                closingCta.href.startsWith("#") ? (
+                  <a href={closingCta.href} className="btn btn-primary">
+                    {closingCta.label}
+                  </a>
                 ) : (
-                  <Link key={cta.href + cta.label} href={cta.href} className="btn btn-quiet">
-                    {cta.label}
+                  <Link href={closingCta.href} className="btn btn-primary">
+                    {closingCta.label}
                   </Link>
-                ),
-              )}
-            </p>
+                )
+              ) : null}
+            </section>
           ) : null}
         </div>
       </main>
