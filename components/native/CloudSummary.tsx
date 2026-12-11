@@ -11,6 +11,7 @@ import {
   reportTaskError,
   reportTaskStart,
   reportToolJob,
+  reportToolUsed,
   type ToolJob,
 } from "../../lib/report-event";
 
@@ -73,6 +74,7 @@ export function CloudSummary() {
 
   function onExample() {
     flushJob("another");
+    reportToolUsed("cloud-summary", { words: countWords(EXAMPLE_PASSAGE), how: "example" });
     setSource(EXAMPLE_PASSAGE);
     setLength("short");
     setShape("paragraph");
@@ -257,6 +259,9 @@ export function CloudSummary() {
         value={source}
         placeholder={sourceInput?.placeholder ?? "Paste the passage"}
         onChange={(event) => {
+          if (event.target.value.trim().length > 0) {
+            reportToolUsed("cloud-summary", { words: countWords(event.target.value) });
+          }
           setSource(event.target.value);
           setCopied(false);
           exampleArmed.current = false;

@@ -14,7 +14,7 @@ import {
 } from "../../lib/summarize";
 import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { reportExport, reportTaskComplete, reportTaskError, reportTaskStart, reportToolJob, type ToolJob } from "../../lib/report-event";
+import { reportExport, reportTaskComplete, reportTaskError, reportTaskStart, reportToolJob, reportToolUsed, type ToolJob } from "../../lib/report-event";
 
 const extractive = capabilityContracts.find((item) => item.id === "extractive-summary");
 const LENGTHS: LengthId[] = ["short", "medium", "long"];
@@ -64,6 +64,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
   }, [flushJob]);
 
   function onSourceChange(next: string) {
+    if (next.trim().length > 0) reportToolUsed("extractive-summary", { words: countWords(next) });
     setSource(next);
     setOutput("");
     setCopied(false);
@@ -74,6 +75,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
 
   async function onExample() {
     flushJob("another");
+    reportToolUsed("extractive-summary", { words: countWords(EXAMPLE_PASSAGE), how: "example" });
     setSource(EXAMPLE_PASSAGE);
     setStatus("idle");
     setMessage("");
