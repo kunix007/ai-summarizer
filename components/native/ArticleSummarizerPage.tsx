@@ -7,15 +7,29 @@ import type { NativeRouteProps } from "./registry";
 // Same family as TextSummarizerPage / HowSummariesAreMadePage: the site's
 // existing SummarizerTool (the browser-side extractive engine) as this
 // content page's working tool, then the page's own sections and FAQ.
-export function ArticleSummarizerPage({ content, config }: NativeRouteProps) {
+export function ArticleSummarizerPage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   const cta = content.ctas?.[0];
+  const updated = route.lastModified
+    ? new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC",
+      })
+    : null;
   return (
     <>
       <SiteHeader config={config} currentPath="/article-summarizer/" />
       <main id="content">
         <div className="page how-page">
           <h1>{content.h1}</h1>
+          {updated ? (
+            <p className="page-updated">
+              Last updated{" "}
+              <time dateTime={route.lastModified}>{updated}</time>.
+            </p>
+          ) : null}
           {content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
           <SummarizerTool ui={ui} />
           {(content.sections ?? []).map((section) => (
