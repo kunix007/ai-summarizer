@@ -50,6 +50,98 @@
       ]
     },
     {
+      "id": "free-what",
+      "title": "What free does: no sign-up, paste and get a summary",
+      "body": "The summary on this page is free, and it is made on your own device. Paste English text, choose a length, and copy the shorter version. No account, no card, no email, and nothing counted per day.",
+      "items": [
+        {
+          "title": "No sign-up",
+          "body": "The box works on a first visit. Sign-in appears only when you buy a plan or reopen a saved cloud summary."
+        },
+        {
+          "title": "Paste and get a summary",
+          "body": "One English passage goes into the box and a shorter version of the same sentences comes out. Nothing is uploaded, because the selection is made inside the browser."
+        },
+        {
+          "title": "Your length, your shape",
+          "body": "Short, medium or long, as a paragraph or as key points. Both settings sit beside the box and can be changed once you have seen the first result."
+        },
+        {
+          "title": "Copy it",
+          "body": "The result is selectable text taken from your own paste, so it goes straight into notes or a document."
+        },
+        {
+          "title": "Nothing to install",
+          "body": "No app, no extension, no account: the page takes pasted text, and the free result is on the same screen."
+        }
+      ]
+    },
+    {
+      "id": "free-boundary",
+      "title": "Where the free allowance ends and paid begins",
+      "body": "The free path has no sign-in and no counter. What it has is a paste limit and one method: inside that limit the result is always the same shape, original sentences from your text at the length you chose.",
+      "items": [
+        {
+          "title": "Nothing is counted for free",
+          "body": "There is no daily cap, no credit balance and no trial clock. Every free summary runs on your device and the paste is never uploaded."
+        },
+        {
+          "title": "The free stop is 1,200 words a paste",
+          "body": "A longer paste still shortens its opening part on your device, the real word count stays on screen, and the rest of that paste is not read for free."
+        },
+        {
+          "title": "Paid starts at the method and the size",
+          "body": "A paid plan adds one cleaner cloud summary of the same paste, written in new sentences instead of lifted ones, and sends that paste to the site's server once the plan is checked."
+        },
+        {
+          "title": "What the paid plans carry",
+          "body": "Plus carries 40 cloud summaries a month, a paste up to 8,000 words, and results kept 30 days. Studio carries 80 a month, 15,000 words, and results kept 90 days."
+        },
+        {
+          "title": "When a month runs out",
+          "body": "The page says the allowance is used rather than inventing a summary, and the free device path keeps shortening the opening of a paste."
+        }
+      ]
+    },
+    {
+      "id": "free-steps",
+      "title": "Three steps to your first summary",
+      "body": "The whole loop is paste, choose, copy, and it happens on this page with no account in between.",
+      "steps": [
+        {
+          "title": "Paste English text",
+          "body": "Put one passage into the box at the top of this page. Nothing is uploaded and nothing is saved, so a page you are reading right now is fine."
+        },
+        {
+          "title": "Choose a length and a shape",
+          "body": "Short, medium or long, as a paragraph or as key points. Pick short for the claim, and move to medium when the short version drops a reason you still want."
+        },
+        {
+          "title": "Copy the short version",
+          "body": "The summary appears under the box, ready to select and copy into your notes. It is not stored, so copy it before you close the tab."
+        }
+      ]
+    },
+    {
+      "id": "free-faq",
+      "title": "FAQ: data storage, language, length",
+      "body": "Three answers decide whether the free summary fits the text you are holding.",
+      "items": [
+        {
+          "title": "Where is the paste stored?",
+          "body": "Nowhere on the free path: it is scored inside your browser, never uploaded, and the result is not saved, so copy it before you leave. Only a paid cloud summary is kept, 30 days on Plus and 90 days on Studio, and the [privacy page](/privacy/) is the written policy."
+        },
+        {
+          "title": "Which language does it take?",
+          "body": "English prose. Another language comes back as a weak selection, so translate first if the source is not English."
+        },
+        {
+          "title": "How long is the summary?",
+          "body": "As long as the length you pick: short keeps a few sentences, medium keeps more of the argument, and long keeps the most the extract can still fit. Change the length and run it again to compare."
+        }
+      ]
+    },
+    {
       "id": "what-it-does",
       "title": "What this page is for",
       "body": "The free path is an extractive summary: it keeps original sentences and drops the rest. It does not write new sentences.",
@@ -102,11 +194,11 @@
     {
       "id": "limits",
       "title": "What the free result will not do",
-      "body": "The free path has a hard stop, and the paid path has the same one.",
+      "body": "The free path has a hard stop on paste length, and the paid path has a larger one.",
       "items": [
         {
-          "title": "1,200 words",
-          "body": "Free use stops at 1,200 words. Pastes, including Plus, stop at 1,200 words. Pastes, including Studio, stop at 1,200 words."
+          "title": "1,200 words a paste",
+          "body": "Free use stops at 1,200 words a paste. The opening 1,200 words are shortened on your device and the rest of the paste is not read."
         },
         {
           "title": "English paste only",
@@ -133,7 +225,7 @@
         },
         {
           "title": "Plus monthly",
-          "body": "40 cloud generations a month. Each paste is capped at 1,200 words, the same as the free stop, and the result stays 30 days."
+          "body": "40 cloud generations a month. Each paste can run to 8,000 words, and the result stays 30 days."
         },
         {
           "title": "Plus yearly",
@@ -141,7 +233,7 @@
         },
         {
           "title": "Studio monthly",
-          "body": "80 cloud generations a month. The paste cap is 1,200 words, not higher than Plus, and the result stays 90 days."
+          "body": "80 cloud generations a month. Each paste can run to 15,000 words, and the result stays 90 days."
         },
         {
           "title": "Studio yearly",
@@ -308,7 +400,7 @@
     {
       "id": "public-pages",
       "title": "What other pages charge",
-      "body": "Public pages for the same job name a price or a sign-up rule. The [Summarizer.org comparison](/vs-summarizer-org/) sets those pages beside this one.",
+      "body": "Public pages for the same job name a price or a sign-up rule. The [Summarizer.org comparison](/vs-summarizer-org/) sets those pages beside this one, and the [AI summarizer pricing guide](/ai-summarizer-pricing/) reads those pricing shapes against this site's own free and paid line.",
       "items": [
         {
           "title": "Summarizer.org",
@@ -326,8 +418,8 @@
     },
     {
       "id": "close",
-      "title": "Shorten the page you have open",
-      "body": "Paste it and copy the short version.",
+      "title": "Back to the tool: try one free summary",
+      "body": "Paste English text into the box above and copy the shorter version. No sign-up, nothing saved on the free path, and the result is ready as soon as you press Summarize.",
       "ctas": [
         {
           "label": "Summarize pasted text",

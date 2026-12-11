@@ -92,7 +92,7 @@
     {
       "id": "price-checked",
       "title": "Prices checked",
-      "body": "Figures below were read on [Summarizer.org pricing](https://www.summarizer.org/pricing-plans) on 2 December 2026. They are their prices, not a quote from this site.",
+      "body": "Figures below were read on [Summarizer.org pricing](https://www.summarizer.org/pricing-plans) on 2 December 2026. They are their prices, not a quote from this site. Where this site's free and paid line sits beside those figures is on the [AI summarizer pricing guide](/ai-summarizer-pricing/).",
       "table": {
         "caption": "Summarizer.org web plans, read 2 December 2026",
         "columns": [

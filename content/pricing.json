@@ -23,7 +23,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Monthly billing is the view this page opens on. Annual billing shows the same allowance, paid once for the year.",
+      "body": "Monthly billing is the view this page opens on. Annual billing shows the same allowance, paid once for the year. How those plans compare with what other AI summarizers charge is set out in the [AI summarizer pricing guide](/ai-summarizer-pricing/).",
       "items": [
         {
           "title": "Free",
