@@ -6,7 +6,7 @@
   "title": "AI Summarizer: Free Text Summary, No Sign-up",
   "description": "AI Summarizer shortens pasted English into a copyable extractive summary in your browser. No sign-up. A paid plan adds a cleaner cloud summary.",
   "h1": "AI Summarizer for pasted text",
-  "heroText": "Paste English and copy a shorter version before you finish reading. The free result is an extractive summary made on your own device, with no sign-up and no count. A paid plan adds one cleaner summary from a stronger cloud model, and sends that paste to the site's server after the plan is checked.",
+  "heroText": "Paste English and copy a shorter version before you finish reading.",
   "ctas": [
     {
       "label": "Summarize pasted text",
