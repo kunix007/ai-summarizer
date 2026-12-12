@@ -54,6 +54,8 @@ export function CloudSummary() {
   const [copied, setCopied] = useState(false);
   const [demo, setDemo] = useState(false);
   const [lane, setLane] = useState<"cloud" | "device">("cloud");
+  /** True while the last error is the runner's 401 sign-in requirement. */
+  const [signedOut, setSignedOut] = useState(false);
 
   const words = useMemo(() => countWords(source), [source]);
   const cap = PLAN_WORDS.studio;
@@ -113,6 +115,7 @@ export function CloudSummary() {
     setOutput("");
     setDemo(false);
     setLane("cloud");
+    setSignedOut(false);
     reportTaskStart("cloud-summary", { length: runLength, shape: runShape, words: runWords });
     const startedAt = Date.now();
     setStatus("running");
@@ -141,6 +144,7 @@ export function CloudSummary() {
         setOutput(message);
         setNote(message);
         const reason = cloudReason(message);
+        setSignedOut(reason === "sign_in_required");
         reportTaskError(reason);
         jobRef.current = { tool: "cloud-summary", outcome: "error", reason, ms: Date.now() - startedAt, lane: "cloud", words: runWords };
         return;
@@ -172,6 +176,7 @@ export function CloudSummary() {
       setStatus("error");
       setOutput(message);
       setNote(message);
+      setSignedOut(false);
       reportTaskError("unreachable");
       jobRef.current = { tool: "cloud-summary", outcome: "error", reason: "unreachable", ms: Date.now() - startedAt, lane: "cloud", words: runWords };
     }
@@ -342,9 +347,23 @@ export function CloudSummary() {
           {copied ? "Copied" : demo ? "Copy the demo" : "Copy cloud summary"}
         </button>
       </div>
-      <p className="cloud-note" role="status" data-state={status}>
-        {note || "The result appears here after the plan check."}
-      </p>
+      {status === "error" && signedOut ? (
+        <p
+          className="cloud-note"
+          role="status"
+          data-state={status}
+          data-shipsite-paywall
+          data-shipsite-moment="limit"
+          data-shipsite-offer="plus"
+        >
+          {note}{" "}
+          <a href="/api/pay/checkout?plan=plus" data-shipsite-cta>Get Plus — $7/month</a>
+        </p>
+      ) : (
+        <p className="cloud-note" role="status" data-state={status}>
+          {note || "The result appears here after the plan check."}
+        </p>
+      )}
       <div
         className="result-box"
         data-tool-output
@@ -358,9 +377,9 @@ export function CloudSummary() {
               <strong>Demo</strong> — made on your device; the cloud summary needs sign-in.
             </p>
             <p data-output="summary">{output}</p>
-            <p className="demo-note">
+            <p className="demo-note" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="plus">
               Get Plus — $7/month: sign in with a paid plan to send a paste for a real cloud summary in seconds, past the free 1,200-word stop.{" "}
-              <a href="/pricing/">See plans</a>
+              <a href="/pricing/" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="plus">See plans</a>
             </p>
           </>
         ) : output ? (

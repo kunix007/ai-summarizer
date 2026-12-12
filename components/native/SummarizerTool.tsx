@@ -250,8 +250,9 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
           </div>
           <p className="hint">{ui.freeHint}</p>
           {upgradeNote ? (
-            <p className="note" role="status">
-              {upgradeNote}
+            <p className="note" role="status" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="plus">
+              {upgradeNote}{" "}
+              <a href="/api/pay/checkout?plan=plus" data-shipsite-cta>Get Plus — $7/month</a>
             </p>
           ) : null}
           {working ? (
