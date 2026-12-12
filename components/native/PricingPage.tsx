@@ -5,6 +5,7 @@ import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
 import { OfferProof } from "./OfferProof";
 import { MediaFigure, pageMedia } from "./PageMedia";
+import { PlanBuy } from "./PlanBuy";
 
 type Plan = {
   id: string;
@@ -14,6 +15,7 @@ type Plan = {
   note: string;
   benefit: string;
   facts: string[];
+  cta: string;
   popular?: boolean;
 };
 
@@ -26,6 +28,7 @@ const monthly: Plan[] = [
     note: "No card.",
     benefit: "A short version from your own sentences, on this device.",
     facts: ["Up to 1,200 words", "No sign-in and no count", "The extract is not saved"],
+    cta: "",
   },
   {
     id: "plus",
@@ -35,6 +38,7 @@ const monthly: Plan[] = [
     note: "Charged each month.",
     benefit: "Plus returns a checked cloud summary of the same paste.",
     facts: ["A paste of up to 8,000 words", "Kept on your account for 30 days", "The card is charged on the same day next month"],
+    cta: "$7/month",
     popular: true,
   },
   {
@@ -45,6 +49,7 @@ const monthly: Plan[] = [
     note: "Renews every month.",
     benefit: "Studio is the heavier month of that same checked summary.",
     facts: ["A paste of up to 15,000 words", "Kept on your account for 90 days", "A used month names the next step and does not fill a summary"],
+    cta: "$12/month",
   },
 ];
 
@@ -57,6 +62,7 @@ const yearly: Plan[] = [
     note: "Still free.",
     benefit: "The same on-device extract, with nothing billed for the year.",
     facts: ["First 1,200 words of the paste", "No account and no monthly count", "Nothing from the free extract is stored"],
+    cta: "",
   },
   {
     id: "plus",
@@ -66,6 +72,7 @@ const yearly: Plan[] = [
     note: "Billed $70 a year. Save $14.",
     benefit: "The same checked cloud summary, prepaid for twelve months.",
     facts: ["A paste of up to 8,000 words", "Kept on your account for 30 days", "The yearly charge uses the anniversary, not a monthly date"],
+    cta: "$5.83/mo, billed $70 a year",
     popular: true,
   },
   {
@@ -76,10 +83,11 @@ const yearly: Plan[] = [
     note: "Billed $120 a year. Save $24.",
     benefit: "A heavier yearly allowance of the same checked summary.",
     facts: ["A paste of up to 15,000 words", "Kept on your account for 90 days", "Canceling keeps the paid year running until its end date"],
+    cta: "$10/mo, billed $120 a year",
   },
 ];
 
-function PlanCards({ plans }: { plans: Plan[] }) {
+function PlanCards({ plans, period }: { plans: Plan[]; period: "monthly" | "yearly" }) {
   return (
     <>
       {plans.map((plan) => (
@@ -109,9 +117,7 @@ function PlanCards({ plans }: { plans: Plan[] }) {
               Summarize free
             </Link>
           ) : (
-            <p className="plan-soon" data-shipsite-plan-status="coming-soon">
-              Coming soon
-            </p>
+            <PlanBuy tier={plan.name} period={period} price={plan.cta} label="Coming soon" />
           )}
         </article>
       ))}
@@ -151,8 +157,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           <PricingToggle
             monthlyLabel="Monthly"
             yearlyLabel="Yearly, save 17%"
-            monthly={<PlanCards plans={monthly} />}
-            yearly={<PlanCards plans={yearly} />}
+            monthly={<PlanCards plans={monthly} period="monthly" />}
+            yearly={<PlanCards plans={yearly} period="yearly" />}
           />
         </section>
 

@@ -246,7 +246,7 @@ export function CloudSummary() {
     >
       <h2 id="cloud-summary-heading">Cloud summary</h2>
       <p className="cloud-lead">
-        Paid runs return one cleaner summary in seconds and take pastes past the free 1,200-word stop — Plus 8,000 words, Studio 15,000. The paste is sent only after the plan is checked.
+        Get Plus — $7/month: paid runs return one cleaner summary in seconds and take pastes past the free 1,200-word stop — Plus 8,000 words, Studio 15,000. The paste is sent only after the plan is checked.
       </p>
       <label className="paste-label" htmlFor="cloud-source">
         {sourceInput?.label ?? "Paste text"}
@@ -270,7 +270,7 @@ export function CloudSummary() {
         aria-describedby="cloud-word-count"
       />
       <p id="cloud-word-count" className={words > cap ? "word-count warn" : "word-count"}>
-        {words.toLocaleString("en-US")} words. Plus stops at 8,000. Studio stops at 15,000.
+        {words.toLocaleString("en-US")} words. Get Plus — $7/month: Plus stops at 8,000 words, Studio at 15,000.
       </p>
       <button type="button" className="btn-quiet" data-shipsite-example="" onClick={onExample}>
         Try the sample
@@ -359,7 +359,7 @@ export function CloudSummary() {
             </p>
             <p data-output="summary">{output}</p>
             <p className="demo-note">
-              Sign in with a paid plan to send a paste for a real cloud summary in seconds — past the free 1,200-word stop.{" "}
+              Get Plus — $7/month: sign in with a paid plan to send a paste for a real cloud summary in seconds, past the free 1,200-word stop.{" "}
               <a href="/pricing/">See plans</a>
             </p>
           </>

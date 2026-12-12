@@ -90,7 +90,7 @@ export const capabilityContracts: CapabilityContract[] = [
       {
         id: "plan-state",
         kind: "select",
-        label: "Paid plan remaining cloud generations",
+        label: "Get Plus — $7/month · paid plan remaining cloud generations",
         required: true,
         options: [
           { value: "ready", label: "Runs remaining" },
