@@ -50,6 +50,17 @@
       ]
     },
     {
+      "id": "free-ai-summarizer",
+      "title": "A free AI summarizer, no account needed",
+      "body": "",
+      "paragraphs": [
+        "This free AI summarizer costs nothing and asks for nothing. There is no count limit to watch and no sign-up form in the way: open the page, paste your English text, and copy the shorter version. You never give an email or a card to use it.",
+        "The free summary is extractive, and it runs entirely in your own browser. The sentence selection happens in JavaScript on your device, so the text you paste never leaves your computer — nothing is sent to a server, stored, or seen by anyone else.",
+        "It differs from the paid cloud summary in how the result is made. The paid plan is optional and adds one cleaner AI summary written in new sentences by a stronger cloud model; running that one takes a copy of your paste on the site's server. The free summary works with the sentences you already wrote.",
+        "A free extractive summary is enough when your aim is a shorter version of text you already trust: condensing your own draft, trimming an article before you read it closely, or pulling key sentences from a report. Whenever keeping the original wording is the point, the free summary does the job."
+      ]
+    },
+    {
       "id": "free-what",
       "title": "What free does: no sign-up, paste and get a summary",
       "body": "The summary on this page is free, and it is made on your own device. Paste English text, choose a length, and copy the shorter version. No account, no card, no email, and nothing counted per day.",
@@ -431,6 +442,14 @@
     }
   ],
   "faq": [
+    {
+      "question": "Is this AI summarizer really free?",
+      "answer": "Yes. The on-device extractive summary is free with no word count on how often you use it and no sign-up. The paid plan only adds the optional cloud summary."
+    },
+    {
+      "question": "Does my text get uploaded?",
+      "answer": "No — not for the free summary. The selection runs inside your browser, so your text never leaves your device. Only an optional paid cloud summary sends the paste to the server."
+    },
     {
       "question": "Is pasted text used to train a model?",
       "answer": "No. Pasted text is not used to train a model, and it is not republished. A paid run is used for that generation only."
