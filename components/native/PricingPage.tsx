@@ -87,7 +87,17 @@ const yearly: Plan[] = [
   },
 ];
 
-function PlanCards({ plans, period }: { plans: Plan[]; period: "monthly" | "yearly" }) {
+function PlanCards({
+  plans,
+  period,
+  sales,
+}: {
+  plans: Plan[];
+  period: "monthly" | "yearly";
+  /** true when site-config's publicSalesAllowed is on, passed down from
+   * PricingPage so the buy control goes straight to checkout when sales run. */
+  sales: boolean;
+}) {
   return (
     <>
       {plans.map((plan) => (
@@ -117,7 +127,7 @@ function PlanCards({ plans, period }: { plans: Plan[]; period: "monthly" | "year
               Summarize free
             </Link>
           ) : (
-            <PlanBuy tier={plan.name} period={period} price={plan.cta} label="Coming soon" />
+            <PlanBuy tier={plan.name} tierId={plan.id} period={period} price={plan.cta} label="Coming soon" sales={sales} />
           )}
         </article>
       ))}
@@ -128,6 +138,7 @@ function PlanCards({ plans, period }: { plans: Plan[]; period: "monthly" | "year
 export function PricingPage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const intro = sections.find((section) => section.id === "plans");
+  const sales = config.publicSalesAllowed === true;
   const plansMedia = pageMedia(config, "/pricing/", "plans");
   const comparison = sections.find((section) => section.table);
   const table = comparison?.table;
@@ -140,7 +151,13 @@ export function PricingPage({ content, config }: NativeRouteProps) {
         <h1>{content.h1}</h1>
         {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
 
-        <section id="plans" className="price-plans" aria-labelledby="plans-heading">
+        <section
+          id="plans"
+          className="price-plans"
+          aria-labelledby="plans-heading"
+          data-shipsite-paywall
+          data-shipsite-moment="page"
+        >
           <h2 id="plans-heading">{intro?.title ?? "What each plan does"}</h2>
           {intro?.body ? <p>{renderCopy(intro.body)}</p> : null}
           <MediaFigure media={plansMedia} variant="side" />
@@ -157,8 +174,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           <PricingToggle
             monthlyLabel="Monthly"
             yearlyLabel="Yearly, save 17%"
-            monthly={<PlanCards plans={monthly} period="monthly" />}
-            yearly={<PlanCards plans={yearly} period="yearly" />}
+            monthly={<PlanCards plans={monthly} period="monthly" sales={sales} />}
+            yearly={<PlanCards plans={yearly} period="yearly" sales={sales} />}
           />
         </section>
 
