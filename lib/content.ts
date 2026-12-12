@@ -64,6 +64,7 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  embedTool?: boolean;
   ctas?: PageCta[];
 };
 

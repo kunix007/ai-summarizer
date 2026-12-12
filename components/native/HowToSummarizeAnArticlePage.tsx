@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { SummarizerTool } from "./SummarizerTool";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
 
@@ -7,6 +9,7 @@ import type { NativeRouteProps } from "./registry";
 // header and footer, one reading column (.page.how-page), the page's own
 // sections and FAQ, then the CTA back to the tool.
 export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRouteProps) {
+  const ui = uiStringsFor(config.language);
   const cta = content.ctas?.[0];
   const updated = route.lastModified
     ? new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -33,6 +36,7 @@ export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRo
             <section key={section.id} id={section.id} className="how-block">
               <h2>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.embedTool ? <SummarizerTool ui={ui} /> : null}
               {section.steps?.length ? (
                 <ol className="how-steps">
                   {section.steps.map((step) => (
@@ -52,7 +56,7 @@ export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRo
           ))}
           {(content.faq ?? []).length ? (
             <section className="faq" aria-labelledby="how-to-summarize-an-article-faq">
-              <h2 id="how-to-summarize-an-article-faq">Questions</h2>
+              <h2 id="how-to-summarize-an-article-faq">Common questions</h2>
               {content.faq?.map((item) => (
                 <details key={item.question}>
                   <summary>{item.question}</summary>
@@ -63,9 +67,15 @@ export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRo
           ) : null}
           {cta ? (
             <p className="how-return">
-              <Link className="btn btn-primary" href={cta.href}>
-                {cta.label}
-              </Link>
+              {cta.href.startsWith("#") ? (
+                <a className="btn btn-primary" href={cta.href}>
+                  {cta.label}
+                </a>
+              ) : (
+                <Link className="btn btn-primary" href={cta.href}>
+                  {cta.label}
+                </Link>
+              )}
             </p>
           ) : null}
         </div>
