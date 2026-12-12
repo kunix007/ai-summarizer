@@ -90,13 +90,9 @@ const yearly: Plan[] = [
 function PlanCards({
   plans,
   period,
-  sales,
 }: {
   plans: Plan[];
   period: "monthly" | "yearly";
-  /** true when site-config's publicSalesAllowed is on, passed down from
-   * PricingPage so the buy control goes straight to checkout when sales run. */
-  sales: boolean;
 }) {
   return (
     <>
@@ -127,7 +123,7 @@ function PlanCards({
               Summarize free
             </Link>
           ) : (
-            <PlanBuy tier={plan.name} tierId={plan.id} period={period} price={plan.cta} label="Coming soon" sales={sales} />
+            <PlanBuy tier={plan.name} price={plan.cta} label="Coming soon" />
           )}
         </article>
       ))}
@@ -138,7 +134,6 @@ function PlanCards({
 export function PricingPage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const intro = sections.find((section) => section.id === "plans");
-  const sales = config.publicSalesAllowed === true;
   const plansMedia = pageMedia(config, "/pricing/", "plans");
   const comparison = sections.find((section) => section.table);
   const table = comparison?.table;
@@ -174,8 +169,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           <PricingToggle
             monthlyLabel="Monthly"
             yearlyLabel="Yearly, save 17%"
-            monthly={<PlanCards plans={monthly} period="monthly" sales={sales} />}
-            yearly={<PlanCards plans={yearly} period="yearly" sales={sales} />}
+            monthly={<PlanCards plans={monthly} period="monthly" />}
+            yearly={<PlanCards plans={yearly} period="yearly" />}
           />
         </section>
 
