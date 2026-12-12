@@ -48,6 +48,11 @@ export function HomePage({ content, config }: NativeRouteProps) {
               >
                 {section.title ? <h2>{section.title}</h2> : null}
                 {section.body ? <p>{renderCopy(section.body)}</p> : null}
+                {section.paragraphs?.length
+                  ? section.paragraphs.map((paragraph) => (
+                      <p key={paragraph.slice(0, 40)}>{renderCopy(paragraph)}</p>
+                    ))
+                  : null}
                 {media ? <MediaFigure media={media} variant="side" /> : null}
                 {section.items?.length ? (
                   <ul>
