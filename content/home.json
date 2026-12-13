@@ -32,14 +32,6 @@
           "body": "Paste English from an article, a paper, or meeting notes. A paste past the free stop still shortens only the opening part on your device."
         },
         {
-          "title": "Paragraph or key points",
-          "body": "A paragraph summary is one block you can paste into notes. Key points are separate lines you can scan."
-        },
-        {
-          "title": "Short, medium, or long",
-          "body": "Short keeps a few sentences. Medium keeps more of the argument. Long keeps the most sentences the extractive summary can still fit."
-        },
-        {
           "title": "Copy it",
           "body": "The short version is selectable. Copy it into the document you are already writing."
         },
@@ -47,7 +39,19 @@
           "title": "When the month is used",
           "body": "A paid plan that has used its cloud generations this month says so. It does not invent a second short version. The device path still runs."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each setting changes",
+        "columns": ["Setting", "Choices", "What it changes"],
+        "rows": [
+          {
+            "cells": ["Length", "Short, medium, or long", "A few sentences, more of the argument, or the most the extract can still fit"]
+          },
+          {
+            "cells": ["Shape", "Paragraph or key points", "One block you can paste into notes, or separate lines you can scan"]
+          }
+        ]
+      }
     },
     {
       "id": "free-ai-summarizer",
@@ -64,28 +68,27 @@
       "id": "free-what",
       "title": "What free does: no sign-up, paste and get a summary",
       "body": "The summary on this page is free, and it is made on your own device. Paste English text, choose a length, and copy the shorter version. No account, no card, no email, and nothing counted per day.",
-      "items": [
-        {
-          "title": "No sign-up",
-          "body": "The box works on a first visit. Sign-in appears only when you buy a plan or reopen a saved cloud summary."
-        },
-        {
-          "title": "Paste and get a summary",
-          "body": "One English passage goes into the box and a shorter version of the same sentences comes out. Nothing is uploaded, because the selection is made inside the browser."
-        },
-        {
-          "title": "Your length, your shape",
-          "body": "Short, medium or long, as a paragraph or as key points. Both settings sit beside the box and can be changed once you have seen the first result."
-        },
-        {
-          "title": "Copy it",
-          "body": "The result is selectable text taken from your own paste, so it goes straight into notes or a document."
-        },
-        {
-          "title": "Nothing to install",
-          "body": "No app, no extension, no account: the page takes pasted text, and the free result is on the same screen."
-        }
-      ]
+      "table": {
+        "caption": "The first visit, what it gives you",
+        "columns": ["What you get", "What it rests on"],
+        "rows": [
+          {
+            "cells": ["No sign-up", "The box works on a first visit. Sign-in appears only when you buy a plan or reopen a saved cloud summary."]
+          },
+          {
+            "cells": ["Paste and get a summary", "One English passage goes into the box and a shorter version of the same sentences comes out. Nothing is uploaded, because the selection is made inside the browser."]
+          },
+          {
+            "cells": ["Your length, your shape", "Short, medium or long, as a paragraph or as key points. Both settings sit beside the box and can be changed once you have seen the first result."]
+          },
+          {
+            "cells": ["Copy it", "The result is selectable text taken from your own paste, so it goes straight into notes or a document."]
+          },
+          {
+            "cells": ["Nothing to install", "No app, no extension, no account: the page takes pasted text, and the free result is on the same screen."]
+          }
+        ]
+      }
     },
     {
       "id": "free-boundary",
@@ -93,26 +96,32 @@
       "body": "The free path has no sign-in and no counter. What it has is a paste limit and one method: inside that limit the result is always the same shape, original sentences from your text at the length you chose.",
       "items": [
         {
-          "title": "Nothing is counted for free",
-          "body": "There is no daily cap, no credit balance and no trial clock. Every free summary runs on your device and the paste is never uploaded."
-        },
-        {
-          "title": "The free stop is 1,200 words a paste",
+          "title": "The stop is on one paste",
           "body": "A longer paste still shortens its opening part on your device, the real word count stays on screen, and the rest of that paste is not read for free."
-        },
-        {
-          "title": "Paid starts at the method and the size",
-          "body": "A paid plan adds one cleaner cloud summary of the same paste, written in new sentences instead of lifted ones, and sends that paste to the site's server once the plan is checked."
         },
         {
           "title": "What the paid plans carry",
           "body": "Plus carries 40 cloud summaries a month, a paste up to 8,000 words, and results kept 30 days. Studio carries 80 a month, 15,000 words, and results kept 90 days."
-        },
-        {
-          "title": "When a month runs out",
-          "body": "The page says the allowance is used rather than inventing a summary, and the free device path keeps shortening the opening of a paste."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The free path and the paid path, line by line",
+        "columns": ["Question", "Free path", "Paid path"],
+        "rows": [
+          {
+            "cells": ["Where the summary is made", "Inside your browser, on your device", "On the site's server, once the plan is checked"]
+          },
+          {
+            "cells": ["What the sentences are", "Yours, taken from the paste", "New sentences, written instead of lifted"]
+          },
+          {
+            "cells": ["What is saved", "Nothing, so copy the result before you leave", "The cloud result, kept where you can reopen it"]
+          },
+          {
+            "cells": ["What counts against you", "Nothing; the only stop is the length of one paste", "The month's cloud generations"]
+          }
+        ]
+      }
     },
     {
       "id": "free-steps",
@@ -208,8 +217,8 @@
       "body": "The free path has a hard stop on paste length, and the paid path has a larger one.",
       "items": [
         {
-          "title": "1,200 words a paste",
-          "body": "Free use stops at 1,200 words a paste. The opening 1,200 words are shortened on your device and the rest of the paste is not read."
+          "title": "A long document, in passes",
+          "body": "Copy out the section you actually need and summarize that; a passage you chose beats the opening slice of a long file. If the result is still too long, run it through the box again — a second pass shortens it further."
         },
         {
           "title": "English paste only",
@@ -236,7 +245,7 @@
         },
         {
           "title": "Plus monthly",
-          "body": "40 cloud generations a month. Each paste can run to 8,000 words, and the result stays 30 days."
+          "body": "40 cloud generations a month — more than one for every working day."
         },
         {
           "title": "Plus yearly",
@@ -244,7 +253,7 @@
         },
         {
           "title": "Studio monthly",
-          "body": "80 cloud generations a month. Each paste can run to 15,000 words, and the result stays 90 days."
+          "body": "80 cloud generations a month — twice the Plus count, sized for a month of heavy reading."
         },
         {
           "title": "Studio yearly",

@@ -40,6 +40,49 @@ export function HomePage({ content, config }: NativeRouteProps) {
                   : section.id === "limits"
                     ? limitsMedia
                     : null;
+            const listNode = section.items?.length ? (
+              <ul>
+                {section.items.map((item) => (
+                  <li key={item.title || item.body}>
+                    {item.title ? <strong>{renderCopy(item.title)}. </strong> : null}
+                    {item.body ? renderCopy(item.body) : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null;
+            const tableNode = section.table ? (
+              <div className="compare-wrap">
+                <table className="compare">
+                  {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {section.table.columns.map((column) => (
+                        <th key={column} scope="col">
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row) => (
+                      <tr key={row.recordKey ?? row.cells[0]}>
+                        {row.cells.map((cell, index) =>
+                          index === 0 ? (
+                            <th key={cell} scope="row">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={`${row.cells[0]}-${index}`} data-label={section.table?.columns[index]}>
+                              {cell}
+                            </td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null;
             return (
               <section
                 key={section.id}
@@ -54,16 +97,17 @@ export function HomePage({ content, config }: NativeRouteProps) {
                     ))
                   : null}
                 {media ? <MediaFigure media={media} variant="side" /> : null}
-                {section.items?.length ? (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title || item.body}>
-                        {item.title ? <strong>{renderCopy(item.title)}. </strong> : null}
-                        {item.body ? renderCopy(item.body) : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                {listNode && tableNode && section.id === "tool" ? (
+                  <div className="tool-split">
+                    {listNode}
+                    {tableNode}
+                  </div>
+                ) : (
+                  <>
+                    {listNode}
+                    {tableNode}
+                  </>
+                )}
                 {section.steps?.length ? (
                   <ol className="how-steps">
                     {section.steps.map((step) => (
@@ -73,39 +117,6 @@ export function HomePage({ content, config }: NativeRouteProps) {
                       </li>
                     ))}
                   </ol>
-                ) : null}
-                {section.table ? (
-                  <div className="compare-wrap">
-                    <table className="compare">
-                      {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-                      <thead>
-                        <tr>
-                          {section.table.columns.map((column) => (
-                            <th key={column} scope="col">
-                              {column}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {section.table.rows.map((row) => (
-                          <tr key={row.recordKey ?? row.cells[0]}>
-                            {row.cells.map((cell, index) =>
-                              index === 0 ? (
-                                <th key={cell} scope="row">
-                                  {cell}
-                                </th>
-                              ) : (
-                                <td key={`${row.cells[0]}-${index}`} data-label={section.table?.columns[index]}>
-                                  {cell}
-                                </td>
-                              ),
-                            )}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
                 ) : null}
               </section>
             );
