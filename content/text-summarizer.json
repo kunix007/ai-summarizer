@@ -12,99 +12,107 @@
   ],
   "sections": [
     {
-      "id": "what-it-is",
-      "title": "What this tool is",
-      "body": "This is a text summarizer running the same engine as the home AI summarizer, set up here for plain pasted text. It is built for students, writers and professionals who need to skim a long document instead of reading every line. It is free today, and its limits are on the page, not in small print.",
+      "id": "two-ways",
+      "title": "Two ways to summarize a text",
+      "body": "This text summary generator gives you two output modes, and both are part of the same free run: a connected paragraph, or a bulleted list of key points from text. Pick the one that matches what you do with the summary next.",
       "items": [
         {
-          "title": "The paste cap",
-          "body": "The free tier accepts a paste of up to 1,200 words. Longer texts need trimming before they fit."
+          "title": "Paragraph mode",
+          "body": "Paragraph mode shortens text into a few connected sentences that read as one block. Choose it when the summary is headed somewhere else — an email, a note, a section of a report — where a list would read as chopped-up fragments."
         },
         {
-          "title": "The language",
-          "body": "It is built for English text. Other languages can return a weak selection and are not claimed here."
+          "title": "Key points mode",
+          "body": "Points mode pulls the key points from text into a bulleted list, one line per idea. Choose it when you need to scan rather than read: meeting notes, a project brief, a stack of abstracts. Each line is a sentence lifted from your paste, so every point can be traced back to it."
         },
         {
-          "title": "What a summary is not",
-          "body": "A summary is not a substitute for the original. Quote the source you pasted when a sentence has to be exact."
+          "title": "Length, in either mode",
+          "body": "Short, medium and long set how much of the paste survives, and they behave the same in both modes. Short keeps roughly a fifth of the text; long keeps closer to half. Switch length and run again if the first result misses a point you were after — trying again costs nothing."
+        }
+      ]
+    },
+    {
+      "id": "keeps-drops",
+      "title": "What a good text summary keeps — and drops",
+      "body": "When you summarize text online, the quality lives in the selection rules. These are this tool's, stated plainly so you can tell whether the result fits your job.",
+      "items": [
+        {
+          "title": "What stays",
+          "body": "The sentences that carry the main ideas: topic statements, findings, and the names, numbers and dates the surrounding text is built on. In a raw paste of meeting minutes, that is the decisions and owners; in a report excerpt, the figures and their claim."
+        },
+        {
+          "title": "What goes",
+          "body": "Filler phrases, transitions, repetition and worked examples that pad raw text without adding a new idea. In a dense paste this is most of what disappears — which is how 1,200 words shorten to something you can read in a minute."
+        },
+        {
+          "title": "One honest caveat",
+          "body": "The result is extractive: it keeps sentences from your original text rather than writing new ones. That is what keeps it free and on your device, but a point that lived only in a dropped sentence can be missed, so read the result against the paste before you rely on it, and quote the original when a sentence has to be exact."
         }
       ]
     },
     {
       "id": "how-to-use",
       "title": "How to use it",
-      "body": "Three steps, no account in any of them.",
+      "body": "The tool takes pasted text and nothing else — no file upload, no sign-up in any of the three steps.",
       "items": [
         {
           "title": "Paste the text",
-          "body": "Drop your English text into the box on this page. The word count sits beside the input so you can see the cap."
+          "body": "Copy your English text from anywhere — a PDF, an email thread, a web page, your own draft — and drop it into the box. The word count sits beside the input, and a free run takes up to 1,200 words."
         },
         {
-          "title": "Pick the length",
-          "body": "Choose short, medium or long, and whether you want the result as a paragraph or as bullet points."
+          "title": "Pick a mode and a length",
+          "body": "Paragraph or key points; short, medium or long. The defaults are sensible for a first pass, and you can change either one between runs."
         },
         {
           "title": "Copy the summary",
-          "body": "The summary appears in the result box. Copy it, or go back and pick a different length and try again."
+          "body": "The result lands in its own box with a copy button beside it. If it misses what you wanted, adjust the length and run it again — the result replaces the old one, and nothing is counted or used up by trying."
         }
       ]
     },
     {
-      "id": "keeps-drops",
-      "title": "What a good summary keeps and drops",
-      "body": "A summary is a selection, and the selection has rules. Knowing them tells you whether the result fits your job.",
+      "id": "text-or-article",
+      "title": "Text summarizer or article summarizer: which for your file",
+      "body": "This page and the article page run the same engine, so the choice is about what you have in hand, not about quality.",
       "items": [
         {
-          "title": "What stays",
-          "body": "The main ideas, the key facts, and the names and numbers that carry them stay in the result."
+          "title": "Use this page when",
+          "body": "your material is raw text you copy and paste: lecture notes, an email exchange, a chat log, a few paragraphs copied out of a longer document, or a description you wrote yourself. Short and mid-length pastes are its home ground."
         },
         {
-          "title": "What goes",
-          "body": "Filler, repetition and supporting examples go. They pad the text without adding a point."
+          "title": "Use the article summarizer when",
+          "body": "you have a long article, essay or paper as a whole file, where headings and the structure of the piece need to be handled as such. That page is preset for documents that run past what a single paste box is meant to hold."
         },
         {
-          "title": "One honest caveat",
-          "body": "This is an extractive summary: it keeps sentences from your original text rather than writing new ones. A point that lived in a dropped sentence can be missed, so check the paste before you rely on the result."
-        }
-      ]
-    },
-    {
-      "id": "short-vs-long",
-      "title": "Short or long: let the text's purpose decide",
-      "body": "Neither length is better in general; the right one depends on what you need from the text.",
-      "items": [
-        {
-          "title": "When short wins",
-          "body": "Skimming a report or meeting notes: you want the gist and can live without the detail. A short summary gets you there fastest."
-        },
-        {
-          "title": "When long wins",
-          "body": "Checking an article's argument: you need its steps in order, and a short summary can drop a step you were looking for. A longer summary keeps more of the line of reasoning."
+          "title": "The overlap",
+          "body": "A section copied out of a long report summarizes perfectly well here — copying out the part you actually need is often the better move, because the summary then covers what you care about. The whole 5,000-word document belongs on the article page."
         }
       ]
     },
     {
       "id": "summarize-yours",
       "title": "Summarize your text now",
-      "body": "The tool is on this page, preset and waiting. Scroll up, paste your English text, pick a length, and copy the summary. If you regularly hit the paste cap, paid plans on the [pricing page](/pricing/) handle longer input — but for today's text, the free result is the one you need. One limit to know before you paste: the engine scores whole sentences, so a box of scattered bullet fragments summarizes worse than running prose — paste complete paragraphs, not isolated lines. New to summarizing by hand? The guide [how to summarize an article](/how-to-summarize-an-article/) walks through the reader's steps first."
+      "body": "The tool is at the top of this page, preset and waiting. Scroll up, paste your English text, pick a mode and a length, and copy the summary. One limit to know before you paste: the engine scores whole sentences, so a box of scattered bullet fragments summarizes worse than running prose — paste complete paragraphs, not isolated lines. New to summarizing by hand? The guide [how to summarize an article](/how-to-summarize-an-article/) walks through the reader's steps first."
     }
   ],
   "faq": [
     {
-      "answer": "Yes. This text summarizer is free to use with no sign-up: paste English text up to 1,200 words, pick a length, and copy the result. Nothing is charged and no account is created.",
-      "question": "Is this text summarizer free to use?"
+      "question": "Is this text summarizer free to use?",
+      "answer": "Yes. This text summarizer is free to use with no sign-up: paste English text up to 1,200 words, pick a mode and a length, and copy the result. Nothing is charged and no account is created."
     },
     {
-      "answer": "Yes. The free extract runs entirely in your browser — your pasted text never leaves your device unless you move to a paid plan.",
-      "question": "Does my text get sent to a server?"
+      "question": "Does my text get sent to a server?",
+      "answer": "No. The summary runs entirely in your browser — the pasted text never leaves your device."
     },
     {
-      "answer": "It is built and tuned for English. Other languages may return a weak sentence selection, and we do not claim support for them.",
-      "question": "What languages does it support?"
+      "question": "What languages does it support?",
+      "answer": "It is built and tuned for English. Other languages may return a weak sentence selection, and we do not claim support for them."
     },
     {
-      "answer": "The free tier accepts a paste of up to 1,200 words per run. Longer documents need trimming, or a paid plan with a larger allowance.",
-      "question": "How long can the text be?"
+      "question": "How long can the text be?",
+      "answer": "A free run accepts up to 1,200 words per paste. For longer text, copy out the section you actually need — a summary of the part that matters is usually more useful anyway."
+    },
+    {
+      "question": "Can I use it to shorten text for a post or a blurb?",
+      "answer": "Yes. To shorten text for social media or an intro paragraph, paste it, choose the short paragraph mode, and copy the result. If it is still too long, run the summary through again — a second pass shortens text further."
     }
   ]
 }
