@@ -104,23 +104,23 @@
       "items": [
         {
           "title": "What the meter counts",
-          "body": "A paste-length cap limits one job; a monthly allowance limits how many jobs; a credit bucket limits both and shares the bucket with other tools."
+          "body": "A paste-length cap limits one job; a monthly allowance limits how many jobs; a credit bucket limits both."
         },
         {
           "title": "What happens past the cap",
-          "body": "Ask whether the tool stops or still returns something. Here the free path keeps running past the free limit and names what it shortened."
+          "body": "Ask whether the tool stops or returns something; ours keeps running and names what it shortened."
         },
         {
           "title": "Where results live",
-          "body": "A kept history has a retention length. Ours keeps paid cloud summaries 30 days on Plus and 90 on Studio, and keeps nothing from the free path."
+          "body": "A kept history has a retention length; ours keeps paid summaries 30 days on Plus, 90 on Studio, nothing from the free path."
         },
         {
           "title": "The yearly math",
-          "body": "A yearly figure is a discount, not a different plan: $70 a year works out to $5.83 a month against $7 month to month. Check the billed-once-a-year total before you click."
+          "body": "A yearly figure is a discount: $70 a year is $5.83 a month against $7 month to month."
         },
         {
           "title": "Cancel and refunds",
-          "body": "Both plans can be cancelled anytime, and approved refunds go back by the original payment method — the [refunds page](/refunds/) has the rules."
+          "body": "Both plans cancel anytime; approved refunds go back by the original payment method — the [refunds page](/refunds/) has the rules."
         }
       ]
     },

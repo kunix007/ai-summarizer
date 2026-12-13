@@ -155,7 +155,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 
 .hero-block { padding: 12px 0 8px; }
 .hero-block .lead {
-  max-width: 62ch;
+  max-width: var(--measure-reading);
   margin: 0;
   font-family: var(--font);
   font-weight: 400;
@@ -667,11 +667,16 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .account-board { background: var(--surface); border-radius: 8px; padding: 20px; margin: 16px 0 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
 .account-state { margin: 0; max-width: 62ch; }
 .account-start { width: auto; min-width: 200px; }
-.account-block, .how-block, .vs-block { margin: 28px auto 0; max-width: 72ch; }
+/* One reading measure across the page: 72ch of 17px text is about 720px;
+   pinning it (instead of ch, which scales with font-size) keeps every text
+   block's right edge on the same line, on every runner. */
+:root { --measure-reading: 720px; }
+.account-block, .how-block, .vs-block { margin: 28px auto 0; max-width: var(--measure-reading); }
+.cloud-tool > h2, .cloud-lead, .cloud-note, .word-count, .example-credit, .count { max-width: var(--measure-reading); }
 
 /* Long-item lists breathe (0.4em+ between points); the tool section sets its
    settings table beside its short item list instead of an empty half column. */
-.how-block ul > li + li { margin-top: 0.55em; }
+main ul > li + li { margin-top: 0.55em; }
 .tool-split { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 12px; }
 .tool-split > ul { margin: 0; }
 @media (max-width: 800px) {
@@ -686,17 +691,17 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
    (border 2px + padding 22px). The pull is capped by the page's own side
    padding so the box never leaves the viewport on a narrow screen. */
 .how-return .btn, .home-close .btn { margin-left: calc(-1 * min(24px, clamp(16px, 4vw, 32px))); }
-.home-close { margin-top: 36px; max-width: 72ch; }
-.page-updated { color: var(--text); font-size: 0.9rem; margin: -4px 0 0; max-width: 72ch; }
+.home-close { margin-top: 36px; max-width: var(--measure-reading); }
+.page-updated { color: var(--text); font-size: 0.9rem; margin: -4px 0 0; max-width: var(--measure-reading); }
 .page-close { margin: 12px 0 4px; max-width: 62ch; font-size: 15px; line-height: 1.5; }
 .page-close a { color: var(--accent); font-weight: 700; }
 .legal-grid { display: grid; gap: 8px 32px; }
-.legal-page section, .refunds-page section { max-width: 72ch; margin-top: 20px; }
+.legal-page section, .refunds-page section { max-width: var(--measure-reading); margin-top: 20px; }
 .terms-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 20px; max-width: 56ch; }
 .terms-n { color: var(--yellow); font-variant-numeric: tabular-nums; }
 .refund-ask { margin: 16px 0 8px; padding: 0; display: flex; }
 .refund-ask .btn { width: auto; min-width: 200px; margin-left: calc(-1 * min(24px, clamp(16px, 4vw, 32px))); }
-.faq { max-width: 72ch; margin-top: 36px; }
+.faq { max-width: var(--measure-reading); margin-top: 36px; }
 .faq details { padding: 14px 0; }
 .faq summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .prose-page { padding: 28px 0 64px; }
@@ -831,7 +836,7 @@ table.compare,
 }
 .price-return { margin: 28px 0 0; }
 .plan-copy { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.plan-copy li { margin: 0; font-size: 16px; line-height: 1.5; max-width: 72ch; }
+.plan-copy li { margin: 0; font-size: 16px; line-height: 1.5; max-width: var(--measure-reading); }
 .plan-card .price { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 8px 0; color: var(--ink); }
 .plan-card .price span { font-size: 16px; font-weight: 500; }
 .plan-card.featured { background: #243044; outline: 3px solid #e6b325; }

@@ -27,7 +27,7 @@ const monthly: Plan[] = [
     period: "/mo",
     note: "No card.",
     benefit: "A short version from your own sentences, on this device.",
-    facts: ["Up to 1,200 words", "No sign-in and no count", "The extract is not saved"],
+    facts: ["Runs on this device", "No sign-in and no count", "The extract is not saved"],
     cta: "",
   },
   {
@@ -61,7 +61,7 @@ const yearly: Plan[] = [
     period: "/mo",
     note: "Still free.",
     benefit: "The same on-device extract, with nothing billed for the year.",
-    facts: ["First 1,200 words of the paste", "No account and no monthly count", "Nothing from the free extract is stored"],
+    facts: ["The free extract, all year", "No account and no monthly count", "Nothing from the free extract is stored"],
     cta: "",
   },
   {
