@@ -91,24 +91,20 @@
   ],
   "faq": [
     {
-      "question": "Is it free?",
-      "answer": "Yes. The text summarizer on this page is free to use and needs no account."
+      "answer": "Yes. This text summarizer is free to use with no sign-up: paste English text up to 1,200 words, pick a length, and copy the result. Nothing is charged and no account is created.",
+      "question": "Is this text summarizer free to use?"
     },
     {
-      "question": "What is the word limit?",
-      "answer": "1,200 words per paste on the free tier."
+      "answer": "Yes. The free extract runs entirely in your browser — your pasted text never leaves your device unless you move to a paid plan.",
+      "question": "Does my text get sent to a server?"
     },
     {
-      "question": "Is my text stored?",
-      "answer": "No. The summary runs in your browser and your text is not uploaded."
+      "answer": "It is built and tuned for English. Other languages may return a weak sentence selection, and we do not claim support for them.",
+      "question": "What languages does it support?"
     },
     {
-      "question": "Does it work on essays and articles?",
-      "answer": "Yes. Any English prose — essays, articles, reports, meeting notes — can be pasted and summarized."
-    },
-    {
-      "question": "Which languages does it support?",
-      "answer": "English. It is built for English text and does not claim to handle other languages."
+      "answer": "The free tier accepts a paste of up to 1,200 words per run. Longer documents need trimming, or a paid plan with a larger allowance.",
+      "question": "How long can the text be?"
     }
   ]
 }

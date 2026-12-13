@@ -305,7 +305,7 @@
       "description": "A free text summarizer that runs on the same engine as our AI summarizer. Paste English text, pick a summary length, and copy the result. No account needed.",
       "index": true,
       "navLabel": "Text summarizer",
-      "lastModified": "2026-12-07",
+      "lastModified": "2026-12-13",
       "canonical": "/text-summarizer/"
     },
     {
