@@ -56,6 +56,11 @@
       ]
     },
     {
+      "id": "summarize-for-me",
+      "title": "Summarize an article for me",
+      "body": "Yes — that is what this page is for. Paste any article into the box at the top, pick a length, and press Summarize: the tool reads the pasted text and hands back a shorter version in one click, free and with no account. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
+    },
+    {
       "id": "keeps-and-drops",
       "title": "What a good article summary keeps — and drops",
       "body": "A summary of a long read is a judgment about what carries the argument. This tool makes that judgment by ranking sentences; here is what tends to survive and what tends to go.",
@@ -81,6 +86,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "Can you summarize an article for me?",
+      "answer": "Yes. Copy the article's text, paste it into the box at the top of this page, choose a length, and press Summarize — you get a shorter version in seconds, with no sign-up. It works on any pasted article in English up to 1,200 words; the tool does not fetch links or PDFs, so paste the text itself."
+    },
     {
       "question": "How is this different from the text summarizer page and the home tool?",
       "answer": "It is the same engine, not a different method. The [text summarizer](/text-summarizer/) and the home page are the general entry point for any paste; this page is the same tool framed and preset for full articles, essays and papers."
