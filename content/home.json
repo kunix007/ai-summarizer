@@ -164,7 +164,7 @@
     {
       "id": "what-it-does",
       "title": "What this page is for",
-      "body": "The free path is an extractive summary: it keeps original sentences and drops the rest. It does not write new sentences.",
+      "body": "The free path is an extractive summary: it keeps original sentences and drops the rest. It does not write new sentences. That is also what makes this AI summarizer safe to quote from: every line of the result is a sentence from your own text, so nothing in it has to be taken on faith.",
       "items": [
         {
           "title": "Articles and papers",
@@ -390,14 +390,14 @@
         },
         {
           "title": "How the sentences are chosen",
-          "body": "The method page explains [how this summary is made](/how-summaries-are-made/), including why a point can drop out."
+          "body": "The method page explains [how this summary is made](/how-summaries-are-made/): the scoring the AI summarizer runs on each sentence, and why a point can drop out."
         }
       ]
     },
     {
       "id": "not-this",
       "title": "Jobs this page refuses",
-      "body": "Several nearby tools do a different job. This page stays on one paste and one short version.",
+      "body": "Several nearby tools do a different job. This page stays on one paste and one short version, because an AI summarizer asked to check, rewrite and record at once would do none of them well.",
       "items": [
         {
           "title": "Not a checker",
