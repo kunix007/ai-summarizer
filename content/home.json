@@ -125,7 +125,7 @@
         },
         {
           "title": "Choose a length and a shape",
-          "body": "Short, medium or long, as a paragraph or as key points. Pick short for the claim, and move to medium when the short version drops a reason you still want."
+          "body": "Pick short for the claim, and move to medium when the short version drops a reason you still want."
         },
         {
           "title": "Copy the short version",
@@ -186,7 +186,7 @@
         },
         {
           "title": "Pick a length",
-          "body": "Start with short if you only need the claim. Move to medium when the short version skips a reason you still want."
+          "body": "The length changes how many sentences stay — it does not change how the summary is made."
         },
         {
           "title": "Pick the shape",
@@ -430,7 +430,7 @@
     {
       "id": "close",
       "title": "Back to the tool: try one free summary",
-      "body": "Paste English text into the box above and copy the shorter version. No sign-up, nothing saved on the free path, and the result is ready as soon as you press Summarize.",
+      "body": "The box above is at the top of this page: no sign-up, nothing saved on the free path, and the result is ready as soon as you press Summarize.",
       "ctas": [
         {
           "label": "Summarize pasted text",
