@@ -2,6 +2,7 @@ import { FREE_LIMITS, limitsFor, normalizeTier, periodActive, planLimitsPayload 
 import { readSession, upsertSession } from "./auth.mjs";
 import { wantsHtml } from "./http.mjs";
 import { json, readJson, safePath } from "./http.mjs";
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
 const PRICES = {
   plus: { month: 700, year: 7000, label: "Plus" },
@@ -103,14 +104,39 @@ export async function handleCheckout(request, env) {
   }, 503);
 }
 
+function waffoClient(env) {
+  const test = env.SHIPSITE_ENVIRONMENT !== "production";
+  const merchantId = String((test ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID) || "").trim();
+  const privateKey = String((test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY) || "").trim().replace(/\\n/g, "\n");
+  const storeId = String(env.WAFFO_STORE_ID || "").trim();
+  if (!merchantId || !privateKey || !storeId) return null;
+  return new WaffoPancake({
+    merchantId,
+    privateKey,
+    environment: test ? "test" : "production",
+  });
+}
+
 export async function handlePortal(request, env) {
   const session = await readSession(request, env);
   if (!session) {
     if (wantsHtml(request)) {
-      const next = safePath(new URL(request.url).searchParams.get("next") || "/account/");
+      const next = safePath(new URL(request.url).searchParams.get("next") || "/pricing/");
       return Response.redirect(new URL(`/api/auth/google/start?next=${encodeURIComponent(next)}`, request.url), 302);
     }
     return json({ error: "sign_in_required", detail: "Sign in to manage your plan." }, 401);
+  }
+  const client = waffoClient(env);
+  if (client) {
+    try {
+      const link = await client.auth.createCustomerPortalLink({
+        storeId: String(env.WAFFO_STORE_ID).trim(),
+        buyerIdentity: session.id,
+      });
+      if (link?.portalUrl) return Response.redirect(link.portalUrl, 302);
+    } catch (err) {
+      console.error("billing portal link failed:", err && err.message ? err.message : err);
+    }
   }
   if (wantsHtml(request)) {
     return Response.redirect(new URL("/account/?portal=payment_not_connected", request.url), 302);
@@ -120,26 +146,58 @@ export async function handlePortal(request, env) {
 
 export async function handleWebhook(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const body = await readJson(request);
-  if (!body) return json({ error: "invalid_json" }, 400);
-  const eventId = typeof body.id === "string" ? body.id : "";
-  const tier = normalizeTier(body.plan || body.metadata?.shipsite_tier_id || "");
-  const userId = typeof body.user_id === "string" ? body.user_id : "";
-  if (!eventId || !tier || !userId || !env.DB) return json({ ok: true, ignored: true });
+  // The event is only acted on after its signature verifies against Waffo's own
+  // webhook public key for this environment (Test on the preview, Production in
+  // production). PAYMENT_WEBHOOK_PUBLIC_KEY, when the owner saved one, overrides
+  // the key for both. A bad or missing signature answers 400 and grants nothing.
+  const raw = await request.text();
+  const signature = request.headers.get("x-waffo-signature");
+  const options = String(env.PAYMENT_WEBHOOK_PUBLIC_KEY || "").trim()
+    ? { publicKey: env.PAYMENT_WEBHOOK_PUBLIC_KEY.trim() }
+    : { environment: env.SHIPSITE_ENVIRONMENT === "production" ? "prod" : "test" };
+  let event;
+  try {
+    event = verifyWebhook(raw, signature, options);
+  } catch {
+    return json({ error: "invalid_signature", detail: "Webhook signature did not verify." }, 400);
+  }
+  const eventType = String(event?.eventType || "");
+  const data = event?.data ?? {};
+  const metadata = data.orderMetadata ?? data.metadata ?? data.subscription?.metadata ?? {};
+  const eventId = typeof event?.eventId === "string" ? event.eventId : typeof event?.id === "string" ? event.id : "";
+  const tier = normalizeTier(metadata.shipsite_tier_id || metadata.tier || "");
+  const userId =
+    (typeof metadata.user_id === "string" && metadata.user_id) ||
+    (typeof data.orderMerchantExternalId === "string" && data.orderMerchantExternalId) ||
+    "";
+  const refund = eventType === "refund.succeeded";
+  const purchase = [
+    "order.completed",
+    "subscription.activated",
+    "subscription.payment_succeeded",
+    "subscription.renewed",
+    "subscription.recovered",
+    "subscription.uncanceled",
+  ].includes(eventType);
+  const canceled = eventType === "subscription.canceled";
+  if ((!purchase && !refund && !canceled) || !eventId || !tier || !userId || !env.DB) {
+    return json({ ok: true, ignored: true });
+  }
   const seen = await env.DB.prepare("SELECT id FROM shipsite_events WHERE name = ? AND props = ?")
     .bind("webhook", eventId)
     .first();
   if (seen) return json({ ok: true, duplicate: true });
   const now = new Date();
-  const periodEnd = new Date(now.getTime() + (body.period === "year" ? 365 : 30) * 86400000);
+  const periodDays = (metadata.period === "year" || tier.endsWith("-annual") ? 365 : 30);
+  const periodEnd = new Date(now.getTime() + periodDays * 86400000);
   await upsertSession(env, {
     id: userId,
-    email: typeof body.email === "string" ? body.email : "",
+    email: typeof data.buyerEmail === "string" ? data.buyerEmail : "",
     plan: tier,
-    status: body.type === "refund" ? "refunded" : "active",
+    status: refund ? "refunded" : canceled ? "canceled" : "active",
     period_start: now.toISOString(),
     period_end: periodEnd.toISOString(),
-    provider_customer: typeof body.customer === "string" ? body.customer : "",
+    provider_customer: typeof data.customerId === "string" ? data.customerId : "",
   });
   await env.DB
     .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, NULL, ?, ?, NULL)")

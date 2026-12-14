@@ -12,6 +12,16 @@
   ],
   "sections": [
     {
+      "id": "what-it-is",
+      "title": "What this text summarizer is",
+      "body": "A free text summarizer for pasted English text. Paste up to 1,200 words, choose a paragraph or a key-points summary in short, medium or long, and copy the result. The summarizing runs on your device, the paste is not uploaded, and no account is needed."
+    },
+    {
+      "id": "short-vs-long",
+      "title": "Short text vs long text",
+      "body": "Short pastes — an email, a lecture note, a few paragraphs — summarize here in one run: the engine scores whole sentences and keeps the ones that carry the main ideas. Long documents belong on the article summarizer, which takes the whole file and its headings as such. For a long report, copying out the section you actually need and summarizing it here is often the better move, because the summary then covers what you care about."
+    },
+    {
       "id": "two-ways",
       "title": "Two ways to summarize a text",
       "body": "This text summary generator gives you two output modes, and both are part of the same free run: a connected paragraph, or a bulleted list of key points from text. Pick the one that matches what you do with the summary next.",

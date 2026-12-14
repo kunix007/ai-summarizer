@@ -835,6 +835,7 @@ table.compare,
   color: #1c2433;
 }
 .price-return { margin: 28px 0 0; }
+.plan-manage { margin: 20px 0 0; max-width: var(--measure-reading); }
 .plan-copy { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .plan-copy li { margin: 0; font-size: 16px; line-height: 1.5; max-width: var(--measure-reading); }
 .plan-card .price { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 8px 0; color: var(--ink); }

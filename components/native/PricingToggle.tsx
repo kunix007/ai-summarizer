@@ -31,8 +31,12 @@ export function PricingToggle({ monthlyLabel, yearlyLabel, monthly, yearly }: Pr
           {yearlyLabel}
         </button>
       </div>
-      <div className="plan-row" data-billing={yearlyOn ? "yearly" : "monthly"}>
-        {yearlyOn ? yearly : monthly}
+      {/* Both billing sets stay in the page's HTML; the toggle only shows one. */}
+      <div className="plan-row" data-billing="monthly" hidden={yearlyOn}>
+        {monthly}
+      </div>
+      <div className="plan-row" data-billing="yearly" hidden={!yearlyOn}>
+        {yearly}
       </div>
     </div>
   );
