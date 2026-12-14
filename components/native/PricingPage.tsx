@@ -4,6 +4,7 @@ import type { NativeRouteProps } from "./registry";
 import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
 import { OfferProof } from "./OfferProof";
+import { MediaFigure, pageMedia } from "./PageMedia";
 type Plan = {
   id: string;
   /** The tier id checkout charges with (contract pricing.md). */
