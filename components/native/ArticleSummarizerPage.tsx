@@ -1,14 +1,13 @@
+import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { uiStringsFor } from "../../lib/ui-strings";
-import { SummarizerTool } from "./SummarizerTool";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
 
-// Same family as TextSummarizerPage / HowSummariesAreMadePage: the site's
-// existing SummarizerTool (the browser-side extractive engine) as this
-// content page's working tool, then the page's own sections and FAQ.
+// Same family as TextSummarizerPage: the site's header and footer, one
+// reading column (.page.how-page), the page's own sections and FAQ — the
+// working tool itself lives on /text-summarizer/ (#summarizer), so this
+// page teaches the task and hands the reader there.
 export function ArticleSummarizerPage({ route, content, config }: NativeRouteProps) {
-  const ui = uiStringsFor(config.language);
   const cta = content.ctas?.[0];
   const updated = route.lastModified
     ? new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -31,7 +30,6 @@ export function ArticleSummarizerPage({ route, content, config }: NativeRoutePro
             </p>
           ) : null}
           {content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
-          <SummarizerTool ui={ui} />
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id} className="how-block">
               <h2>{section.title}</h2>
@@ -61,10 +59,14 @@ export function ArticleSummarizerPage({ route, content, config }: NativeRoutePro
               </a>
             </p>
           ) : null}
-          <p className="how-return">
-            Related: <a href="/text-summarizer/">Text summarizer</a> — the same engine, for any paste;{" "}
-            <a href="/how-to-summarize-an-article/">how to summarize an article</a> — the reader's steps, one at a time.
-          </p>
+          <section className="how-block">
+            <p>The tool itself lives one click away, open to any article you paste.</p>
+            <p className="how-return">
+              <Link className="btn btn-primary" href="/text-summarizer/">
+                Summarize your article
+              </Link>
+            </p>
+          </section>
         </div>
       </main>
       <SiteFooter config={config} />

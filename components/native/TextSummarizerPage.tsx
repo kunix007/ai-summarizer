@@ -52,16 +52,15 @@ export function TextSummarizerPage({ route, content, config }: NativeRouteProps)
             </section>
           ) : null}
           {cta ? (
-            <p className="how-return">
-              <a className="btn btn-primary" href="#summarizer">
-                {cta.label}
-              </a>
-            </p>
+            <section className="how-block">
+              <p>One paste, one click, and the summary is yours to copy.</p>
+              <p className="how-return">
+                <a className="btn btn-primary" href="#summarizer">
+                  {cta.label}
+                </a>
+              </p>
+            </section>
           ) : null}
-          <p className="how-return">
-            Related: <a href="/article-summarizer/">Article summarizer</a> — the same engine, preset for long articles, essays and papers;{" "}
-            <a href="/how-to-summarize-an-article/">how to summarize an article</a> — the steps, in your own words.
-          </p>
         </div>
       </main>
       <SiteFooter config={config} />
