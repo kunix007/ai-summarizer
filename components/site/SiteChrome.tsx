@@ -45,6 +45,13 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
+        <a
+          className="btn signin-btn"
+          href={`/api/auth/google/start?next=${encodeURIComponent(here)}`}
+          data-shipsite-google-login
+        >
+          Sign in with Google
+        </a>
         <details className="phone-menu" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
           <summary aria-label="Open menu">Menu</summary>
           <nav aria-label="Pages">

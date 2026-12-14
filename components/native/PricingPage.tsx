@@ -4,11 +4,10 @@ import type { NativeRouteProps } from "./registry";
 import { renderCopy } from "./render-copy";
 import { PricingToggle } from "./PricingToggle";
 import { OfferProof } from "./OfferProof";
-import { MediaFigure, pageMedia } from "./PageMedia";
-import { PlanBuy } from "./PlanBuy";
-
 type Plan = {
   id: string;
+  /** The tier id checkout charges with (contract pricing.md). */
+  tier?: string;
   name: string;
   price: string;
   period: string;
@@ -32,6 +31,7 @@ const monthly: Plan[] = [
   },
   {
     id: "plus",
+    tier: "plus",
     name: "Plus",
     price: "$7",
     period: "/mo",
@@ -43,6 +43,7 @@ const monthly: Plan[] = [
   },
   {
     id: "studio",
+    tier: "studio",
     name: "Studio",
     price: "$12",
     period: "/mo",
@@ -66,6 +67,7 @@ const yearly: Plan[] = [
   },
   {
     id: "plus",
+    tier: "plus-annual",
     name: "Plus",
     price: "$5.83",
     period: "/mo",
@@ -77,6 +79,7 @@ const yearly: Plan[] = [
   },
   {
     id: "studio",
+    tier: "studio-annual",
     name: "Studio",
     price: "$10",
     period: "/mo",
@@ -123,7 +126,14 @@ function PlanCards({
               Summarize free
             </Link>
           ) : (
-            <PlanBuy tier={plan.name} price={plan.cta} label="Coming soon" />
+            <a
+              className="btn"
+              href={`/api/pay/checkout?plan=${plan.tier}`}
+              data-shipsite-checkout
+              data-product={plan.tier}
+            >
+              {plan.cta}
+            </a>
           )}
         </article>
       ))}

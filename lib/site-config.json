@@ -1114,9 +1114,9 @@
       "For a paid plan with remaining runs, send the pasted text to Gemini Flash on the owner's billed key and return one cleaner summary the visitor can copy after the server checks the plan."
     ],
     "requiresAuth": false,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1629,13 +1629,6 @@
   ],
   "footerNote": "AI Summarizer is an independent site run by its owner. It is not affiliated with Summarizer.org, Summary AI, Quillbot, Scribbr, or Grammarly. A summary is a shorter reading of your paste, not legal, medical, or academic advice.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "cloudflare": "bca3cc073ed3492c8795297062a4795b",
     "plausible": {
