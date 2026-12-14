@@ -91,6 +91,10 @@
       "answer": "Yes. Copy the article's text, paste it into the box at the top of this page, choose a length, and press Summarize — you get a shorter version in seconds, with no sign-up. It works on any pasted article in English up to 1,200 words; the tool does not fetch links or PDFs, so paste the text itself."
     },
     {
+      "question": "How long can the article be?",
+      "answer": "The free allowance is 1,200 words per summary, English text only. The word counter beside the paste box shows where your article stands as you type. If the piece runs longer, summarize it in two passes — the first half, then the second — and merge the two extracts; the sentence order still follows the article."
+    },
+    {
       "question": "How is this different from the text summarizer page and the home tool?",
       "answer": "It is the same engine, not a different method. The [text summarizer](/text-summarizer/) and the home page are the general entry point for any paste; this page is the same tool framed and preset for full articles, essays and papers."
     },
