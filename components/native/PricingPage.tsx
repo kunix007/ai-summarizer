@@ -183,6 +183,12 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             monthly={<PlanCards plans={monthly} period="monthly" />}
             yearly={<PlanCards plans={yearly} period="yearly" />}
           />
+          <p className="plan-manage">
+            <a href="/api/pay/portal" data-shipsite-billing-portal>
+              Manage your plan
+            </a>
+            <span className="quiet"> — cancel your subscription or update your payment method.</span>
+          </p>
         </section>
 
         {table ? (
