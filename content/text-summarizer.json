@@ -33,7 +33,7 @@
     {
       "id": "keeps-drops",
       "title": "What a good text summary keeps — and drops",
-      "body": "When you summarize text online, the quality lives in the selection rules. These are this tool's, stated plainly so you can tell whether the result fits your job.",
+      "body": "When you summarize text online, the quality lives in the selection rules — surveys of automatic text summarization treat the selection of sentences as the core of the extractive method ([Text Summarization Techniques: A Brief Survey](https://arxiv.org/abs/1707.02268)). These are this tool's, stated plainly so you can tell whether the result fits your job.",
       "items": [
         {
           "title": "What stays",
@@ -45,7 +45,7 @@
         },
         {
           "title": "One honest caveat",
-          "body": "The result is extractive: it keeps sentences from your original text rather than writing new ones. That is what keeps it free and on your device, but a point that lived only in a dropped sentence can be missed, so read the result against the paste before you rely on it, and quote the original when a sentence has to be exact."
+          "body": "The result is extractive: it keeps sentences from your original text rather than writing new ones — the distinction [automatic summarization](https://en.wikipedia.org/wiki/Automatic_summarization) draws between extractive and abstractive methods. That is what keeps it free and on your device, but a point that lived only in a dropped sentence can be missed, so read the result against the paste before you rely on it, and quote the original when a sentence has to be exact."
         }
       ]
     },

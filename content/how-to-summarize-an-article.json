@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Summarize an article now",
-      "href": "#summarizer",
+      "href": "/text-summarizer/",
       "primary": true
     }
   ],
@@ -48,8 +48,7 @@
     {
       "id": "hands-on",
       "title": "Hands-on: summarize an article with the free tool",
-      "body": "When the article is longer than the time you have, let the tool make the first extract and spend your minutes checking it instead of writing it. The summarizer below is the same free tool that runs at the top of the home page: paste English text up to 1,200 words, pick a length, and it lifts the sentences that carry the argument in their original order — on your device, with no sign-up, and nothing saved, so copy the result before you leave the page. The word limit is shown next to the input as you type; if an article runs past it, summarize it in two passes and merge the extracts, or use the [article summarizer](/article-summarizer/), the same engine preset for long pieces.",
-      "embedTool": true,
+      "body": "When the article is longer than the time you have, let the tool make the first extract and spend your minutes checking it instead of writing it. The free [text summarizer](/text-summarizer/) is the same tool that runs at the top of the home page: paste English text up to 1,200 words, pick a length, and it lifts the sentences that carry the argument in their original order — on your device, with no sign-up, and nothing saved, so copy the result before you leave the page. The word limit is shown next to the input as you type; if an article runs past it, summarize it in two passes and merge the extracts, or use the [article summarizer](/article-summarizer/), the same engine preset for long pieces.",
       "items": [
         {
           "title": "What you get",
@@ -127,7 +126,7 @@
     },
     {
       "question": "What if the article is longer than the tool's 1,200-word limit?",
-      "answer": "Split it. Summarize the first part, then the second, and merge the two extracts — sentence order still matches the article because each extract keeps its own order. If the piece is a long report or paper, the [article summarizer](/article-summarizer/) is the same engine preset for long text."
+      "answer": "Split it. Summarize the first part, then the second, and merge the two extracts — sentence order still matches the article because each extract keeps its own order. For a long report or paper, the [article summarizer](/article-summarizer/) guide covers what to keep and drop on longer text with the same engine."
     }
   ]
 }

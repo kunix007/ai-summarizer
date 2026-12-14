@@ -2,7 +2,7 @@
   "title": "Free Article Summarizer – Paste an Article, Copy the Summary",
   "description": "Paste a long article, essay or paper and get a short summary in seconds — free, no sign-up, the same extractive engine, English text up to 1,200 words.",
   "h1": "Article Summarizer",
-  "heroText": "Paste a long article, essay or paper and get a short summary in seconds — free, with no account. It runs the same extractive engine as the home AI summarizer, on English text up to 1,200 words per paste. The paste box is at the top of this page.",
+  "heroText": "Paste a long article, essay or paper and get a short summary in seconds — free, with no account. It runs the same extractive engine as the home AI summarizer, on English text up to 1,200 words per paste; the working tool is on the [text summarizer](/text-summarizer/) page.",
   "ctas": [
     {
       "label": "See paid plans",
@@ -13,7 +13,7 @@
     {
       "id": "what-it-is",
       "title": "What this is, and who it is for",
-      "body": "This page holds a working summarizer built for long-form reading: you give it the whole text, it hands back a shorter version you can copy.",
+      "body": "This guide covers summarizing long-form reading — what to give the tool, and how it hands back a shorter version you can copy.",
       "items": [
         {
           "title": "Who uses it",
@@ -39,11 +39,11 @@
     {
       "id": "how-to-use",
       "title": "How to use it",
-      "body": "Three steps, all on this page. The word count sits beside the input, so you can see where your paste stands against the cap.",
+      "body": "Three steps, all on the tool page. A word count sits beside the input there, so you can see where your paste stands against the cap.",
       "items": [
         {
           "title": "Paste the article text",
-          "body": "Copy the full text of the article, essay or paper and drop it into the paste box."
+          "body": "Copy the full text of the article, essay or paper and drop it into the tool's paste box."
         },
         {
           "title": "Pick length and shape",
@@ -58,7 +58,7 @@
     {
       "id": "summarize-for-me",
       "title": "Summarize an article for me",
-      "body": "Yes — that is what this page is for. Paste any article into the box at the top, pick a length, and press Summarize: the tool reads the pasted text and hands back a shorter version in one click, free and with no account. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
+      "body": "Yes — that is what the tool is for. Paste your article into the [text summarizer](/text-summarizer/), pick a length, and press Summarize: the tool reads the pasted text and hands back a shorter version in one click, free and with no account. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
     },
     {
       "id": "keeps-and-drops",
@@ -82,21 +82,21 @@
     {
       "id": "summarize-now",
       "title": "Summarize your article",
-      "body": "Scroll to the paste box at the top of this page, paste your article, pick a length, and summarize it now. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step."
+      "body": "Open the [text summarizer](/text-summarizer/), paste your article, pick a length, and summarize it now. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step."
     }
   ],
   "faq": [
     {
       "question": "Can you summarize an article for me?",
-      "answer": "Yes. Copy the article's text, paste it into the box at the top of this page, choose a length, and press Summarize — you get a shorter version in seconds, with no sign-up. It works on any pasted article in English up to 1,200 words; the tool does not fetch links or PDFs, so paste the text itself."
+      "answer": "Yes. Copy the article's text, paste it into the [text summarizer](/text-summarizer/), choose a length, and press Summarize — you get a shorter version in seconds, with no sign-up. It works on any pasted article in English up to 1,200 words; the tool does not fetch links or PDFs, so paste the text itself."
     },
     {
       "question": "How long can the article be?",
-      "answer": "The free allowance is 1,200 words per summary, English text only. The word counter beside the paste box shows where your article stands as you type. If the piece runs longer, summarize it in two passes — the first half, then the second — and merge the two extracts; the sentence order still follows the article."
+      "answer": "The free allowance is 1,200 words per summary, English text only. The word counter beside the tool's paste box shows where your article stands as you type. If the piece runs longer, summarize it in two passes — the first half, then the second — and merge the two extracts; the sentence order still follows the article."
     },
     {
       "question": "How is this different from the text summarizer page and the home tool?",
-      "answer": "It is the same engine, not a different method. The [text summarizer](/text-summarizer/) and the home page are the general entry point for any paste; this page is the same tool framed and preset for full articles, essays and papers."
+      "answer": "It is the same engine, not a different method. The [text summarizer](/text-summarizer/) is where the tool lives and the general entry point for any paste; this page is the guide for full articles, essays and papers on that same tool."
     },
     {
       "question": "Does my paste leave my device?",
@@ -104,7 +104,7 @@
     },
     {
       "question": "Can I summarize from a URL or a PDF?",
-      "answer": "No. The tool reads pasted text only — it does not fetch links or accept PDF uploads. Copy the text out of the article or file and paste it here."
+      "answer": "No. The tool reads pasted text only — it does not fetch links or accept PDF uploads. Copy the text out of the article or file and paste it into the [text summarizer](/text-summarizer/)."
     },
     {
       "question": "Is it acceptable to use for schoolwork?",
