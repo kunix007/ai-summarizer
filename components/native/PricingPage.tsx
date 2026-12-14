@@ -15,6 +15,8 @@ type Plan = {
   note: string;
   benefit: string;
   facts: string[];
+  /** Counts and formats, set in small print under the benefit (pricing page). */
+  fine?: string;
   cta: string;
   popular?: boolean;
 };
@@ -38,7 +40,8 @@ const monthly: Plan[] = [
     period: "/mo",
     note: "Charged each month.",
     benefit: "Plus returns a checked cloud summary of the same paste.",
-    facts: ["A paste of up to 8,000 words", "Kept on your account for 30 days", "The card is charged on the same day next month"],
+    facts: ["A cleaner summary you can read straight through", "Ready in seconds, not after a wait on your device", "Come back to summaries you already made"],
+    fine: "40 cloud summaries a month · up to 8,000 words each · kept on your account for 30 days",
     cta: "$7/month",
     popular: true,
   },
@@ -50,7 +53,8 @@ const monthly: Plan[] = [
     period: "/mo",
     note: "Renews every month.",
     benefit: "Studio is the heavier month of that same checked summary.",
-    facts: ["A paste of up to 15,000 words", "Kept on your account for 90 days", "A used month names the next step and does not fill a summary"],
+    facts: ["The same cleaner summary, for the long ones too", "Ready in seconds", "A bigger stack you can reopen for three months"],
+    fine: "80 cloud summaries a month · up to 15,000 words each · kept on your account for 90 days",
     cta: "$12/month",
   },
 ];
@@ -74,7 +78,8 @@ const yearly: Plan[] = [
     period: "/mo",
     note: "Billed $70 a year. Save $14.",
     benefit: "The same checked cloud summary, prepaid for twelve months.",
-    facts: ["A paste of up to 8,000 words", "Kept on your account for 30 days", "The yearly charge uses the anniversary, not a monthly date"],
+    facts: ["A cleaner summary you can read straight through", "Ready in seconds, not after a wait on your device", "Come back to summaries you already made"],
+    fine: "40 cloud summaries a month · up to 8,000 words each · kept on your account for 30 days",
     cta: "$5.83/mo, billed $70 a year",
     popular: true,
   },
@@ -86,7 +91,8 @@ const yearly: Plan[] = [
     period: "/mo",
     note: "Billed $120 a year. Save $24.",
     benefit: "A heavier yearly allowance of the same checked summary.",
-    facts: ["A paste of up to 15,000 words", "Kept on your account for 90 days", "Canceling keeps the paid year running until its end date"],
+    facts: ["The same cleaner summary, for the long ones too", "Ready in seconds", "A bigger stack you can reopen for three months"],
+    fine: "80 cloud summaries a month · up to 15,000 words each · kept on your account for 90 days",
     cta: "$10/mo, billed $120 a year",
   },
 ];
@@ -122,6 +128,7 @@ function PlanCards({
               <li key={fact}>{fact}</li>
             ))}
           </ul>
+          {plan.fine ? <p className="plan-fine">{plan.fine}</p> : null}
           {plan.id === "free" ? (
             <Link className="btn" href="/#summarizer">
               Summarize free

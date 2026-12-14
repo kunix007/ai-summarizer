@@ -810,6 +810,7 @@ table.compare,
 .plan-note { margin: 0; font-size: 15px; line-height: 1.4; color: #4a5568; }
 .plan-facts { margin: 4px 0 0; padding-left: 1.1em; }
 .plan-facts li { margin: 0 0 6px; font-size: 15px; line-height: 1.45; }
+.plan-fine { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: #4a5568; }
 .plan-soon { margin: 12px 0 0; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .price-faq h2 { margin-bottom: 4px; }
 .plan-card.is-popular .plan-figure,
@@ -817,6 +818,7 @@ table.compare,
 .plan-card.is-popular .plan-note,
 .plan-card.is-popular .plan-benefit,
 .plan-card.is-popular .plan-facts,
+.plan-card.is-popular .plan-fine,
 .plan-card.is-popular .plan-soon { color: #f4efe4; }
 .plan-mark {
   margin: 0;
