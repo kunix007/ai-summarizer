@@ -75,6 +75,32 @@ export async function handlePlan(request, env) {
   return json({ ...base, plans: planLimitsPayload(), offers: [] });
 }
 
+function catalogFor(env) {
+  let raw = {};
+  try {
+    raw = JSON.parse(String(env.PAYMENT_PRODUCTS || "{}"));
+  } catch {
+    raw = {};
+  }
+  return raw;
+}
+
+export async function handleStatus(request, env) {
+  const catalog = catalogFor(env);
+  const products = {
+    plus: catalog?.plus?.month || null,
+    "plus-annual": catalog?.plus?.year || null,
+    studio: catalog?.studio?.month || null,
+    "studio-annual": catalog?.studio?.year || null,
+  };
+  return json({
+    keysBound: paymentReady(env) && Boolean(waffoClient(env)),
+    mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
+    project: String(env.SHIPSITE_PROJECT_ID || "").trim() || null,
+    products,
+  });
+}
+
 export async function handleCheckout(request, env) {
   const url = new URL(request.url);
   const plan = normalizeTier(url.searchParams.get("plan") || "");
@@ -94,14 +120,41 @@ export async function handleCheckout(request, env) {
     }
     return json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
   }
-  const price = PRICES[plan][period];
-  return json({
-    error: "payment_not_connected",
-    detail: "Checkout is not connected yet.",
-    plan,
-    period,
-    amount_usd_cents: price,
-  }, 503);
+  const client = waffoClient(env);
+  const catalog = catalogFor(env);
+  const productId = catalog?.[plan]?.[period] || "";
+  if (!client || !productId) {
+    if (wantsHtml(request)) {
+      return Response.redirect(new URL("/pricing/?checkout=payment_not_connected", url.origin), 302);
+    }
+    return json({ error: "payment_not_connected", detail: "Checkout is not connected yet." }, 503);
+  }
+  const successUrl = new URL(`/pricing/?checkout=success&plan=${plan}&period=${period}`, url.origin).toString();
+  try {
+    const checkout = await client.checkout.authenticated.create({
+      productId,
+      currency: "USD",
+      buyerIdentity: session.id,
+      buyerEmail: typeof session.email === "string" && session.email ? session.email : undefined,
+      successUrl,
+      metadata: {
+        user_id: session.id,
+        shipsite_tier_id: period === "year" ? `${plan}-annual` : plan,
+        shipsite_project_id: String(env.SHIPSITE_PROJECT_ID || "").trim(),
+        period,
+      },
+      orderMerchantExternalId: session.id.slice(0, 128),
+    });
+    if (!checkout?.checkoutUrl) throw new Error("no checkout URL returned");
+    if (wantsHtml(request)) return Response.redirect(checkout.checkoutUrl, 302);
+    return json({ url: checkout.checkoutUrl, session_id: checkout.sessionId || null });
+  } catch (err) {
+    console.error("checkout create failed:", err && err.message ? err.message : err);
+    if (wantsHtml(request)) {
+      return Response.redirect(new URL("/pricing/?checkout=payment_error", url.origin), 302);
+    }
+    return json({ error: "payment_error", detail: "Checkout could not be started." }, 502);
+  }
 }
 
 function waffoClient(env) {
