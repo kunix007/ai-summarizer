@@ -28,7 +28,7 @@
     {
       "id": "same-engine",
       "title": "The same engine, set for long articles",
-      "body": "The engine is extractive, the one the [home summarizer](/) runs: it selects sentences from your paste instead of writing new ones. Because every sentence in the summary is the author's original, any sentence you quote stays exact — a generative AI rewrite cannot promise that, since it rephrases as it shortens.",
+      "body": "The engine is extractive, the one the [home summarizer](/) runs: it selects sentences from your paste instead of writing new ones — the extractive branch of [automatic summarization](https://en.wikipedia.org/wiki/Automatic_summarization), as opposed to the generative kind that rephrases as it shortens. Because every sentence in the summary is the author's original, any sentence you quote stays exact — a generative AI rewrite cannot promise that.",
       "items": [
         {
           "title": "Why that matters for articles",
@@ -108,7 +108,7 @@
     },
     {
       "question": "Is it acceptable to use for schoolwork?",
-      "answer": "Use it to understand and check your reading, not as a substitute for it. A generated summary is not your analysis, and passing one off as your own work breaks most institutions' rules. Quote the source article itself, not the summary, in your citations, and follow your school's academic-integrity policy."
+      "answer": "Use it to understand and check your reading, not as a substitute for it. A generated summary is not your analysis, and passing one off as your own work breaks most institutions' rules. Quote the source article itself, not the summary, in your citations, and follow your school's academic-integrity policy — the [International Center for Academic Integrity](https://academicintegrity.org/) describes the values those policies are built on."
     }
   ]
 }
