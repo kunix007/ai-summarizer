@@ -5,7 +5,7 @@
  */
 
 import { handleAuthConfig, handleGoogleCallback, handleGoogleStart, handleSession } from "./backend/auth.mjs";
-import { handleCheckout, handlePlan, handlePortal, handleWebhook } from "./backend/pay.mjs";
+import { handleCheckout, handleStatus, handlePlan, handlePortal, handleWebhook } from "./backend/pay.mjs";
 import { handleContact } from "./backend/contact.mjs";
 import { handleHistory, handleSummary } from "./backend/summary.mjs";
 import { handleEvents, handleProof } from "./backend/events.mjs";
@@ -106,6 +106,7 @@ async function handleApi(request, env) {
   if (path === "/api/pay/webhook") return handleWebhook(request, env);
   if (path === "/api/pay/plan") return handlePlan(request, env);
   if (path === "/api/pay/portal") return handlePortal(request, env);
+  if (path === "/api/pay/status") return handleStatus(request, env);
   if (path === "/api/_site/contact" || path === "/api/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvents(request, env);
   if (path === "/api/proof") return handleProof(request, env);

@@ -51,6 +51,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-f6be984e-00f-ai-summarizer.shipsite-preview.
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_f6be984e-00f"
 WAFFO_STORE_ID = "STO_3TZxeYOSSDGUfwXAvgVKwp"
+# Same catalog as production: the preview charges these products as test payments.
+PAYMENT_PRODUCTS = '{"plus":{"month":"PROD_6hgDPLqixl3V8KMKhVKD2P","year":"PROD_01GfpTOwb2YLWE798ml2dt"},"studio":{"month":"PROD_5CJw1dDD1Sg55ekDGpO1Ya","year":"PROD_4B9Y9q2aKHLaR1e4Ptejze"}}'
 
 [env.production]
 name = "shipsite-site-prj-f6be984e-00f-ai-summarizer"
@@ -69,10 +71,11 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-f6be984e-00f-ai-summarizer.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://aisummarizer.net"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f6be984e-00f"
 WAFFO_STORE_ID = "STO_3TZxeYOSSDGUfwXAvgVKwp"
+PAYMENT_PRODUCTS = '{"plus":{"month":"PROD_6hgDPLqixl3V8KMKhVKD2P","year":"PROD_01GfpTOwb2YLWE798ml2dt"},"studio":{"month":"PROD_5CJw1dDD1Sg55ekDGpO1Ya","year":"PROD_4B9Y9q2aKHLaR1e4Ptejze"}}'
 
 [[env.production.d1_databases]]
 binding = "DB"
