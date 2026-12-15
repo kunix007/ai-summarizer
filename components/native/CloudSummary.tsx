@@ -250,9 +250,6 @@ export function CloudSummary() {
       aria-labelledby="cloud-summary-heading"
     >
       <h2 id="cloud-summary-heading">Cloud summary</h2>
-      <p className="cloud-lead">
-        Get Plus — $7/month: paid runs return one cleaner summary in seconds and take pastes past the free 1,200-word stop — Plus 8,000 words, Studio 15,000.
-      </p>
       <label className="paste-label" htmlFor="cloud-source">
         {sourceInput?.label ?? "Paste text"}
       </label>
