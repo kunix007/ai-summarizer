@@ -26,7 +26,7 @@ const primary = {
   points: "Key points",
   keyPoints: "Key points",
   toolLabel: "Summarizer",
-  freeHint: "Free extract stays on this device.",
+  freeHint: "Free extract stays on this device; a paid plan adds a cleaner cloud summary.",
   mayMiss: "These sentences come from your paste. A point can drop out of the selection.",
   backToTool: "Summarize another passage",
   menu: "Menu",

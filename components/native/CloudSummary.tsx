@@ -272,11 +272,13 @@ export function CloudSummary() {
           exampleArmed.current = false;
           if (status !== "idle") setStatus("idle");
         }}
-        aria-describedby="cloud-word-count"
+        aria-describedby={words > 0 ? "cloud-word-count" : undefined}
       />
-      <p id="cloud-word-count" className={words > cap ? "word-count warn" : "word-count"}>
-        {words.toLocaleString("en-US")} words. Get Plus — $7/month: Plus stops at 8,000 words, Studio at 15,000.
-      </p>
+      {words > 0 && (
+        <p id="cloud-word-count" className={words > cap ? "word-count warn" : "word-count"}>
+          {words.toLocaleString("en-US")} words. Get Plus — $7/month: Plus stops at 8,000 words, Studio at 15,000.
+        </p>
+      )}
       <button type="button" className="btn-quiet" data-shipsite-example="" onClick={onExample}>
         Try the sample
       </button>

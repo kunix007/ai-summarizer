@@ -2,7 +2,7 @@
   "title": "Free Text Summarizer – Paste Text, Copy Summary",
   "description": "A free text summarizer that runs on the same engine as our AI summarizer. Paste English text, pick a summary length, and copy the result. No account needed.",
   "h1": "Text Summarizer",
-  "heroText": "A free text summarizer: paste English text, choose a summary length, and get the summary in seconds — no account needed. The tool on this page is the same engine as our AI summarizer, preset for plain text, and every result is ready to copy.",
+  "heroText": "Paste English text, choose a summary length, and copy the shorter version in seconds.",
   "ctas": [
     {
       "label": "Summarize your text",

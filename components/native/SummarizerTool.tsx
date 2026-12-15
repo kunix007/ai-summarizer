@@ -174,11 +174,13 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
             value={source}
             placeholder={ui.pastePlaceholder}
             onChange={(event) => onSourceChange(event.target.value)}
-            aria-describedby="word-count"
+            aria-describedby={words > 0 ? "word-count" : undefined}
           />
-          <p id="word-count" className={over ? "count warn" : "count"}>
-            {formatMessage(ui.wordCount, { count: words, limit: FREE_WORD_LIMIT })}
-          </p>
+          {words > 0 && (
+            <p id="word-count" className={over ? "count warn" : "count"}>
+              {formatMessage(ui.wordCount, { count: words, limit: FREE_WORD_LIMIT })}
+            </p>
+          )}
         </div>
         <div className="choice-col">
           <div className="choices">
