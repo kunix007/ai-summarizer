@@ -133,7 +133,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
             </section>
           ) : null}
           {close ? (
-            <section className="home-close" id={close.id} aria-labelledby={`${close.id}-title`}>
+            <section className="home-close" id={close.id} aria-labelledby={`${close.id}-title`} data-email-close="true">
               {close.title ? <h2 id={`${close.id}-title`}>{renderCopy(close.title)}</h2> : null}
               {close.body ? <p>{renderCopy(close.body)}</p> : null}
               {closingCta ? (
