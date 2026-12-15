@@ -22,7 +22,7 @@ const SHAPES: ShapeId[] = ["paragraph", "points"];
 
 type Status = "idle" | "working" | "success" | "error";
 
-export function SummarizerTool({ ui }: { ui: UiStrings }) {
+export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: import("react").ReactNode }) {
   const [source, setSource] = useState("");
   const [length, setLength] = useState<LengthId>("short");
   const [shape, setShape] = useState<ShapeId>("paragraph");
@@ -342,6 +342,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
           </div>
         </div>
       </div>
+      {footNote ? <div className="desk-foot">{footNote}</div> : null}
     </section>
   );
 }

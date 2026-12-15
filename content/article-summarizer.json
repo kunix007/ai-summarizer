@@ -58,7 +58,7 @@
     {
       "id": "summarize-for-me",
       "title": "Summarize an article for me",
-      "body": "Yes — that is what the tool is for. Paste your article into the [text summarizer](/text-summarizer/), pick a length, and press Summarize: the tool reads the pasted text and hands back a shorter version in one click, free and with no account. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
+      "body": "Yes — that is what the tool is for, free and with no account: it reads the pasted article and hands back a shorter version in one click. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
     },
     {
       "id": "keeps-and-drops",
@@ -82,7 +82,7 @@
     {
       "id": "summarize-now",
       "title": "Summarize your article",
-      "body": "Open the [text summarizer](/text-summarizer/), paste your article, pick a length, and summarize it now. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step."
+      "body": "The [text summarizer](/text-summarizer/) is where it happens — open, free, and waiting for your paste. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step."
     }
   ],
   "faq": [

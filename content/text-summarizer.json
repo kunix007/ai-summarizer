@@ -19,21 +19,40 @@
     {
       "id": "short-vs-long",
       "title": "Short text vs long text",
-      "body": "Short pastes — an email, a lecture note, a few paragraphs — summarize here in one run: the engine scores whole sentences and keeps the ones that carry the main ideas. Long documents belong on the article summarizer, which takes the whole file and its headings as such. For a long report, copying out the section you actually need and summarizing it here is often the better move, because the summary then covers what you care about."
+      "body": "Short pastes — an email, a lecture note, a few paragraphs — summarize here in one run: the engine scores whole sentences and keeps the ones that carry the main ideas. Long documents belong on the article summarizer, which takes the whole file and its headings as such."
     },
     {
       "id": "two-ways",
       "title": "Two ways to summarize a text",
       "body": "This text summary generator gives you two output modes, and both are part of the same free run: a connected paragraph, or a bulleted list of key points from text. Pick the one that matches what you do with the summary next.",
+      "table": {
+        "caption": "Paragraph mode or key-points mode",
+        "columns": ["", "Paragraph mode", "Key-points mode"],
+        "rows": [
+          {
+            "cells": [
+              "The result",
+              "A few connected sentences that read as one block",
+              "A bulleted list, one line per idea"
+            ]
+          },
+          {
+            "cells": [
+              "Choose it when",
+              "The summary is headed somewhere else — an email, a note, a section of a report",
+              "You need to scan rather than read: meeting notes, a project brief, a stack of abstracts"
+            ]
+          },
+          {
+            "cells": [
+              "Traced back",
+              "Every sentence of the result is a sentence from your paste",
+              "Each line is a sentence lifted from your paste"
+            ]
+          }
+        ]
+      },
       "items": [
-        {
-          "title": "Paragraph mode",
-          "body": "Paragraph mode shortens text into a few connected sentences that read as one block. Choose it when the summary is headed somewhere else — an email, a note, a section of a report — where a list would read as chopped-up fragments."
-        },
-        {
-          "title": "Key points mode",
-          "body": "Points mode pulls the key points from text into a bulleted list, one line per idea. Choose it when you need to scan rather than read: meeting notes, a project brief, a stack of abstracts. Each line is a sentence lifted from your paste, so every point can be traced back to it."
-        },
         {
           "title": "Length, in either mode",
           "body": "Short, medium and long set how much of the paste survives, and they behave the same in both modes. Short keeps roughly a fifth of the text; long keeps closer to half. Switch length and run again if the first result misses a point you were after — trying again costs nothing."
@@ -44,15 +63,41 @@
       "id": "keeps-drops",
       "title": "What a good text summary keeps — and drops",
       "body": "When you summarize text online, the quality lives in the selection rules — surveys of automatic text summarization treat the selection of sentences as the core of the extractive method ([Text Summarization Techniques: A Brief Survey](https://arxiv.org/abs/1707.02268)). These are this tool's, stated plainly so you can tell whether the result fits your job.",
+      "table": {
+        "caption": "What stays and what goes",
+        "columns": ["Kind of content", "Stays or goes", "For example"],
+        "rows": [
+          {
+            "cells": [
+              "Sentences that carry the main ideas",
+              "Stays",
+              "In meeting minutes, the decisions and owners"
+            ]
+          },
+          {
+            "cells": [
+              "Names, numbers and dates the surrounding text is built on",
+              "Stays",
+              "In a report excerpt, the figures and their claim"
+            ]
+          },
+          {
+            "cells": [
+              "Filler phrases, transitions, repetition",
+              "Goes",
+              "Padding without a new idea"
+            ]
+          },
+          {
+            "cells": [
+              "Worked examples that pad the text",
+              "Goes",
+              "In a dense paste, most of what disappears"
+            ]
+          }
+        ]
+      },
       "items": [
-        {
-          "title": "What stays",
-          "body": "The sentences that carry the main ideas: topic statements, findings, and the names, numbers and dates the surrounding text is built on. In a raw paste of meeting minutes, that is the decisions and owners; in a report excerpt, the figures and their claim."
-        },
-        {
-          "title": "What goes",
-          "body": "Filler phrases, transitions, repetition and worked examples that pad raw text without adding a new idea. In a dense paste this is most of what disappears — which is how 1,200 words shorten to something you can read in a minute."
-        },
         {
           "title": "One honest caveat",
           "body": "The result is extractive: it keeps sentences from your original text rather than writing new ones — the distinction [automatic summarization](https://en.wikipedia.org/wiki/Automatic_summarization) draws between extractive and abstractive methods. That is what keeps it free and on your device, but a point that lived only in a dropped sentence can be missed, so read the result against the paste before you rely on it, and quote the original when a sentence has to be exact."
@@ -66,7 +111,7 @@
       "items": [
         {
           "title": "Paste the text",
-          "body": "Copy your English text from anywhere — a PDF, an email thread, a web page, your own draft — and drop it into the box. The word count sits beside the input, and a free run takes up to 1,200 words."
+          "body": "Copy your English text from anywhere — a PDF, an email thread, a web page, your own draft — and drop it into the box. The word count sits beside the input, so you can see where the paste stands against the cap."
         },
         {
           "title": "Pick a mode and a length",
@@ -82,15 +127,31 @@
       "id": "text-or-article",
       "title": "Text summarizer or article summarizer: which for your file",
       "body": "This page and the article page run the same engine, so the choice is about what you have in hand, not about quality.",
+      "table": {
+        "caption": "Which page for what you have",
+        "columns": ["What you have", "Where it goes"],
+        "rows": [
+          {
+            "cells": [
+              "Lecture notes, an email exchange, a chat log, a description you wrote yourself",
+              "This page — raw text you copy and paste"
+            ]
+          },
+          {
+            "cells": [
+              "A few paragraphs copied out of a longer document",
+              "This page — short and mid-length pastes are its home ground"
+            ]
+          },
+          {
+            "cells": [
+              "A long article, essay or paper as a whole file",
+              "The article summarizer — headings handled as such, for documents past what one paste box holds"
+            ]
+          }
+        ]
+      },
       "items": [
-        {
-          "title": "Use this page when",
-          "body": "your material is raw text you copy and paste: lecture notes, an email exchange, a chat log, a few paragraphs copied out of a longer document, or a description you wrote yourself. Short and mid-length pastes are its home ground."
-        },
-        {
-          "title": "Use the article summarizer when",
-          "body": "you have a long article, essay or paper as a whole file, where headings and the structure of the piece need to be handled as such. That page is preset for documents that run past what a single paste box is meant to hold."
-        },
         {
           "title": "The overlap",
           "body": "A section copied out of a long report summarizes perfectly well here — copying out the part you actually need is often the better move, because the summary then covers what you care about. The whole 5,000-word document belongs on the article page."

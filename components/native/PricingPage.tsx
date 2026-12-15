@@ -111,11 +111,7 @@ function PlanCards({
           </p>
           <p className="plan-note">{plan.note}</p>
           <p className="plan-refund">
-            {plan.id === "free"
-              ? "Nothing is charged, so there is nothing to refund. Cancel is not needed."
-              : plan.id === "plus"
-                ? <>Cancel anytime. The period already paid runs to its end, and that period is not refunded. A refund is not automatic: the owner reviews each request. <Link href="/refunds/">Refunds</Link>.</>
-                : <>Cancel anytime. The <Link href="/refunds/">refunds page</Link> explains when money already taken comes back.</>}
+            <Link href="/refunds/">Cancel anytime — refunds and cancellation</Link>
           </p>
           <ul className="plan-facts">
             {plan.facts.map((fact) => (
@@ -183,6 +179,35 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             monthly={<PlanCards plans={monthly} period="monthly" />}
             yearly={<PlanCards plans={yearly} period="yearly" />}
           />
+          <div className="compare-wrap">
+            <table className="compare">
+              <caption>Refunds and cancelling, plan by plan</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Cancelling</th>
+                  <th scope="col">Money back</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Free</th>
+                  <td>Nothing is charged, so there is nothing to cancel or refund.</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <th scope="row">Plus</th>
+                  <td>Cancel anytime; the period already paid runs to its end, and that period is not refunded.</td>
+                  <td>Not automatic: the owner reviews each request. <Link href="/refunds/">Refunds</Link>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Studio</th>
+                  <td>Cancel anytime.</td>
+                  <td>The <Link href="/refunds/">refunds page</Link> explains when money already taken comes back.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p className="plan-manage">
             <a href="/api/pay/portal" data-shipsite-billing-portal>
               Manage your plan

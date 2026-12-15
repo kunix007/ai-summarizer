@@ -27,8 +27,10 @@ export function TextSummarizerPage({ route, content, config }: NativeRouteProps)
               <time dateTime={route.lastModified}>{updated}</time>.
             </p>
           ) : null}
-          <SummarizerTool ui={ui} />
-          {content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
+          <SummarizerTool
+            ui={ui}
+            footNote={content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
+          />
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id} className="how-block">
               <h2>{section.title}</h2>
@@ -38,6 +40,39 @@ export function TextSummarizerPage({ route, content, config }: NativeRouteProps)
                   <strong>{item.title}.</strong> {item.body ? renderCopy(item.body) : null}
                 </p>
               ))}
+              {section.table ? (
+                <div className="compare-wrap">
+                  <table className="compare">
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>
+                        {section.table.columns.map((column) => (
+                          <th key={column || "row"} scope="col">
+                            {column}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row) => (
+                        <tr key={row.recordKey ?? row.cells[0]}>
+                          {row.cells.map((cell, index) =>
+                            index === 0 ? (
+                              <th key={cell} scope="row">
+                                {renderCopy(cell)}
+                              </th>
+                            ) : (
+                              <td key={`${row.cells[0]}-${index}`} data-label={section.table?.columns[index]}>
+                                {renderCopy(cell)}
+                              </td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
             </section>
           ))}
           {(content.faq ?? []).length ? (

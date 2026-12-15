@@ -177,20 +177,30 @@
       "id": "free-steps",
       "title": "Three steps to your first summary",
       "body": "The whole loop is paste, choose, copy, and it happens on this page with no account in between.",
-      "steps": [
-        {
-          "title": "Paste English text",
-          "body": "Put one passage into the box at the top of this page. Nothing is uploaded and nothing is saved, so a page you are reading right now is fine."
-        },
-        {
-          "title": "Choose a length and a shape",
-          "body": "Pick short for the claim, and move to medium when the short version drops a reason you still want."
-        },
-        {
-          "title": "Copy the short version",
-          "body": "The summary appears under the box, ready to select and copy into your notes. It is not stored, so copy it before you close the tab."
-        }
-      ]
+      "table": {
+        "caption": "The three steps at a glance",
+        "columns": ["Step", "What you do"],
+        "rows": [
+          {
+            "cells": [
+              "1 · Paste English text",
+              "One passage goes into the box at the top of this page — the page you are reading right now is fine material."
+            ]
+          },
+          {
+            "cells": [
+              "2 · Choose a length",
+              "Short for the claim; medium when the short version drops a reason you still want."
+            ]
+          },
+          {
+            "cells": [
+              "3 · Copy the short version",
+              "It appears under the box, ready to copy into your notes."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "free-faq",
