@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "AI Summarizer: Free Text Summary, No Sign-up",
-      "description": "AI Summarizer shortens pasted English into a copyable extractive summary in your browser. No sign-up. A paid plan adds a cleaner cloud summary.",
+      "title": "Free AI Summarizer — Paste Text, Get a Summary Instantly",
+      "description": "Paste English text and get a shorter summary instantly. Free, no sign-up, nothing leaves your browser. A paid plan adds a cleaner cloud summary.",
       "index": true,
       "canonical": "/",
       "navLabel": "Summarizer",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:94a8b961d7286ea63c433e1d5eb739eff0a8e4e694e9dc3b13b7ac64deaf0bd6",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-15"
     },
     {
       "path": "/pricing/",

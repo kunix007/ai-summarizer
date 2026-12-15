@@ -3,8 +3,8 @@
   "index": true,
   "primary_keyword": "AI summarizer",
   "primaryKeyword": "AI summarizer",
-  "title": "AI Summarizer: Free Text Summary, No Sign-up",
-  "description": "AI Summarizer shortens pasted English into a copyable extractive summary in your browser. No sign-up. A paid plan adds a cleaner cloud summary.",
+  "title": "Free AI Summarizer — Paste Text, Get a Summary Instantly",
+  "description": "Paste English text and get a shorter summary instantly. Free, no sign-up, nothing leaves your browser. A paid plan adds a cleaner cloud summary.",
   "h1": "AI Summarizer for pasted text",
   "heroText": "Paste English and copy a shorter version before you finish reading.",
   "ctas": [
@@ -42,13 +42,25 @@
       ],
       "table": {
         "caption": "What each setting changes",
-        "columns": ["Setting", "Choices", "What it changes"],
+        "columns": [
+          "Setting",
+          "Choices",
+          "What it changes"
+        ],
         "rows": [
           {
-            "cells": ["Length", "Short, medium, or long", "A few sentences, more of the argument, or the most the extract can still fit"]
+            "cells": [
+              "Length",
+              "Short, medium, or long",
+              "A few sentences, more of the argument, or the most the extract can still fit"
+            ]
           },
           {
-            "cells": ["Shape", "Paragraph or key points", "One block you can paste into notes, or separate lines you can scan"]
+            "cells": [
+              "Shape",
+              "Paragraph or key points",
+              "One block you can paste into notes, or separate lines you can scan"
+            ]
           }
         ]
       }
@@ -70,22 +82,40 @@
       "body": "The summary on this page is free, and it is made on your own device. Paste English text, choose a length, and copy the shorter version. No account, no card, no email, and nothing counted per day.",
       "table": {
         "caption": "The first visit, what it gives you",
-        "columns": ["What you get", "What it rests on"],
+        "columns": [
+          "What you get",
+          "What it rests on"
+        ],
         "rows": [
           {
-            "cells": ["No sign-up", "The box works on a first visit; sign-in appears only when you buy a plan or reopen a cloud summary."]
+            "cells": [
+              "No sign-up",
+              "The box works on a first visit; sign-in appears only when you buy a plan or reopen a cloud summary."
+            ]
           },
           {
-            "cells": ["Paste and get a summary", "One English passage in, a shorter version of the same sentences out; nothing is uploaded."]
+            "cells": [
+              "Paste and get a summary",
+              "One English passage in, a shorter version of the same sentences out; nothing is uploaded."
+            ]
           },
           {
-            "cells": ["Your length, your shape", "Short, medium or long, as a paragraph or as key points; both settings sit beside the box."]
+            "cells": [
+              "Your length, your shape",
+              "Short, medium or long, as a paragraph or as key points; both settings sit beside the box."
+            ]
           },
           {
-            "cells": ["Copy it", "Selectable text from your own paste, ready for notes or a document."]
+            "cells": [
+              "Copy it",
+              "Selectable text from your own paste, ready for notes or a document."
+            ]
           },
           {
-            "cells": ["Nothing to install", "No app, no extension, no account; the free result is on the same screen."]
+            "cells": [
+              "Nothing to install",
+              "No app, no extension, no account; the free result is on the same screen."
+            ]
           }
         ]
       }
@@ -106,19 +136,39 @@
       ],
       "table": {
         "caption": "The free path and the paid path, line by line",
-        "columns": ["Question", "Free path", "Paid path"],
+        "columns": [
+          "Question",
+          "Free path",
+          "Paid path"
+        ],
         "rows": [
           {
-            "cells": ["Where the summary is made", "Inside your browser, on your device", "On the site's server, once the plan is checked"]
+            "cells": [
+              "Where the summary is made",
+              "Inside your browser, on your device",
+              "On the site's server, once the plan is checked"
+            ]
           },
           {
-            "cells": ["What the sentences are", "Yours, taken from the paste", "New sentences, written instead of lifted"]
+            "cells": [
+              "What the sentences are",
+              "Yours, taken from the paste",
+              "New sentences, written instead of lifted"
+            ]
           },
           {
-            "cells": ["What is saved", "Nothing, so copy the result before you leave", "The cloud result, kept where you can reopen it"]
+            "cells": [
+              "What is saved",
+              "Nothing, so copy the result before you leave",
+              "The cloud result, kept where you can reopen it"
+            ]
           },
           {
-            "cells": ["What counts against you", "Nothing; the only stop is the length of one paste", "The month's cloud generations"]
+            "cells": [
+              "What counts against you",
+              "Nothing; the only stop is the length of one paste",
+              "The month's cloud generations"
+            ]
           }
         ]
       }
