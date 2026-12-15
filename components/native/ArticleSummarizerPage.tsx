@@ -52,14 +52,14 @@ export function ArticleSummarizerPage({ route, content, config }: NativeRoutePro
               ))}
             </section>
           ) : null}
-          {cta ? (
-            <p className="how-return">
-              <a className="btn btn-primary" href={cta.href}>
-                {cta.label}
-              </a>
-            </p>
-          ) : null}
           <section className="how-block">
+            {cta ? (
+              <p className="how-return">
+                <a className="btn btn-primary" href={cta.href}>
+                  {cta.label}
+                </a>
+              </p>
+            ) : null}
             <p>The tool itself lives one click away, open to any article you paste.</p>
             <p className="how-return">
               <Link className="btn btn-primary" href="/text-summarizer/">

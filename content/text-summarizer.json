@@ -167,7 +167,7 @@
   "faq": [
     {
       "question": "Is this text summarizer free to use?",
-      "answer": "Yes. This text summarizer is free to use with no sign-up: paste English text up to 1,200 words, pick a mode and a length, and copy the result. Nothing is charged and no account is created."
+      "answer": "Yes. This text summarizer is free to use with no sign-up: paste English text, pick a mode and a length, and copy the result. Nothing is charged and no account is created."
     },
     {
       "question": "Does my text get sent to a server?",
@@ -179,7 +179,7 @@
     },
     {
       "question": "How long can the text be?",
-      "answer": "A free run accepts up to 1,200 words per paste. For longer text, copy out the section you actually need — a summary of the part that matters is usually more useful anyway."
+      "answer": "The per-paste limit is stated above. For longer text, copy out the section you actually need — a summary of the part that matters is usually more useful anyway."
     },
     {
       "question": "Can I use it to shorten text for a post or a blurb?",

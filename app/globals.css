@@ -685,7 +685,7 @@ main ul > li + li { margin-top: 0.55em; }
 .how-lead { max-width: 68ch; }
 .desk-foot { margin: 14px 0 0; }
 .desk-foot p { margin: 0; }
-.how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
 .how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
 .how-return { margin-top: 36px; }
 .how-return a { color: var(--yellow); min-height: 44px; display: inline-flex; align-items: center; }
