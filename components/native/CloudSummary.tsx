@@ -357,7 +357,7 @@ export function CloudSummary() {
           data-shipsite-offer="plus"
         >
           {note}{" "}
-          <a href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="plus">Get Plus — $7/month</a> — plans are coming soon; nothing is sold here today.
+          <a href="/api/pay/checkout?plan=plus" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="plus">Get Plus — $7/month</a>
         </p>
       ) : (
         <p className="cloud-note" role="status" data-state={status}>

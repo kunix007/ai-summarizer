@@ -252,7 +252,7 @@ export function SummarizerTool({ ui }: { ui: UiStrings }) {
           {upgradeNote ? (
             <p className="note" role="status" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="plus">
               {upgradeNote}{" "}
-              <a href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="plus">Get Plus — $7/month</a> — plans are coming soon; nothing is sold here today.
+              <a href="/api/pay/checkout?plan=plus" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="plus">Get Plus — $7/month</a>
             </p>
           ) : null}
           {working ? (
