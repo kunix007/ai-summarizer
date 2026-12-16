@@ -152,6 +152,7 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
   const primaryLabel = working ? ui.scoring : ui.summarize;
 
   return (
+    <>
     <section
       id="summarizer"
       className="tool-card desk"
@@ -246,9 +247,6 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
             >
               {ui.example}
             </button>
-            <p className="example-credit" data-shipsite-example-credit="">
-              {EXAMPLE_CREDIT}
-            </p>
           </div>
           <p className="hint">{ui.freeHint}</p>
           {upgradeNote ? (
@@ -344,7 +342,13 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
           </div>
         </div>
       </div>
-      {footNote ? <div className="desk-foot">{footNote}</div> : null}
     </section>
+      <div className="desk-foot tool-foot">
+        {footNote}
+        <p className="example-credit" data-shipsite-example-credit="">
+          {EXAMPLE_CREDIT}
+        </p>
+      </div>
+    </>
   );
 }
