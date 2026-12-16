@@ -4,6 +4,36 @@ import { SummarizerTool } from "./SummarizerTool";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
 
+function SummaryFlowFigure() {
+  return (
+    <figure className="summary-flow" aria-label="From pasted text to an extractive summary">
+      <ol className="summary-flow-steps">
+        <li>
+          <span className="summary-flow-index" aria-hidden="true">01</span>
+          <span className="summary-flow-name">Your text</span>
+          <span className="summary-flow-lines" aria-hidden="true">
+            <span /><span /><span /><span /><span /><span />
+          </span>
+        </li>
+        <li>
+          <span className="summary-flow-index" aria-hidden="true">02</span>
+          <span className="summary-flow-name">Score whole sentences</span>
+          <span className="summary-flow-lines summary-flow-scored" aria-hidden="true">
+            <span /><span /><span /><span /><span />
+          </span>
+        </li>
+        <li>
+          <span className="summary-flow-index" aria-hidden="true">03</span>
+          <span className="summary-flow-name">Your summary</span>
+          <span className="summary-flow-lines summary-flow-result" aria-hidden="true">
+            <span /><span /><span />
+          </span>
+        </li>
+      </ol>
+    </figure>
+  );
+}
+
 export function TextSummarizerPage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   const cta = content.ctas?.[0];
@@ -35,6 +65,7 @@ export function TextSummarizerPage({ route, content, config }: NativeRouteProps)
             <section key={section.id} id={section.id} className="how-block">
               <h2>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {section.id === "summarize-yours" ? <SummaryFlowFigure /> : null}
               {section.items?.map((item) => (
                 <p key={item.title}>
                   <strong>{item.title}.</strong> {item.body ? renderCopy(item.body) : null}
