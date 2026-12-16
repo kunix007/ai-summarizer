@@ -670,7 +670,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 /* One reading measure across the page: 72ch of 17px text is about 720px;
    pinning it (instead of ch, which scales with font-size) keeps every text
    block's right edge on the same line, on every runner. */
-:root { --measure-reading: 690px; }
+:root { --measure-reading: 640px; }
 .account-block, .how-block, .vs-block { margin: var(--space-section) auto 0; max-width: var(--measure-reading); }
 .cloud-tool > h2, .cloud-lead, .cloud-note, .word-count, .example-credit, .count { max-width: var(--measure-reading); }
 
@@ -754,7 +754,7 @@ main ul > li + li { margin-top: 0.55em; }
 @media (max-width: 800px) {
   .tool-split { grid-template-columns: 1fr; }
 }
-.how-lead { max-width: 68ch; }
+.how-lead { max-width: var(--measure-reading); }
 .desk-foot { margin: 14px 0 0; }
 .desk-foot p { margin: 0; }
 .ba-example { margin: 20px 0 0; max-width: var(--measure-reading); }
@@ -763,7 +763,7 @@ main ul > li + li { margin-top: 0.55em; }
 .ba-source { border: 1px solid var(--line); }
 .ba-summary { border-left: 3px solid var(--accent); }
 .ba-example figcaption { margin-top: 10px; }
-.how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 12px; }
 .how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
 .how-return { margin-top: 36px; }
 .how-return a { color: var(--yellow); min-height: 44px; display: inline-flex; align-items: center; }
@@ -777,6 +777,7 @@ main ul > li + li { margin-top: 0.55em; }
 .page-close a { color: var(--accent); font-weight: 700; }
 .legal-grid { display: grid; gap: 8px 32px; }
 .legal-page section, .refunds-page section { max-width: var(--measure-reading); margin-top: 20px; }
+.refunds-page .lead { max-width: var(--measure-reading); }
 .terms-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 20px; max-width: 56ch; }
 .terms-n { color: var(--yellow); font-variant-numeric: tabular-nums; }
 .refund-ask { margin: 16px 0 8px; padding: 0; display: flex; }
@@ -865,7 +866,7 @@ table.compare,
 .compare thead th,
 .compare-wrap thead th { background: #1c2433; color: #f4efe4; font-weight: 700; }
 .compare tbody th,
-.compare-wrap tbody th { font-weight: 700; }
+.compare-wrap tbody th { font-weight: 700; min-width: 7.5rem; }
 .compare tbody tr,
 .compare-wrap tbody tr { background: #fffdf6; }
 .plan-row {

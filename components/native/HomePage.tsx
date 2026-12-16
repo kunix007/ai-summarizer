@@ -46,6 +46,13 @@ export function HomePage({ content, config }: NativeRouteProps) {
                   <li key={item.title || item.body}>
                     {item.title ? <strong>{renderCopy(item.title)}. </strong> : null}
                     {item.body ? renderCopy(item.body) : null}
+                    {item.points?.length ? (
+                      <ul>
+                        {item.points.map((point) => (
+                          <li key={point}>{renderCopy(point)}</li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </li>
                 ))}
               </ul>

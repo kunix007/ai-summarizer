@@ -209,15 +209,31 @@
       "items": [
         {
           "title": "Where is the paste stored?",
-          "body": "Nowhere on the free path: it is scored inside your browser, never uploaded, and the result is not saved, so copy it before you leave. Only a paid cloud summary is kept, 30 days on Plus and 90 days on Studio, and the [privacy page](/privacy/) is the written policy."
+          "body": "Nowhere on the free path.",
+          "points": [
+            "It is scored inside your browser and never uploaded.",
+            "The result is not saved either — copy it before you leave.",
+            "Only a paid cloud summary is kept: 30 days on Plus, 90 days on Studio.",
+            "The [privacy page](/privacy/) is the written policy."
+          ]
         },
         {
           "title": "Which language does it take?",
-          "body": "English prose. Another language comes back as a weak selection, so translate first if the source is not English."
+          "body": "English prose.",
+          "points": [
+            "Another language comes back as a weak selection.",
+            "Translate first if the source is not English."
+          ]
         },
         {
           "title": "How long is the summary?",
-          "body": "As long as the length you pick: short keeps a few sentences, medium keeps more of the argument, and long keeps the most the extract can still fit. Change the length and run it again to compare."
+          "body": "As long as the length you pick.",
+          "points": [
+            "Short keeps a few sentences.",
+            "Medium keeps more of the argument.",
+            "Long keeps the most the extract can still fit.",
+            "Change the length and run it again to compare."
+          ]
         }
       ]
     },
@@ -513,7 +529,7 @@
   "faq": [
     {
       "question": "Is this AI summarizer really free?",
-      "answer": "Yes. The on-device extractive summary is free with no word count on how often you use it and no sign-up. The paid plan only adds the optional cloud summary."
+      "answer": "Yes. The on-device extractive summary is free with no word count on how often you use it and no sign-up. If you later take a plan, it renews until you cancel it from your account, and cancelling stops the next renewal — the free summary stays free either way."
     },
     {
       "question": "Does my text get uploaded?",
