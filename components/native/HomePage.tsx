@@ -40,23 +40,42 @@ export function HomePage({ content, config }: NativeRouteProps) {
                   : section.id === "limits"
                     ? limitsMedia
                     : null;
-            const listNode = section.items?.length ? (
-              <ul>
-                {section.items.map((item) => (
-                  <li key={item.title || item.body}>
-                    {item.title ? <strong>{renderCopy(item.title)}. </strong> : null}
-                    {item.body ? renderCopy(item.body) : null}
-                    {item.points?.length ? (
-                      <ul>
-                        {item.points.map((point) => (
-                          <li key={point}>{renderCopy(point)}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            ) : null;
+            // An item that carries its own points is a question with a short
+            // answer plus detail: render it as the faq-list definition list
+            // (bold question, answer line, bulleted detail) instead of one long
+            // bold-lead list item, so each entry can be scanned.
+            const listNode = !section.items?.length
+              ? null
+              : section.items.some((item) => item.points?.length)
+                ? (
+                  <dl className="faq-list">
+                    {section.items.map((item) => (
+                      <div key={item.title || item.body}>
+                        {item.title ? <dt>{renderCopy(item.title)}</dt> : null}
+                        <dd>
+                          {item.body ? renderCopy(item.body) : null}
+                          {item.points?.length ? (
+                            <ul>
+                              {item.points.map((point) => (
+                                <li key={point}>{renderCopy(point)}</li>
+                              ))}
+                            </ul>
+                          ) : null}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )
+                : (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title || item.body}>
+                        {item.title ? <strong>{renderCopy(item.title)}. </strong> : null}
+                        {item.body ? renderCopy(item.body) : null}
+                      </li>
+                    ))}
+                  </ul>
+                );
             const tableNode = section.table ? (
               <div className="compare-wrap">
                 <table className="compare">

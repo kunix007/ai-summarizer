@@ -39,11 +39,11 @@
     {
       "id": "how-to-use",
  "title": "How to use it",
- "body": "Three steps, right here on this page — the tool above is the working one. A word count sits beside its input, so you can see where your paste stands against the cap.",
+ "body": "Three steps, run on the [text summarizer](/text-summarizer/) page — the working tool lives there, one place for every paste. A word count sits beside its input, so you can see where your paste stands against the cap.",
  "steps": [
   {
    "title": "1 Paste the article text",
-   "body": "Copy the full text of the article, essay or paper and drop it into the paste box above."
+   "body": "Copy the full text of the article, essay or paper and drop it into the paste box on the [text summarizer](/text-summarizer/) page."
   },
   {
    "title": "2 Pick length and shape",
@@ -58,19 +58,19 @@
     {
       "id": "before-after",
       "title": "Before and after: a real summary",
-      "body": "This is not a mock-up. The source is the opening of “A Scandal in Bohemia” from *The Adventures of Sherlock Holmes* (public domain), and the summary below is what the tool above actually produces from it on the Short setting — 208 words in, 99 words out.",
+      "body": "This is not a mock-up. The source is the opening of “A Scandal in Bohemia” from *The Adventures of Sherlock Holmes* (public domain), and the summary below is what the [text summarizer](/text-summarizer/) actually produces from it on the Short setting — 208 words in, 99 words out.",
       "example": {
         "sourceLabel": "The source — the opening of “A Scandal in Bohemia”",
-        "source": "To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. [The opening carries on to 208 words in 11 sentences — paste the whole of it into the tool above.]",
+        "source": "To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. [The opening carries on to 208 words in 11 sentences — paste the whole of it into the [text summarizer](/text-summarizer/).]",
         "summaryLabel": "The summary the tool makes from it — Short length, 99 words",
         "summary": "It was not that he felt any emotion akin to love for Irene Adler. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
-        "note": "The engine keeps the author's sentences whole and in order, dropping the asides. Paste the source into the tool above yourself — it is short enough to run in one go."
+        "note": "The engine keeps the author's sentences whole and in order, dropping the asides. Paste the source into the [text summarizer](/text-summarizer/) yourself — it is short enough to run in one go."
       }
     },
     {
       "id": "summarize-for-me",
       "title": "Summarize an article for me",
-      "body": "Yes — that is what the tool above is for, free and with no account: it reads the pasted article and hands back a shorter version in one click. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
+      "body": "Yes — that is what the [text summarizer](/text-summarizer/) is for, free and with no account: it reads the pasted article and hands back a shorter version in one click. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
     },
     {
       "id": "keeps-and-drops",
@@ -94,21 +94,21 @@
     {
       "id": "summarize-now",
       "title": "Summarize your article",
-      "body": "The tool at the top of this page is open, free, and waiting for your paste. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step, and the [text summarizer](/text-summarizer/) is the same engine's general entry point for any paste."
+      "body": "The [text summarizer](/text-summarizer/) is open, free, and waiting for your paste. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step, and the [text summarizer](/text-summarizer/) is the same engine's general entry point for any paste."
     }
   ],
   "faq": [
     {
       "question": "Can you summarize an article for me?",
-      "answer": "Yes. Copy the article's text, paste it into the tool above, choose a length, and press Summarize — you get a shorter version in seconds, with no sign-up. It works on any pasted article in English; the tool does not fetch links or PDFs, so paste the text itself. The same tool also runs on the [text summarizer](/text-summarizer/) page."
+      "answer": "Yes. Copy the article's text, paste it into the [text summarizer](/text-summarizer/), choose a length, and press Summarize — you get a shorter version in seconds, with no sign-up. It works on any pasted article in English; the tool does not fetch links or PDFs, so paste the text itself."
     },
     {
       "question": "How long can the article be?",
-      "answer": "The free allowance is 1,200 words per summary, English text only. The word counter beside the tool's paste box shows where your article stands as you type. If the piece runs longer, summarize it in two passes — the first half, then the second — and merge the two extracts; the sentence order still follows the article."
+      "answer": "The free allowance is 1,200 words per summary, English text only. The word counter beside the tool's paste box on the [text summarizer](/text-summarizer/) page shows where your article stands as you type. If the piece runs longer, summarize it in two passes — the first half, then the second — and merge the two extracts; the sentence order still follows the article."
     },
     {
       "question": "How is this different from the text summarizer page and the home tool?",
-      "answer": "It is the same engine, not a different method — and the tool now lives on this page too, at the top. This page is the guide for full articles, essays and papers, with a worked before/after example; the [text summarizer](/text-summarizer/) stays the general entry point for any paste."
+      "answer": "It is the same engine, not a different method. This page is the guide for full articles, essays and papers, with a worked before/after example; the [text summarizer](/text-summarizer/) stays the general entry point for any paste."
     },
     {
       "question": "Does my paste leave my device?",
@@ -116,7 +116,7 @@
     },
     {
       "question": "Can I summarize from a URL or a PDF?",
-      "answer": "No. The tool reads pasted text only — it does not fetch links or accept PDF uploads. Copy the text out of the article or file and paste it into the tool above."
+      "answer": "No. The tool reads pasted text only — it does not fetch links or accept PDF uploads. Copy the text out of the article or file and paste it into the [text summarizer](/text-summarizer/)."
     },
     {
       "question": "Is it acceptable to use for schoolwork?",

@@ -1,17 +1,13 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { uiStringsFor } from "../../lib/ui-strings";
-import { SummarizerTool } from "./SummarizerTool";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
 
-// Same family as TextSummarizerPage: the site's header and footer, one
-// reading column (.page.how-page), and the same working extractive tool
-// embedded in the first screen, so this page both teaches the task and
-// runs it. Sections can carry a real before/after example (the engine's
-// own output from a genuine source paragraph).
+// A guide page in the TextSummarizerPage family: the site's header and
+// footer, one reading column (.page.how-page). It teaches the task and
+// hands the reader to the tool's own page rather than embedding the tool
+// again, so the working summarizer lives in one place (/text-summarizer/).
 export function ArticleSummarizerPage({ route, content, config }: NativeRouteProps) {
-  const ui = uiStringsFor(config.language);
   const cta = content.ctas?.[0];
   const updated = route.lastModified
     ? new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -33,10 +29,9 @@ export function ArticleSummarizerPage({ route, content, config }: NativeRoutePro
               <time dateTime={route.lastModified}>{updated}</time>.
             </p>
           ) : null}
-          <SummarizerTool
-            ui={ui}
-            footNote={content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
-          />
+          {content.heroText ? (
+            <p className="lead how-lead">{renderCopy(content.heroText)}</p>
+          ) : null}
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id} className="how-block">
               <h2>{section.title}</h2>
@@ -82,9 +77,9 @@ export function ArticleSummarizerPage({ route, content, config }: NativeRoutePro
           ) : null}
           <section className="how-block">
             <p className="how-return">
-              <a className="btn btn-primary" href="#summarizer">
+              <Link className="btn btn-primary" href="/text-summarizer/">
                 Summarize pasted text
-              </a>
+              </Link>
             </p>
             <p className="page-close">
               The same engine runs on the <Link href="/text-summarizer/">text summarizer</Link>{" "}
