@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "AI Summarizer pricing: free, Plus and Studio",
-  "description": "AI Summarizer pricing: the free summary runs on your device today. The Plus and Studio cloud plans are live; this page names what each adds.",
+      "description": "AI Summarizer pricing: the free summary runs on your device today. The Plus and Studio cloud plans are live; this page names what each adds.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -1631,6 +1631,7 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-0XY940RFZN",
+    "clarity": "ztrmn8nwg8",
     "cloudflare": "bca3cc073ed3492c8795297062a4795b",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
