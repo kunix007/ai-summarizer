@@ -670,7 +670,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 /* One reading measure across the page: 72ch of 17px text is about 720px;
    pinning it (instead of ch, which scales with font-size) keeps every text
    block's right edge on the same line, on every runner. */
-:root { --measure-reading: 720px; }
+:root { --measure-reading: 690px; }
 .account-block, .how-block, .vs-block { margin: var(--space-section) auto 0; max-width: var(--measure-reading); }
 .cloud-tool > h2, .cloud-lead, .cloud-note, .word-count, .example-credit, .count { max-width: var(--measure-reading); }
 
@@ -757,6 +757,12 @@ main ul > li + li { margin-top: 0.55em; }
 .how-lead { max-width: 68ch; }
 .desk-foot { margin: 14px 0 0; }
 .desk-foot p { margin: 0; }
+.ba-example { margin: 20px 0 0; max-width: var(--measure-reading); }
+.ba-label { font-size: 14px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--secondary); margin: 18px 0 8px; }
+.ba-source, .ba-summary { margin: 0; padding: 14px 18px; background: var(--surface); border-radius: 8px; font-size: 15px; line-height: 1.55; }
+.ba-source { border: 1px solid var(--line); }
+.ba-summary { border-left: 3px solid var(--accent); }
+.ba-example figcaption { margin-top: 10px; }
 .how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
 .how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
 .how-return { margin-top: 36px; }

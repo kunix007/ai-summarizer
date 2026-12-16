@@ -2,7 +2,7 @@
   "title": "Free Article Summarizer – Paste an Article, Copy the Summary",
   "description": "Paste a long article, essay or paper and get a short summary in seconds — free, no sign-up, the same extractive engine, English text up to 1,200 words.",
   "h1": "Article Summarizer",
-  "heroText": "Paste a long article, essay or paper and get a short summary in seconds — free, with no account. It runs the same extractive engine as the home AI summarizer, on English text up to 1,200 words per paste; the working tool is on the [text summarizer](/text-summarizer/) page.",
+  "heroText": "Paste a long article, essay or paper and get a short summary in seconds — free, with no account. It runs the same extractive engine as the home AI summarizer, on English text up to 1,200 words per paste.",
   "ctas": [
     {
       "label": "See paid plans",
@@ -21,7 +21,7 @@
         },
         {
           "title": "The limits",
-          "body": "Two: a paste cap of 1,200 words, and English text only. Longer or faster summarizing belongs to the paid plans."
+          "body": "Two: a paste cap per summary, and English text only. Longer or faster summarizing belongs to the paid plans."
         }
       ]
     },
@@ -38,27 +38,39 @@
     },
     {
       "id": "how-to-use",
-      "title": "How to use it",
-      "body": "Three steps, all on the tool page. A word count sits beside the input there, so you can see where your paste stands against the cap.",
-      "items": [
-        {
-          "title": "Paste the article text",
-          "body": "Copy the full text of the article, essay or paper and drop it into the tool's paste box."
-        },
-        {
-          "title": "Pick length and shape",
-          "body": "Choose short, medium or long, and whether you want a paragraph or key points."
-        },
-        {
-          "title": "Copy the summary",
-          "body": "Read it against the paste, then copy it in one click."
-        }
-      ]
+ "title": "How to use it",
+ "body": "Three steps, right here on this page — the tool above is the working one. A word count sits beside its input, so you can see where your paste stands against the cap.",
+ "steps": [
+  {
+   "title": "1 Paste the article text",
+   "body": "Copy the full text of the article, essay or paper and drop it into the paste box above."
+  },
+  {
+   "title": "2 Pick length and shape",
+   "body": "Choose short, medium or long, and whether you want a paragraph or key points."
+  },
+  {
+   "title": "3 Copy the summary",
+   "body": "Read it against the paste, then copy it in one click."
+  }
+ ]
+    },
+    {
+      "id": "before-after",
+      "title": "Before and after: a real summary",
+      "body": "This is not a mock-up. The source is the opening of “A Scandal in Bohemia” from *The Adventures of Sherlock Holmes* (public domain), and the summary below is what the tool above actually produces from it on the Short setting — 208 words in, 99 words out.",
+      "example": {
+        "sourceLabel": "The source — 208 words, 11 sentences",
+        "source": "To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer — excellent for drawing the veil from men's motives and actions. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
+        "summaryLabel": "The summary the tool makes from it — Short length, 99 words",
+        "summary": "It was not that he felt any emotion akin to love for Irene Adler. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
+        "note": "The engine keeps the author's sentences whole and in order, dropping the asides. Paste the source into the tool above yourself — it is short enough to run in one go."
+      }
     },
     {
       "id": "summarize-for-me",
       "title": "Summarize an article for me",
-      "body": "Yes — that is what the tool is for, free and with no account: it reads the pasted article and hands back a shorter version in one click. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
+      "body": "Yes — that is what the tool above is for, free and with no account: it reads the pasted article and hands back a shorter version in one click. Nothing to install, nothing uploaded — the summary is made in your browser and ready to copy."
     },
     {
       "id": "keeps-and-drops",
@@ -82,13 +94,13 @@
     {
       "id": "summarize-now",
       "title": "Summarize your article",
-      "body": "The [text summarizer](/text-summarizer/) is where it happens — open, free, and waiting for your paste. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step."
+      "body": "The tool at the top of this page is open, free, and waiting for your paste. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step, and the [text summarizer](/text-summarizer/) is the same engine's general entry point for any paste."
     }
   ],
   "faq": [
     {
       "question": "Can you summarize an article for me?",
-      "answer": "Yes. Copy the article's text, paste it into the [text summarizer](/text-summarizer/), choose a length, and press Summarize — you get a shorter version in seconds, with no sign-up. It works on any pasted article in English up to 1,200 words; the tool does not fetch links or PDFs, so paste the text itself."
+      "answer": "Yes. Copy the article's text, paste it into the tool above, choose a length, and press Summarize — you get a shorter version in seconds, with no sign-up. It works on any pasted article in English; the tool does not fetch links or PDFs, so paste the text itself. The same tool also runs on the [text summarizer](/text-summarizer/) page."
     },
     {
       "question": "How long can the article be?",
@@ -96,7 +108,7 @@
     },
     {
       "question": "How is this different from the text summarizer page and the home tool?",
-      "answer": "It is the same engine, not a different method. The [text summarizer](/text-summarizer/) is where the tool lives and the general entry point for any paste; this page is the guide for full articles, essays and papers on that same tool."
+      "answer": "It is the same engine, not a different method — and the tool now lives on this page too, at the top. This page is the guide for full articles, essays and papers, with a worked before/after example; the [text summarizer](/text-summarizer/) stays the general entry point for any paste."
     },
     {
       "question": "Does my paste leave my device?",
@@ -104,7 +116,7 @@
     },
     {
       "question": "Can I summarize from a URL or a PDF?",
-      "answer": "No. The tool reads pasted text only — it does not fetch links or accept PDF uploads. Copy the text out of the article or file and paste it into the [text summarizer](/text-summarizer/)."
+      "answer": "No. The tool reads pasted text only — it does not fetch links or accept PDF uploads. Copy the text out of the article or file and paste it into the tool above."
     },
     {
       "question": "Is it acceptable to use for schoolwork?",
