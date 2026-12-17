@@ -39,7 +39,7 @@ export function ArticleSummarizerPage({ route, content, config }: NativeRoutePro
               {section.example ? (
                 <figure className="ba-example">
                   <div className="ba-label">{section.example.sourceLabel}</div>
-                  <blockquote className="ba-source">{section.example.source}</blockquote>
+                  <blockquote className="ba-source">{renderCopy(section.example.source)}</blockquote>
                   <div className="ba-label">{section.example.summaryLabel}</div>
                   <blockquote className="ba-summary">{section.example.summary}</blockquote>
                   {section.example.note ? (

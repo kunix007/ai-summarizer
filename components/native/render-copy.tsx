@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 export function renderCopy(value: string | null | undefined): ReactNode {
   if (!value) return null;
   const nodes: ReactNode[] = [];
-  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  // One level of nesting is allowed so a link inside literal square brackets
+  // (an editorial note in quoted source text) still becomes an anchor.
+  const pattern = /\[((?:[^\[\]]|\[[^\]]*\])+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
   let cursor = 0;
   let match: RegExpExecArray | null;
   let key = 0;
