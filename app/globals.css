@@ -277,14 +277,16 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visi
 .desk .bar-fill { height: 100%; background: var(--accent); }
 .desk .note { color: #ffd0c8; font-weight: 700; margin: 8px 0 0; }
 .desk .result-block { margin-top: 14px; }
+/* The placeholder is a hint line inside the tool card, not a card of its
+   own: no border, box or padding of its own (design-tell-nested-card). */
 .desk .result-placeholder {
-  border: 2px dashed #9aa3b2;
-  border-radius: 8px;
-  padding: 14px 12px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
   margin: 0;
   color: #f4efe4;
   font-size: 15px;
-  background: rgba(255, 253, 246, 0.06);
+  background: none;
 }
 .desk .sheet {
   background: #fffdf6;
@@ -528,7 +530,6 @@ html[data-state="result"] .tool-card .sheet { animation: sheet-in 0.2s ease; }
   border-radius: 6px;
   background: #fffdf6;
   color: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -749,14 +750,18 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 /* Long-item lists breathe (0.4em+ between points); the tool section sets its
    settings table beside its short item list instead of an empty half column. */
 main ul > li + li { margin-top: 0.55em; }
-.tool-split { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 12px; }
+/* The item list is reading text: it runs the section's full measure (~75ch),
+   and the settings table follows it below instead of squeezing the list into
+   a narrow column beside it. */
+.tool-split { margin-top: 12px; }
 .tool-split > ul { margin: 0; }
-@media (max-width: 800px) {
-  .tool-split { grid-template-columns: 1fr; }
-}
+.tool-split .compare-wrap { margin-top: var(--space-related); }
 .how-lead { max-width: var(--measure-reading); }
 .desk-foot { margin: 14px 0 0; }
 .desk-foot p { margin: 0; }
+/* The lead keeps the site's paragraph rhythm: it is reading text, not a
+   caption, and the example credit that follows must not sit against it. */
+.desk-foot p.lead { margin: 0 0 var(--space-related); }
 .ba-example { margin: 20px 0 0; max-width: var(--measure-reading); }
 .ba-label { font-size: 14px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--secondary); margin: 18px 0 8px; }
 .ba-source, .ba-summary { margin: 0; padding: 14px 18px; background: var(--surface); border-radius: 8px; font-size: 15px; line-height: 1.55; }
@@ -1100,7 +1105,7 @@ table.compare,
 /* Phones: the later phone block (~line 1031) owns the textarea height; this
    block only trims the idle placeholder so it stays on the first screen. */
 @media (max-width: 800px) {
-  .desk .result-placeholder { padding: 10px; font-size: 14px; }
+  .desk .result-placeholder { font-size: 14px; }
 }
 .plan-card {
   overflow: hidden;
@@ -1229,4 +1234,7 @@ p.plan-mark {
 
 /* Terms reading measure: body lines land in the 45-75 character range. */
 .terms-page .lead { max-width: 56ch; margin: 0 0 8px; line-height: 1.5; }
+/* The floated side figure must not squeeze the steps grid to a narrow
+   column: the list clears it and keeps the section's reading measure. */
+.has-media ol.how-steps { clear: both; }
 .has-media::after { content: ""; display: block; clear: both; }
