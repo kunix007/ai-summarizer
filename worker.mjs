@@ -45,6 +45,51 @@ function slashRedirect(request) {
   return Response.redirect(url.toString(), 308);
 }
 
+// Production only: www <-> apex alias of the configured canonical host serves
+// static public pages from the canonical host. Custom routes (/api/), sensitive
+// paths, OAuth params, non-https, ports and preview hosts never redirect; the
+// guards skip anything uncertain instead of guessing.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Production only: keep the exact copy of a public hashed CSS asset in the
+// edge cache so a cold 404 (a deploy that rotated hashes) still serves the
+// style the live HTML asks for. Cache availability never blocks delivery.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 function securityHeaders(response, request) {
   const headers = new Headers(response.headers);
   const url = new URL(request.url);
@@ -113,12 +158,20 @@ async function handleApi(request, env) {
   return json({ error: "not_found" }, 404);
 }
 
-async function serveAsset(request, env) {
+async function serveAsset(request, env, ctx) {
+  // Static public pages only: /api/ and the other custom routes were handled
+  // above, so an alias redirect can never cover API, payment or auth traffic.
+  const host = publicHostRedirect(request, env);
+  if (host) return Response.redirect(host, 301);
   const slash = slashRedirect(request);
   if (slash) return slash;
   if (env.ASSETS) {
     const asset = await env.ASSETS.fetch(request);
-    if (asset.status !== 404) return asset;
+    if (asset.status !== 404) return retainedStyle(request, asset, env, ctx);
+    // A 404 from ASSETS on a public hashed CSS file may still have its exact
+    // earlier copy in the edge cache; restore that before the page fallback.
+    const restored = await retainedStyle(request, asset, env, ctx);
+    if (restored.status !== 404) return restored;
   }
   const url = new URL(request.url);
   if (!url.pathname.startsWith("/api/") && !url.pathname.includes(".")) {
@@ -132,7 +185,7 @@ async function serveAsset(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secure = httpsRedirect(request);
     if (secure) return securityHeaders(secure, request);
     const url = new URL(request.url);
@@ -145,6 +198,6 @@ export default {
           return securityHeaders(json({ error: code }, status), request);
         }
       }
-    return securityHeaders(await serveAsset(request, env), request);
+    return securityHeaders(await serveAsset(request, env, ctx), request);
   },
 };
