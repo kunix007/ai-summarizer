@@ -313,8 +313,9 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
                       </span>
                     </div>
                   </div>
-                  <p className="cloud">
-                    <a href="/pricing/">{ui.cleaner}</a>
+                  <p className="cloud" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="plus">
+                    {ui.cleaner}{" "}
+                    <a href="/api/pay/checkout?plan=plus" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="plus">Get Plus — $7/month</a>
                   </p>
                 </>
               ) : null}
