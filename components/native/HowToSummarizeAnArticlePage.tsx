@@ -32,11 +32,32 @@ export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRo
             </p>
           ) : null}
           {content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
+          {(content.sections ?? []).length ? (
+            <nav className="page-toc" aria-label="On this page">
+              {content.sections!.map((section) => (
+                <a key={section.id} href={`#${section.id}`}>
+                  {section.tocLabel ?? section.title}
+                </a>
+              ))}
+              <a href="#how-to-summarize-an-article-faq">Common questions</a>
+            </nav>
+          ) : null}
           {(content.sections ?? []).map((section) => (
-            <section key={section.id} id={section.id} className="how-block">
-              <h2>{section.title}</h2>
+            <section key={section.id} className="how-block">
+              <h2 id={section.id}>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
               {section.embedTool ? <SummarizerTool ui={ui} /> : null}
+              {section.example ? (
+                <figure className="ba-example">
+                  <div className="ba-label">{section.example.sourceLabel}</div>
+                  <blockquote className="ba-source">{renderCopy(section.example.source)}</blockquote>
+                  <div className="ba-label">{section.example.summaryLabel}</div>
+                  <blockquote className="ba-summary">{section.example.summary}</blockquote>
+                  {section.example.note ? (
+                    <figcaption>{renderCopy(section.example.note)}</figcaption>
+                  ) : null}
+                </figure>
+              ) : null}
               {section.steps?.length ? (
                 <ol className="how-steps">
                   {section.steps.map((step) => (
