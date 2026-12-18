@@ -668,10 +668,12 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .account-board { background: var(--surface); border-radius: 8px; padding: 20px; margin: 16px 0 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
 .account-state { margin: 0; max-width: 62ch; }
 .account-start { width: auto; min-width: 200px; }
-/* One reading measure across the page: 72ch of 17px text is about 720px;
-   pinning it (instead of ch, which scales with font-size) keeps every text
-   block's right edge on the same line, on every runner. */
-:root { --measure-reading: 720px; }
+/* One reading measure across the page: 17px body text measured about 9.1px per
+   character on the live site, so 640px holds roughly 70 characters a line
+   (comfortable range 45-75); pinning it (instead of ch, which scales with
+   font-size) keeps every text block's right edge on the same line, on every
+   runner. */
+:root { --measure-reading: 640px; }
 .account-block, .how-block, .vs-block { margin: var(--space-section) auto 0; max-width: var(--measure-reading); }
 .cloud-tool > h2, .cloud-lead, .cloud-note, .word-count, .example-credit, .count { max-width: var(--measure-reading); }
 
