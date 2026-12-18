@@ -294,19 +294,32 @@
       "items": [
         {
           "title": "A long document, in passes",
-          "body": "Copy out the section you actually need and summarize that; a passage you chose beats the opening slice of a long file. If the result is still too long, run it through the box again — a second pass shortens it further."
+          "body": "Summarize the section you actually need, not the whole file.",
+          "points": [
+            "Copy out the passage you chose — a passage you picked beats the opening slice of a long file.",
+            "Still too long? Run the result through the box again: a second pass shortens it further."
+          ]
         },
         {
           "title": "English paste only",
-          "body": "The box expects English prose. It does not fetch a link, open a file, or take a video."
+          "body": "The box expects English prose.",
+          "points": [
+            "It does not fetch a link, open a file, or take a video."
+          ]
         },
         {
           "title": "Sentences, not a rewrite",
-          "body": "An extractive summary can keep a side point and drop the main claim. It is not a paraphrase and not a grade."
+          "body": "An extractive summary is not a paraphrase and not a grade.",
+          "points": [
+            "It can keep a side point and drop the main claim, so read the result beside the source."
+          ]
         },
         {
           "title": "Nothing sensitive",
-          "body": "Do not paste passwords, health records, or other sensitive personal information. You can still shorten a public page."
+          "body": "Do not paste passwords, health records, or other sensitive personal information.",
+          "points": [
+            "A public page is still fine to shorten."
+          ]
         }
       ]
     },

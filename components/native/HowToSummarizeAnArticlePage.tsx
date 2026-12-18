@@ -46,6 +46,9 @@ export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRo
             <section key={section.id} className="how-block">
               <h2 id={section.id}>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
+              {(section.paragraphs ?? []).map((paragraph, i) => (
+                <p key={i}>{renderCopy(paragraph)}</p>
+              ))}
               {section.embedTool ? <SummarizerTool ui={ui} /> : null}
               {section.example ? (
                 <figure className="ba-example">
