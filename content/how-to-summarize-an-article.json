@@ -14,7 +14,7 @@
     {
       "id": "summarize-for-me",
       "title": "Summarize it for me: paste the article, get the summary",
-      "body": "Yes — paste an English article into the free summarizer below. It reads the paste in your browser and returns a shortened, copy-ready summary in seconds: no sign-up, and nothing leaves your device. How it works, what it keeps and where the limits sit are answered in the FAQ at the bottom of this page.",
+      "body": "Yes — paste an English article into the free summarizer below. It reads the paste in your browser and returns a shortened, copy-ready summary in seconds: no sign-up, and nothing leaves your device. The same tool lives on the site's [AI text summarizer](/text-summarizer/) page as well, if you would rather open it there. How it works, what it keeps and where the limits sit are answered in the FAQ at the bottom of this page.",
       "tocLabel": "Free tool"
     },
     {
