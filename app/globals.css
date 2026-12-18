@@ -671,7 +671,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 /* One reading measure across the page: 72ch of 17px text is about 720px;
    pinning it (instead of ch, which scales with font-size) keeps every text
    block's right edge on the same line, on every runner. */
-:root { --measure-reading: 640px; }
+:root { --measure-reading: 720px; }
 .account-block, .how-block, .vs-block { margin: var(--space-section) auto 0; max-width: var(--measure-reading); }
 .cloud-tool > h2, .cloud-lead, .cloud-note, .word-count, .example-credit, .count { max-width: var(--measure-reading); }
 
