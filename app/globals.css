@@ -657,7 +657,7 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; }
 .footer-grid li { margin: 0 0 6px; }
 .footer-grid a { color: #f4efe4; text-decoration: none; display: inline-block; padding: 6px 0; }
-.footer-note { margin-top: 24px; color: #d5dbe4; font-size: 15px; }
+.page.footer-note { margin-top: 24px; max-width: 80ch; color: #d5dbe4; font-size: 15px; }
 .footer-note p { margin: 0 0 8px; font-size: 15px; }
 
 .about-lead { max-width: 68ch; }
@@ -772,7 +772,7 @@ main ul > li + li { margin-top: 0.55em; }
 .ba-example figcaption { margin-top: 10px; }
 .how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 12px; }
 .how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
-.how-return { margin-top: 36px; }
+.how-return { margin-top: 36px; max-width: 80ch; }
 .how-return a { color: var(--yellow); min-height: 44px; display: inline-flex; align-items: center; }
 /* A page-level button's label starts at the shared text edge, not 24px in
    (border 2px + padding 22px). The pull is capped by the page's own side
@@ -826,6 +826,7 @@ main ul > li + li { margin-top: 0.55em; }
   outline: 3px solid #e6b325;
 }
 .plan-card h2 { margin: 0; font-size: 22px; }
+.plan-card h3 { margin: 8px 0 0; }
 .plan-feel { margin: 0; font-size: 17px; }
 .plan-price, .plan-figure { margin: 8px 0; font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--ink); }
 .plan-price span { font-size: 16px; font-weight: 500; }
@@ -926,7 +927,7 @@ table.compare,
   background: #e6b325;
   color: #1c2433;
 }
-.price-return { margin: 28px 0 0; }
+.price-return { margin: 28px 0 0; max-width: 80ch; }
 .plan-manage { margin: 20px 0 0; max-width: var(--measure-reading); }
 .plan-copy { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .plan-copy li { margin: 0; font-size: 16px; line-height: 1.5; max-width: var(--measure-reading); }
@@ -941,7 +942,7 @@ table.compare,
 .compare-wrap tbody tr:nth-child(even) { background: #f7f1e0; }
 .faq-list { margin: 0; }
 .faq-list dt { font-weight: 700; margin-top: 16px; }
-.faq-list dd { margin: 6px 0 0; }
+.faq-list dd { margin: 6px 0 0; max-width: 80ch; }
 
 .contact-split {
   display: grid;
