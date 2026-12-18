@@ -65,6 +65,7 @@ export type PageSection = {
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
   example?: { sourceLabel: string; source: string; summaryLabel: string; summary: string; note?: string };
+  tocLabel?: string;
   embedTool?: boolean;
   ctas?: PageCta[];
 };
