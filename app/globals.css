@@ -7,6 +7,7 @@
   --ink: #1c2433;
   --sheet: #f7f3ea;
   --line: #9aa3b2;
+  --surface-soft: #2b3847;
   --heading-font: "Literata", "Iowan Old Style", Georgia, serif;
   --font: "Karla", "Avenir Next", "Segoe UI", sans-serif;
   --space-related: 12px;
@@ -692,7 +693,6 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
   position: relative;
   min-width: 0;
   padding: 16px;
-  border: 1px solid #5f6b7a;
   border-radius: 10px;
   background: var(--surface);
 }
@@ -707,7 +707,6 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
   transform: translateY(-50%);
 }
 .summary-flow-steps li:last-child {
-  border-color: var(--accent);
   background: var(--sheet);
   color: var(--ink);
 }
@@ -752,6 +751,9 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
 /* Long-item lists breathe (0.4em+ between points); the tool section sets its
    settings table beside its short item list instead of an empty half column. */
 main ul > li + li { margin-top: 0.55em; }
+/* Whole-site paragraph measure: body paragraphs read at ~80ch at most, never
+   the container's full width (line-length finding). */
+main p { max-width: 80ch; }
 /* The item list is reading text: it runs the section's full measure (~75ch),
    and the settings table follows it below instead of squeezing the list into
    a narrow column beside it. */
@@ -766,9 +768,9 @@ main ul > li + li { margin-top: 0.55em; }
 .desk-foot p.lead { margin: 0 0 var(--space-related); }
 .ba-example { margin: 20px 0 0; max-width: var(--measure-reading); }
 .ba-label { font-size: 14px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--secondary); margin: 18px 0 8px; }
-.ba-source, .ba-summary { margin: 0; padding: 14px 18px; background: var(--surface); border-radius: 8px; font-size: 15px; line-height: 1.55; }
-.ba-source { border: 1px solid var(--line); }
-.ba-summary { border-left: 3px solid var(--accent); }
+.ba-source, .ba-summary { margin: 0; padding: 14px 18px; border-radius: 8px; font-size: 15px; line-height: 1.55; }
+.ba-source { background: var(--surface-soft, var(--surface)); }
+.ba-summary { background: var(--sheet); border-left: 3px solid var(--accent); }
 .ba-example figcaption { margin-top: 10px; }
 .how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 12px; }
 .how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
@@ -893,8 +895,10 @@ table.compare,
 .price-plans > p,
 .price-compare > p { max-width: 68ch; margin: 0 0 8px; }
 .price-plans,
-.price-compare,
-.price-faq { margin-top: 36px; }
+.price-compare { margin-top: 36px; }
+/* The pricing FAQ is prose with nothing beside it: cap and centre the column
+   so it never leaves an empty half of the container. */
+.price-faq { margin-top: 36px; max-width: 80ch; margin-left: auto; margin-right: auto; }
 .plan-benefit { margin: 0; font-size: 16px; line-height: 1.45; min-height: 2.9em; }
 .plan-figure { margin: 4px 0 0; }
 .plan-figure span { font-size: 16px; font-weight: 600; }

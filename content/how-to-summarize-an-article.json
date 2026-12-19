@@ -36,7 +36,7 @@
       "body": "Summarizing is not busywork before the real reading — it is the part of reading that stays with you. When you compress an article into its argument, you find out immediately whether you understood it: anything you cannot restate in fewer words than the author used is something you recognized, not understood.",
       "paragraphs": [
         "A summary you wrote yourself is the cheapest study aid there is. Re-reading an article feels productive but mostly trains you to recognize the sentences again; writing the argument in your own words is what psychology calls retrieval practice, and it is the reason a page of your own notes beats ten pages of highlights before an exam, a meeting or a deadline (the classic evidence is [Roediger & Karpicke, 2006, Psychological Science](https://doi.org/10.1111/j.1467-9280.2006.01693.x)). The effort is the point: the compression is where the understanding happens.",
-        "It is also the fastest way to decide whether an article deserves your full attention. Summarize first, read second: a two-line summary tells you whether the piece holds anything your notes do not already have, and if it does, the summary points you at the sections worth a slow read. That is the order professional readers work in — abstracts, digests and executive summaries all exist because reading in full is expensive — and it is the order this page teaches, with the four-step method below and a free tool that runs the first pass for you when the article is long and the deadline is close.",
+        "It is also the fastest way to decide whether an article deserves your full attention. Summarize first, read second: a two-line summary tells you whether the piece holds anything your notes do not already have, and if it does, the summary points you at the sections worth a slow read. That is the order professional readers work in — abstracts, digests and executive summaries all exist because reading in full is expensive — and it is the order the method below turns into concrete steps, with a free tool that runs the first pass for you when the article is long and the deadline is close.",
         "Most professional reading also ends in a summary for someone else. A manager wants the decision, not the report; a literature review keeps two sentences per paper; a news digest gives each story a headline and a line. Knowing how to summarize means you are the person who can be handed a stack of articles and return with the three that matter and why.",
         "A good summary keeps the argument and drops the scaffolding. It keeps the thesis and the points that support it, and it drops anecdotes, statistics used as illustration, and direct quotations — they carry the points but are not points themselves. Every sentence in your summary should trace back to a claim the author actually made: if you cannot point to where it came from, it does not belong there, and if it cannot point to a point it supports, it does not survive the cut either."
       ],
@@ -73,7 +73,7 @@
       "items": [
         {
           "title": "What you get",
-          "body": "An extractive summary: sentences lifted from your paste, in their original order, at a length you choose, ready to select and copy. Because the sentences come from the text, every point in the result traces back to the article — the same rule the four-step method enforces by hand."
+          "body": "An extractive summary: sentences lifted from your paste, in their original order, at a length you choose, ready to select and copy. Because the sentences come from the text, every point in the result traces back to the article, exactly as the method above asks."
         },
         {
           "title": "What to check",
@@ -89,7 +89,7 @@
       "items": [
         {
           "title": "News: the summary is already in the lead",
-          "body": "A hard-news report front-loads its five facts — who did what, when and where, and why it matters — in the first two paragraphs, and the rest is quotes and reaction. Summarize from the lead and you are nearly done. For example, a 900-word story on a policy change usually needs two sentences: what changed and who it affects. By contrast, a news analysis or feature runs on an argument rather than an event, so it needs the four-step method instead of its first paragraph."
+          "body": "A hard-news report front-loads its five facts — who did what, when and where, and why it matters — in the first two paragraphs, and the rest is quotes and reaction. Summarize from the lead and you are nearly done. For example, a 900-word story on a policy change usually needs two sentences: what changed and who it affects. By contrast, a news analysis or feature runs on an argument rather than an event, so it needs the full method above instead of its first paragraph."
         },
         {
           "title": "Academic papers: keep the method and the limits, drop the background",
