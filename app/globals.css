@@ -770,7 +770,7 @@ main p { max-width: 80ch; }
 .ba-label { font-size: 14px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--secondary); margin: 18px 0 8px; }
 .ba-source, .ba-summary { margin: 0; padding: 14px 18px; border-radius: 8px; font-size: 15px; line-height: 1.55; }
 .ba-source { background: var(--surface-soft, var(--surface)); }
-.ba-summary { background: var(--sheet); border-left: 3px solid var(--accent); }
+.ba-summary { background: var(--sheet); color: var(--ink); border-left: 3px solid var(--accent); }
 .ba-example figcaption { margin-top: 10px; }
 .how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 12px; }
 .how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
