@@ -17,9 +17,74 @@
       "body": "A free text summarizer for pasted English text. Paste up to 1,200 words, choose a paragraph or a key-points summary in short, medium or long, and copy the result. The summarizing runs on your device, the paste is not uploaded, and no account is needed."
     },
     {
-      "id": "short-vs-long",
-      "title": "Short text vs long text",
-      "body": "Short pastes — an email, a lecture note, a few paragraphs — summarize here in one run: the engine scores whole sentences and keeps the ones that carry the main ideas. Long documents belong on the article summarizer, which takes the whole file and its headings as such."
+      "id": "how-it-works",
+      "title": "How this AI summarizer works",
+      "body": "This page and the site's AI summarizer are the same engine, and the method behind every result is sentence scoring. The paste is split into sentences; each one is scored for the signals that mark a main idea — how much of the text's subject matter it carries, whether it holds names, numbers or dates, and where it sits in the paste — and the highest-scoring sentences are kept, whole and in their original order, as the summary. Because the sentences come from your text rather than being rewritten, the result is a shortened version of what you gave it, not new prose written about it. That is the honest character of an extractive method, and it is why the caveat below — read the result against the paste before you rely on it — is part of this page."
+    },
+    {
+      "id": "before-after",
+      "title": "Real example: before and after",
+      "body": "This is a real run of the tool at the top of this page, not a mock-up. The paste is the public-domain opening of “A Scandal in Bohemia” from *The Adventures of Sherlock Holmes* — the same sample the tool offers — and the after half is the Short, paragraph-mode summary the engine produced from that paste: 206 words in, 99 words out.",
+      "example": {
+        "sourceLabel": "Before — the pasted text (206 words, 11 sentences)",
+        "source": "To Sherlock Holmes she is always THE woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer—excellent for drawing the veil from men's motives and actions. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
+        "summaryLabel": "After — the summary the tool returned (99 words, Short setting)",
+        "summary": "It was not that he felt any emotion akin to love for Irene Adler. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
+        "note": "The scoring kept the sentences that carry the main ideas — the emotion aside, the trained-reasoner point, the instrument metaphor, the one-woman conclusion — and dropped the rest, whole and in their original order. Paste the sample into the tool above and you will get this same result."
+      }
+    },
+    {
+      "id": "ai-or-manual",
+      "title": "AI summary or manual summary?",
+      "body": "A machine summary and one you write yourself do different jobs well, so the honest comparison is about what each is for.",
+      "table": {
+        "caption": "The tool's summary against reading and writing your own",
+        "columns": ["", "This tool's summary", "Your own summary"],
+        "rows": [
+          {
+            "cells": [
+              "How it is made",
+              "Sentences scored and the main ideas kept, in seconds",
+              "You read the whole text and choose what matters yourself"
+            ]
+          },
+          {
+            "cells": [
+              "What it is best at",
+              "A quick, faithful shortening — a first pass, a recap to scan, a draft to check against the paste",
+              "A summary shaped to one purpose — a brief for your team, an abstract that carries your own reading"
+            ]
+          },
+          {
+            "cells": [
+              "Its honest limit",
+              "Extractive: a point that lived only in a dropped sentence can be missed",
+              "Slower, and your own emphasis shapes what survives"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Use both",
+          "body": "Run the tool for the first pass, then read its result against the paste and rewrite in your own words whatever you have to pass on. The machine part takes seconds; the judgment part stays yours."
+        }
+      ]
+    },
+    {
+      "id": "what-to-paste",
+      "title": "What text to paste: emails, notes, meeting minutes",
+      "body": "Short pastes are this page's home ground: an email thread, lecture or meeting notes, minutes, a chat log, a few paragraphs of anything written or received. They summarize here in one run, by the sentence scoring described above — and because the scoring works on whole sentences, complete paragraphs summarize better than a box of scattered bullet fragments.",
+      "items": [
+        {
+          "title": "How each type comes out",
+          "body": "In an email, the request and the deadline survive the cut. In notes, the definitions and the items that list something. In meeting minutes, the decisions and who owns each one — the content the keeps-and-drops table below calls the main ideas."
+        },
+        {
+          "title": "Longer text",
+          "body": "Long documents belong on the [article summarizer](/article-summarizer/), which takes the whole file and its headings as such. Or copy out the section you actually need and paste it here — a summary of the part that matters is usually the more useful one."
+        }
+      ]
     },
     {
       "id": "two-ways",
@@ -184,6 +249,14 @@
     {
       "question": "Can I use it to shorten text for a post or a blurb?",
       "answer": "Yes. To shorten text for social media or an intro paragraph, paste it, choose the short paragraph mode, and copy the result. If it is still too long, run the summary through again — a second pass shortens text further."
+    },
+    {
+      "question": "Is this an AI summarizer?",
+      "answer": "Yes. It runs the same engine as the site's AI summarizer: whole sentences are scored and the main-idea sentences kept — the extractive method — executed entirely on your device. What a cloud-based AI writer adds is new phrasing; this tool keeps the author's own sentences, which is what keeps it free and private."
+    },
+    {
+      "question": "Do I need to sign up?",
+      "answer": "No. There is no account, no sign-up and no email required: paste the text, choose a mode and a length, and copy the summary."
     }
   ]
 }
