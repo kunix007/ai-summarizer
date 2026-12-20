@@ -7,6 +7,7 @@ import type { LengthId, ShapeId } from "../../lib/summarize";
 import { EXAMPLE_PASSAGE } from "../../lib/example-passage";
 import {
   reportExport,
+  reportFirstPaidUse,
   reportTaskComplete,
   reportTaskError,
   reportTaskStart,
@@ -163,6 +164,9 @@ export function CloudSummary() {
       setStatus("success");
       setNote("Cloud summary ready. Copy it if you need it later.");
       reportTaskComplete("cloud-summary", { length: runLength, shape: runShape, words: runWords });
+      // The paid lane ran and returned a summary: the purchase delivered its
+      // first use (A23). One event per purchase, keyed by the plan that ran.
+      if (runPlan) reportFirstPaidUse(runPlan);
       jobRef.current = {
         tool: "cloud-summary",
         outcome: "ok",

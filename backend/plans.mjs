@@ -54,6 +54,12 @@ export function planLimitsPayload() {
         per_period: PLAN_LIMITS.plus.perPeriod,
         history_hours: PLAN_LIMITS.plus.historyHours,
         history_days: 30,
+        // Named keys so each selling claim is measurable (QA entitlement check):
+        // "a cleaner summary" (generations), "ready in seconds" (timeout),
+        // "come back to summaries you already made" (days kept).
+        summary_history_days: 30,
+        cleaner_summary_generations: PLAN_LIMITS.plus.perPeriod,
+        generation_timeout_seconds: 45,
       },
     },
     studio: {
@@ -64,6 +70,9 @@ export function planLimitsPayload() {
         per_period: PLAN_LIMITS.studio.perPeriod,
         history_hours: PLAN_LIMITS.studio.historyHours,
         history_days: 90,
+        summary_history_days: 90,
+        cleaner_summary_generations: PLAN_LIMITS.studio.perPeriod,
+        generation_timeout_seconds: 45,
       },
     },
   };

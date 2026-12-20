@@ -2,7 +2,7 @@
   "title": "Free Text Summarizer – Paste Text, Copy Summary",
   "description": "A free text summarizer that runs on the same engine as our AI summarizer. Paste English text, pick a summary length, and copy the result. No account needed.",
   "h1": "Text Summarizer",
-  "heroText": "Paste English text, choose a summary length, and copy the shorter version in seconds.",
+  "heroText": "The free text summarizer built into this page: paste text, get an instant summary you can copy, no sign-up.",
   "ctas": [
     {
       "label": "Summarize your text",
@@ -12,6 +12,108 @@
   ],
   "sections": [
     {
+      "id": "ai-summarizer-tool",
+      "title": "AI summarizer: this page is the free AI summary tool",
+      "body": "This page is the site's AI summarizer, free to use with nothing to install and no account to make. Paste text into the tool at the top, choose a length and a shape, and copy the summary. It is an AI text summarizer in the plainest sense: the scoring engine reads the paste, ranks every sentence and keeps the ones that carry the main ideas. What the paid plans add is a cloud rewrite of the same paste in new sentences — a different stage, not a second tool. If you came here to summarize text, AI scoring starts the job, and the checks in the section below are yours."
+    },
+    {
+      "id": "paste-types",
+      "title": "Text types and lengths to paste",
+      "body": "The scorer works on whole sentences, so running prose — emails, notes, minutes, a few article paragraphs — summarizes better than scattered bullet fragments. Length decides the run, and the table shows what each band does.",
+      "table": {
+        "caption": "How long a paste fits, and what to do past the cap",
+        "columns": ["Paste length", "What the tool does", "What to do"],
+        "rows": [
+          {
+            "cells": [
+              "Up to 300 words",
+              "One quick run; Short keeps roughly a fifth of the paste",
+              "Choose Short for a one-line recap, Medium to keep more"
+            ]
+          },
+          {
+            "cells": [
+              "300–1,200 words",
+              "The free run's home ground; the word count beside the input tracks the paste live",
+              "Pick Short, Medium or Long by how much you need back"
+            ]
+          },
+          {
+            "cells": [
+              "Over 1,200 words",
+              "The first 1,200 words are summarized, and the count still shows the paste's true size",
+              "Split the paste and run it in parts, or sign in on a paid plan — Plus lifts the cap to 8,000 words, Studio to 15,000"
+            ]
+          }
+        ]
+      }
+    },
+    {
+        "id": "multilingual",
+        "title": "Summarizing Chinese and other multilingual text",
+        "body": "The engine is tuned on English: sentence splitting follows English punctuation and spacing, and the word count reads space-separated words. Chinese, Japanese and other unspaced text can therefore count oddly and split into fewer, longer sentences, so the selection is weaker than for English.",
+        "items": [
+          {
+            "title": "Separate the sentences",
+            "body": "The honest way to work with it here is to paste the text with a space or line break between sentences — each sentence is then counted and scored on its own."
+          },
+          {
+            "title": "Read against the paste",
+            "body": "Treat the result as a first pass, read against the paste."
+          },
+          {
+            "title": "Translate first for the cloud rewrite",
+            "body": "The paid cloud summary carries the same caveat: its rewrite is written in English, so a paste that is mostly another language should be translated first for a dependable result."
+          }
+        ]
+      },
+    {
+      "id": "check-the-summary",
+      "title": "How to check the summary kept the main points",
+      "body": "Extractive keeping makes checking cheap: every sentence in the result is a sentence from your paste, so a quick pass confirms what survived. Four checks catch most misses.",
+      "items": [
+        {
+          "title": "Check the names, numbers and dates",
+          "body": "Scoring favors sentences that hold them; their absence from the result is the first sign of a missed main idea."
+        },
+        {
+          "title": "Read against the framing",
+          "body": "Compare the result with the paste's first and last paragraphs — the sentences that frame a text are where a missed main idea usually shows."
+        },
+        {
+          "title": "Run a second pass",
+          "body": "Switch length or shape and run again. Comparing two passes costs nothing and shows what the first cut dropped."
+        },
+        {
+          "title": "Scan the missed-points list",
+          "body": "The result panel lists the sentences the scoring left out — a quick scan there confirms nothing important was dropped."
+        }
+      ]
+    },
+    {
+      "id": "no-signup",
+      "title": "No sign-up, and the paste is not stored",
+      "body": "The free run happens on this device: the paste never leaves the browser, no account is asked for, and nothing is written to a server — close the tab and the paste and the result are gone. The one exception is the paid cloud summary: a signed-in generation sends the paste to the site's server, because a rewrite in new sentences cannot be made without it, and that summary is kept for the plan's retention window so you can reopen it. Free extract, no storage; paid cloud generation, the exception stated plainly."
+    },
+    {
+      "id": "rewrite-difference",
+      "title": "FAQ: how this differs from rewriting paragraph by paragraph",
+      "items": [
+        {
+          "title": "Does it rewrite my paragraphs?",
+          "body": "No. Rewriting — new sentences in new words — is what the paid cloud summary does. This tool keeps the author's own sentences and drops the rest, which is why the result reads as a shortened original rather than new prose about it."
+        },
+        {
+          "title": "Which should I use?",
+          "body": "Keep the extract when the wording must stay traceable — quotes, facts, minutes. Choose the rewrite when you need prose you can pass on without editing."
+        },
+        {
+          "title": "Is this text summarizer AI or a keyword cut?",
+          "body": "It is the same scoring engine the site's AI summarizer runs: sentences ranked by subject-matter coverage, named entities and position — not a keyword-frequency cut."
+        }
+      ]
+    },
+    {
       "id": "what-it-is",
       "title": "What this text summarizer is",
       "body": "A free text summarizer for pasted English text. Paste up to 1,200 words, choose a paragraph or a key-points summary in short, medium or long, and copy the result. The summarizing runs on your device, the paste is not uploaded, and no account is needed."
@@ -19,7 +121,25 @@
     {
       "id": "how-it-works",
       "title": "How this AI summarizer works",
-      "body": "This page and the site's AI summarizer are the same engine, and the method behind every result is sentence scoring. The paste is split into sentences; each one is scored for the signals that mark a main idea — how much of the text's subject matter it carries, whether it holds names, numbers or dates, and where it sits in the paste — and the highest-scoring sentences are kept, whole and in their original order, as the summary. Because the sentences come from your text rather than being rewritten, the result is a shortened version of what you gave it, not new prose written about it. That is the honest character of an extractive method, and it is why the caveat below — read the result against the paste before you rely on it — is part of this page."
+      "body": "This page and the site's AI summarizer are the same engine, and the method behind every result is sentence scoring. The four steps are the whole story:",
+      "items": [
+        {
+          "title": "Split",
+          "body": "The paste is divided into sentences, whole and in their original order."
+        },
+        {
+          "title": "Score",
+          "body": "Each sentence is scored for the signals that mark a main idea — how much of the text's subject matter it carries, whether it holds names, numbers or dates, and where it sits in the paste."
+        },
+        {
+          "title": "Keep",
+          "body": "The highest-scoring sentences are kept whole and in order, as the summary."
+        },
+        {
+          "title": "Show the method honestly",
+          "body": "Because the sentences come from your text rather than being rewritten, the result is a shortened version of what you gave it, not new prose written about it — that is the honest character of an extractive method, and it is why the caveat below — read the result against the paste before you rely on it — is part of this page."
+        }
+      ]
     },
     {
       "id": "before-after",
@@ -226,7 +346,12 @@
     {
       "id": "summarize-yours",
       "title": "Summarize your text now",
-      "body": "The tool is at the top of this page, preset and waiting. Scroll up, paste your English text, pick a mode and a length, and copy the summary. One limit to know before you paste: the engine scores whole sentences, so a box of scattered bullet fragments summarizes worse than running prose — paste complete paragraphs, not isolated lines. New to summarizing by hand? The guide [how to summarize an article](/how-to-summarize-an-article/) walks through the reader's steps first."
+      "body": "The tool is at the top of this page, preset and waiting. Scroll up, paste your English text, pick a mode and a length, and copy the summary. New to summarizing by hand? The guide [how to summarize an article](/how-to-summarize-an-article/) walks through the reader's steps first."
+    },
+    {
+      "id": "paste-above",
+      "title": "Paste your text into the input above",
+      "body": "The tool is at the top of this page: [paste your text in and summarize it free](#summarizer) — no account, no upload, the result in seconds."
     }
   ],
   "faq": [

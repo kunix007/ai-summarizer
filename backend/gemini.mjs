@@ -36,6 +36,9 @@ export async function generateCloudSummary({ apiKey, text, length, shape, env })
         "content-type": "application/json",
         authorization: `Bearer ${key}`,
       },
+      // "Ready in seconds, not after a wait": the same 45-second bound the
+      // plan contract reports as generation_timeout_seconds in GET /api/pay/plan.
+      signal: AbortSignal.timeout(45000),
       body: JSON.stringify({
         model: providerModel(env),
         temperature: 0.2,

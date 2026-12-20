@@ -146,7 +146,32 @@ export function reportToolUsed(tool: string, props: EventProps = {}) {
   reportEvent("tool_used", { tool, ...props });
 }
 
+// A price the visitor can see — the pricing page or a tool's offer card — is
+// the first step of the paid funnel. Once per `where` per page load.
+const priceViews = new Set<string>();
+
+/** Fired when a price becomes visible to the visitor (props {where}). */
+export function reportPriceView(where: string, moment?: string) {
+  if (priceViews.has(where)) return;
+  priceViews.add(where);
+  reportEvent("price_view", moment ? { where, moment } : { where });
+}
+
 /** Fired when the visitor exports the finished result (copy, download). */
 export function reportExport(tool: string, how: string) {
   reportEvent("export", { tool, attempt_id: lastAttemptId || `${tool}-unknown`, how });
+}
+
+// "First paid use" is the paid-funnel step after a purchase: the paid lane (a
+// Plus or Studio cloud generation) ran for the first time. Once per tier per
+// page load; a free or unknown plan never reports it.
+const paidPlansUsed = new Set<string>();
+
+/** Fired when the paid lane first runs after a purchase (props {plan}). */
+export function reportFirstPaidUse(plan: string | null | undefined) {
+  const tier = String(plan || "").toLowerCase();
+  if (tier !== "plus" && tier !== "studio") return;
+  if (paidPlansUsed.has(tier)) return;
+  paidPlansUsed.add(tier);
+  reportEvent("first_paid_use", { plan: tier });
 }
