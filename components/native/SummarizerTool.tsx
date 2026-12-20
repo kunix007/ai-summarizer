@@ -14,7 +14,7 @@ import {
 } from "../../lib/summarize";
 import { EXAMPLE_CREDIT, EXAMPLE_PASSAGE } from "../../lib/example-passage";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { reportExport, reportTaskComplete, reportTaskError, reportTaskStart, reportToolJob, reportToolUsed, type ToolJob } from "../../lib/report-event";
+import { reportExport, reportPriceView, reportTaskComplete, reportTaskError, reportTaskStart, reportToolJob, reportToolUsed, type ToolJob } from "../../lib/report-event";
 
 const extractive = capabilityContracts.find((item) => item.id === "extractive-summary");
 const LENGTHS: LengthId[] = ["short", "medium", "long"];
@@ -62,6 +62,14 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
     window.addEventListener("pagehide", onHide);
     return () => window.removeEventListener("pagehide", onHide);
   }, [flushJob]);
+
+  // The paid funnel's first step: a price on the screen. The limit moment is
+  // the offer card beside the input; the result moment is the line under a
+  // finished summary (never both — see the result offer's render condition).
+  useEffect(() => {
+    if (upgradeNote) reportPriceView("tool", "limit");
+    else if (status === "success" && output) reportPriceView("tool", "result");
+  }, [upgradeNote, status, output]);
 
   function onSourceChange(next: string) {
     if (next.trim().length > 0) reportToolUsed("extractive-summary", { words: countWords(next) });
@@ -250,10 +258,13 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
           </div>
           <p className="hint">{ui.freeHint}</p>
           {upgradeNote ? (
-            <p className="note" role="status" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="plus">
-              {upgradeNote}{" "}
-              <a href="/api/pay/checkout?plan=plus" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="plus">Get Plus — $7/month</a>
-            </p>
+            <div className="offer-card note" role="status" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="plus">
+              <p className="offer-line">
+                {ui.overLimitOffer}{" "}
+                <a href="/api/pay/checkout?plan=plus" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="plus">Get Plus — $7/month</a>
+              </p>
+              <p>{upgradeNote}</p>
+            </div>
           ) : null}
           {working ? (
             <div className="working-note" role="status">
@@ -313,10 +324,14 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
                       </span>
                     </div>
                   </div>
-                  <p className="cloud" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="plus">
-                    {ui.cleaner}{" "}
-                    <a href="/api/pay/checkout?plan=plus" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="plus">Get Plus — $7/month</a>
-                  </p>
+                  {/* One Plus call to action per view: when the paste is over
+                      the free stop, the limit card above already offers Plus. */}
+                  {!upgradeNote ? (
+                    <p className="cloud" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="plus">
+                      {ui.cleaner}{" "}
+                      <a href="/api/pay/checkout?plan=plus" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="plus">Get Plus — $7/month</a>
+                    </p>
+                  ) : null}
                 </>
               ) : null}
             </div>

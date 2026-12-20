@@ -9,21 +9,18 @@ function SummaryFlowFigure() {
     <figure className="summary-flow" aria-label="From pasted text to an extractive summary">
       <ol className="summary-flow-steps">
         <li>
-          <span className="summary-flow-index" aria-hidden="true">01</span>
           <span className="summary-flow-name">Your text</span>
           <span className="summary-flow-lines" aria-hidden="true">
             <span /><span /><span /><span /><span /><span />
           </span>
         </li>
         <li>
-          <span className="summary-flow-index" aria-hidden="true">02</span>
           <span className="summary-flow-name">Score whole sentences</span>
           <span className="summary-flow-lines summary-flow-scored" aria-hidden="true">
             <span /><span /><span /><span /><span />
           </span>
         </li>
         <li>
-          <span className="summary-flow-index" aria-hidden="true">03</span>
           <span className="summary-flow-name">Your summary</span>
           <span className="summary-flow-lines summary-flow-result" aria-hidden="true">
             <span /><span /><span />

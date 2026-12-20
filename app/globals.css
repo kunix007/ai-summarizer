@@ -710,15 +710,6 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
   background: var(--sheet);
   color: var(--ink);
 }
-.summary-flow-index {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.summary-flow-steps li:last-child .summary-flow-index { color: #6b5310; }
 .summary-flow-name { display: block; min-height: 44px; font-size: 15px; font-weight: 700; line-height: 1.45; }
 .summary-flow-lines { display: grid; gap: 6px; margin-top: 12px; }
 .summary-flow-lines > span {
@@ -770,7 +761,7 @@ main p { max-width: 80ch; }
 .ba-label { font-size: 14px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--secondary); margin: 18px 0 8px; }
 .ba-source, .ba-summary { margin: 0; padding: 14px 18px; border-radius: 8px; font-size: 15px; line-height: 1.55; }
 .ba-source { background: var(--surface-soft, var(--surface)); }
-.ba-summary { background: var(--sheet); color: var(--ink); border-left: 3px solid var(--accent); }
+.ba-summary { background: var(--sheet); color: var(--ink); }
 .ba-example figcaption { margin-top: 10px; }
 .how-steps { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 12px; }
 .how-steps li { background: var(--surface); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
@@ -781,7 +772,12 @@ main p { max-width: 80ch; }
    padding so the box never leaves the viewport on a narrow screen. */
 .how-return .btn, .home-close .btn { margin-left: calc(-1 * min(24px, clamp(16px, 4vw, 32px))); }
 .home-close { margin-top: var(--space-section); max-width: var(--measure-reading); }
-.page-updated { color: var(--text); font-size: 0.9rem; margin: 4px 0 0; max-width: var(--measure-reading); }
+.page-updated { color: var(--secondary); font-size: 0.9rem; margin: 4px 0 0; max-width: var(--measure-reading); }
+.page-updated time { color: inherit; opacity: 1; }
+.offer-card { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--surface); }
+.offer-card p { margin: 0 0 4px; max-width: 80ch; }
+.offer-card p:last-child { margin: 0; }
+.offer-card .offer-line { font-weight: 700; }
 .page-toc { margin: 16px 0 0; padding: 12px 16px; background: var(--surface); border-radius: 8px; max-width: var(--measure-reading); font-size: 0.95rem; }
 .page-toc a { color: var(--secondary); display: inline-block; margin: 2px 14px 2px 0; }
 .page-close { margin: 12px 0 4px; max-width: 62ch; font-size: 15px; line-height: 1.5; }
