@@ -146,11 +146,11 @@
       "title": "Real example: before and after",
       "body": "This is a real run of the tool at the top of this page, not a mock-up. The paste is the public-domain opening of “A Scandal in Bohemia” from *The Adventures of Sherlock Holmes* — the same sample the tool offers — and the after half is the Short, paragraph-mode summary the engine produced from that paste: 206 words in, 99 words out.",
       "example": {
-        "sourceLabel": "Before — the pasted text (206 words, 11 sentences)",
-        "source": "To Sherlock Holmes she is always THE woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer—excellent for drawing the veil from men's motives and actions. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
+        "sourceLabel": "Before — the pasted text (206 words, 11 sentences; excerpt)",
+        "source": "To Sherlock Holmes she is always THE woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. […] All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer—excellent for drawing the veil from men's motives and actions. […]",
         "summaryLabel": "After — the summary the tool returned (99 words, Short setting)",
         "summary": "It was not that he felt any emotion akin to love for Irene Adler. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
-        "note": "The scoring kept the sentences that carry the main ideas — the emotion aside, the trained-reasoner point, the instrument metaphor, the one-woman conclusion — and dropped the rest, whole and in their original order. Paste the sample into the tool above and you will get this same result."
+        "note": "The before half is an excerpt: it leaves out the four sentences the summary kept, so the after half can show them on their own. The scoring kept the sentences that carry the main ideas — the emotion aside, the trained-reasoner point, the instrument metaphor, the one-woman conclusion — and dropped the rest, whole and in their original order. Paste the sample into the tool above and you will get this same result."
       }
     },
     {
@@ -202,7 +202,7 @@
         },
         {
           "title": "Longer text",
-          "body": "Long documents belong on the [article summarizer](/article-summarizer/), which takes the whole file and its headings as such. Or copy out the section you actually need and paste it here — a summary of the part that matters is usually the more useful one."
+          "body": "Long documents belong on the [article summarizer](/article-summarizer/), which takes the whole file and its headings as such."
         }
       ]
     },
