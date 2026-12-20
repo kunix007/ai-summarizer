@@ -93,7 +93,21 @@
     {
       "id": "no-signup",
       "title": "No sign-up, and the paste is not stored",
-      "body": "The free run happens on this device: the paste never leaves the browser, no account is asked for, and nothing is written to a server — close the tab and the paste and the result are gone. The one exception is the paid cloud summary: a signed-in generation sends the paste to the site's server, because a rewrite in new sentences cannot be made without it, and that summary is kept for the plan's retention window so you can reopen it. Free extract, no storage; paid cloud generation, the exception stated plainly."
+      "body": "The free run happens on this device.",
+      "items": [
+        {
+          "title": "The paste never leaves the browser",
+          "body": "No account is asked for, and nothing is written to a server — close the tab and the paste and the result are gone."
+        },
+        {
+          "title": "The one exception is the paid cloud summary",
+          "body": "A signed-in generation sends the paste to the site's server, because a rewrite in new sentences cannot be made without it, and that summary is kept for the plan's retention window so you can reopen it."
+        },
+        {
+          "title": "Free extract, no storage",
+          "body": "Paid cloud generation, the exception stated plainly."
+        }
+      ]
     },
     {
       "id": "rewrite-difference",
