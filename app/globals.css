@@ -874,7 +874,7 @@ table.compare,
 .compare thead th,
 .compare-wrap thead th { background: #1c2433; color: #f4efe4; font-weight: 700; }
 .compare tbody th,
-.compare-wrap tbody th { font-weight: 700; min-width: 7.5rem; }
+.compare-wrap tbody th { font-weight: 700; min-width: 11rem; }
 .compare tbody tr,
 .compare-wrap tbody tr { background: #fffdf6; }
 .plan-row {

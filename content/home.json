@@ -25,7 +25,7 @@
     {
       "id": "tool",
       "title": "What you give, and get back",
-      "body": "Paste the passage, pick a length and a shape, then copy the short version. The free result is ready on this page.",
+      "body": "The paste-and-summarize tool that comes with this page: choose a length and a shape, and the summary is generated locally in your browser, ready to copy and use.",
       "items": [
         {
           "title": "Paste text",
@@ -64,6 +64,62 @@
           }
         ]
       }
+    },
+    {
+      "id": "ai-summarizer-explained",
+      "title": "Direct answer: what an AI summarizer is, and when to use one",
+      "paragraphs": [
+        "An AI summarizer is a tool that reads a text you give it and returns a shorter version that keeps the point. Queries written \"summarizer ai\", \"summarize ai\", \"ai summarize text\", \"ai text summarizer\" or \"ai summary generator\" all ask for the same job, and it splits into two kinds: an extractive engine picks the strongest sentences from your paste — the way the free tool on this page does, entirely on your device — while a rewriting generator returns the text in new sentences, which is what a paid cloud model adds. Either way, words go in and fewer words come back.",
+        "Use one whenever the text is longer than the time you have: a report before a meeting, a paper before you commit to reading it closely, your own draft that has run past its word count. A free article summarizer fits when you want the shorter version without an account or a card; an AI summary generator free of charge is exactly what the tool above is — paste, choose, copy. Reach for the rewriting kind only when you need brand-new sentences, and expect to check them, because a rewritten summary can drift from the source.",
+        "When not to use one: when the wording itself is the deliverable — a quotation, a legal clause, a poem — or when the text is already as short as it can be. A summarizer compresses; it does not decide for you what deserves to survive."
+      ]
+    },
+    {
+      "id": "checkable-example",
+      "title": "A checkable example: a public-domain original, and this engine's before and after",
+      "body": "Every claim on this page can be checked against one real text. The left column is the opening of *The Adventures of Sherlock Holmes* by Arthur Conan Doyle (1892), public domain — 206 words. The right column is exactly what this engine's Short summary returns from it: 4 of the 11 sentences kept, 99 words, nothing rewritten.",
+      "table": {
+        "caption": "Before and after: the original passage and this engine's Short summary",
+        "columns": [
+          "Before: the original (206 words)",
+          "After: this engine's Short summary (99 words)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "To Sherlock Holmes she is always THE woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer—excellent for drawing the veil from men's motives and actions. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
+              "It was not that he felt any emotion akin to love for Irene Adler. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verify-the-example",
+      "title": "How to check it: paste the original into the tool above and you should get the same summary",
+      "steps": [
+        {
+          "title": "Go to the tool at the top of this page",
+          "body": "The input sits in the first section, under the page's main heading."
+        },
+        {
+          "title": "Paste the original",
+          "body": "Copy the 206-word passage from the Before column above and paste it into the input. The word count beside the input should read 206."
+        },
+        {
+          "title": "Keep the defaults",
+          "body": "Leave Length on Short and Shape on Paragraph — those are the settings the After column was made with."
+        },
+        {
+          "title": "Run and compare",
+          "body": "Press Summarize. The result should read exactly like the After column above — the same four sentences, in the same order — because the same engine, on the same text, made both. If you change the length to Medium or Long, you get a longer cut of the same scoring, which is the behaviour to expect on your own pastes too."
+        }
+      ]
+    },
+    {
+      "id": "try-your-own-text",
+      "title": "Back to the tool above: try a text of your own",
+      "body": "The example was Doyle's; yours summarizes the same way. [Take an article, a draft or a set of notes back to the tool at the top of this page](#summarizer), paste it, pick Short, Medium or Long, and copy the result. This AI summarizer online runs in your browser: no account, no upload, and any paste up to the free cap gets its summary without a sign-up. That is the whole promise of an AI summary generator free of install and of fees — and on this page you have just verified it twice."
     },
     {
       "id": "free-ai-summarizer",
@@ -451,8 +507,8 @@
           "body": "If a sentence says the result applies only to one group, leave that sentence in the paste."
         },
         {
-          "title": "English only",
-          "body": "Other languages are not scored. Translate first if the source is not English."
+          "title": "English scores best",
+          "body": "The scorer is tuned on English prose. Chinese or Japanese text without spaces between sentences scores as one run — translate it first, or add a space between sentences so each one is scored on its own."
         }
       ]
     },
