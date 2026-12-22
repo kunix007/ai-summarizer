@@ -14,15 +14,19 @@
     {
       "id": "ai-summarizer-tool",
       "title": "AI summarizer: this page is the free AI summary tool",
-      "body": "This page is the site's AI summarizer, free to use with nothing to install and no account to make. Paste text into the tool at the top, choose a length and a shape, and copy the summary. It is an AI text summarizer in the plainest sense: the scoring engine reads the paste, ranks every sentence and keeps the ones that carry the main ideas. What the paid plans add is a cloud rewrite of the same paste in new sentences — a different stage, not a second tool. If you came here to summarize text, AI scoring starts the job, and the checks in the section below are yours."
+      "body": "This page is the site's AI summarizer, free to use with nothing to install and no account to make. Paste text into the tool at the top, choose a length and a shape, and copy the summary. It is an AI text summarizer in the plainest sense: the scoring engine reads the paste, ranks every sentence and keeps the ones that carry the main ideas. What the paid plans add is a cloud rewrite of the same paste in new sentences: a different stage, not a second tool. If you came here to summarize text, AI scoring starts the job, and the checks in the section below are yours."
     },
     {
       "id": "paste-types",
       "title": "Text types and lengths to paste",
-      "body": "The scorer works on whole sentences, so running prose — emails, notes, minutes, a few article paragraphs — summarizes better than scattered bullet fragments. Length decides the run, and the table shows what each band does.",
+      "body": "The scorer works on whole sentences, so running prose, such as emails, notes, minutes and a few article paragraphs, summarizes better than scattered bullet fragments. Length decides the run, and the table shows what each band does.",
       "table": {
         "caption": "How long a paste fits, and what to do past the cap",
-        "columns": ["Paste length", "What the tool does", "What to do"],
+        "columns": [
+          "Paste length",
+          "What the tool does",
+          "What to do"
+        ],
         "rows": [
           {
             "cells": [
@@ -42,31 +46,27 @@
             "cells": [
               "Over 1,200 words",
               "The first 1,200 words are summarized, and the count still shows the paste's true size",
-              "Split the paste and run it in parts, or sign in on a paid plan — Plus lifts the cap to 8,000 words, Studio to 15,000"
+              "Split the paste and run it in parts, or sign in on a paid plan: Plus lifts the cap to 8,000 words, Studio to 15,000"
             ]
           }
         ]
       }
     },
     {
-        "id": "multilingual",
-        "title": "Summarizing Chinese and other multilingual text",
-        "body": "The engine is tuned on English: sentence splitting follows English punctuation and spacing, and the word count reads space-separated words. Chinese, Japanese and other unspaced text can therefore count oddly and split into fewer, longer sentences, so the selection is weaker than for English.",
-        "items": [
-          {
-            "title": "Separate the sentences",
-            "body": "The honest way to work with it here is to paste the text with a space or line break between sentences — each sentence is then counted and scored on its own."
-          },
-          {
-            "title": "Read against the paste",
-            "body": "Treat the result as a first pass, read against the paste."
-          },
-          {
-            "title": "Translate first for the cloud rewrite",
-            "body": "The paid cloud summary carries the same caveat: its rewrite is written in English, so a paste that is mostly another language should be translated first for a dependable result."
-          }
-        ]
-      },
+      "id": "multilingual",
+      "title": "Summarizing Chinese and other multilingual text",
+      "body": "The engine is tuned on English: sentence splitting follows English punctuation and spacing, and the word count reads space-separated words. Chinese, Japanese and other unspaced text can therefore count oddly and split into fewer, longer sentences, so the selection is weaker than for English.",
+      "items": [
+        {
+          "title": "Separate the sentences",
+          "body": "The honest way to work with it here is to paste the text with a space or line break between sentences. Each sentence is then counted and scored on its own."
+        },
+        {
+          "title": "Translate first for the cloud rewrite",
+          "body": "The paid cloud summary carries the same caveat: its rewrite is written in English, so a paste that is mostly another language should be translated first for a dependable result."
+        }
+      ]
+    },
     {
       "id": "check-the-summary",
       "title": "How to check the summary kept the main points",
@@ -78,7 +78,7 @@
         },
         {
           "title": "Read against the framing",
-          "body": "Compare the result with the paste's first and last paragraphs — the sentences that frame a text are where a missed main idea usually shows."
+          "body": "Compare the result with the paste's first and last paragraphs: the sentences that frame a text are where a missed main idea usually shows."
         },
         {
           "title": "Run a second pass",
@@ -86,7 +86,7 @@
         },
         {
           "title": "Scan the missed-points list",
-          "body": "The result panel lists the sentences the scoring left out — a quick scan there confirms nothing important was dropped."
+          "body": "The result panel lists the sentences the scoring left out: a quick scan there confirms nothing important was dropped."
         }
       ]
     },
@@ -97,7 +97,7 @@
       "items": [
         {
           "title": "The paste never leaves the browser",
-          "body": "No account is asked for, and nothing is written to a server — close the tab and the paste and the result are gone."
+          "body": "No account is asked for, and nothing is written to a server. Close the tab and the paste and the result are gone."
         },
         {
           "title": "The one exception is the paid cloud summary",
@@ -106,24 +106,6 @@
         {
           "title": "Free extract, no storage",
           "body": "Paid cloud generation, the exception stated plainly."
-        }
-      ]
-    },
-    {
-      "id": "rewrite-difference",
-      "title": "FAQ: how this differs from rewriting paragraph by paragraph",
-      "items": [
-        {
-          "title": "Does it rewrite my paragraphs?",
-          "body": "No. Rewriting — new sentences in new words — is what the paid cloud summary does. This tool keeps the author's own sentences and drops the rest, which is why the result reads as a shortened original rather than new prose about it."
-        },
-        {
-          "title": "Which should I use?",
-          "body": "Keep the extract when the wording must stay traceable — quotes, facts, minutes. Choose the rewrite when you need prose you can pass on without editing."
-        },
-        {
-          "title": "Is this text summarizer AI or a keyword cut?",
-          "body": "It is the same scoring engine the site's AI summarizer runs: sentences ranked by subject-matter coverage, named entities and position — not a keyword-frequency cut."
         }
       ]
     },
@@ -143,7 +125,7 @@
         },
         {
           "title": "Score",
-          "body": "Each sentence is scored for the signals that mark a main idea — how much of the text's subject matter it carries, whether it holds names, numbers or dates, and where it sits in the paste."
+          "body": "Each sentence is scored for the signals that mark a main idea: how much of the text's subject matter it carries, whether it holds names, numbers or dates, and where it sits in the paste."
         },
         {
           "title": "Keep",
@@ -151,20 +133,20 @@
         },
         {
           "title": "Show the method honestly",
-          "body": "Because the sentences come from your text rather than being rewritten, the result is a shortened version of what you gave it, not new prose written about it — that is the honest character of an extractive method, and it is why the caveat below — read the result against the paste before you rely on it — is part of this page."
+          "body": "Because the sentences come from your text rather than being rewritten, the result is a shortened version of what you gave it, not new prose written about it. That is the honest character of an extractive method, and it is why the page carries its one caveat, stated where you decide how to use the result."
         }
       ]
     },
     {
       "id": "before-after",
       "title": "Real example: before and after",
-      "body": "This is a real run of the tool at the top of this page, not a mock-up. The paste is the public-domain opening of “A Scandal in Bohemia” from *The Adventures of Sherlock Holmes* — the same sample the tool offers — and the after half is the Short, paragraph-mode summary the engine produced from that paste: 206 words in, 99 words out.",
+      "body": "This is a real run of the tool at the top of this page, not a mock-up. The paste is the public-domain opening of “A Scandal in Bohemia” from *The Adventures of Sherlock Holmes*, the same sample the tool offers, and the after half is the Short, paragraph-mode summary the engine produced from that paste: 206 words in, 99 words out.",
       "example": {
-        "sourceLabel": "Before — the pasted text (206 words, 11 sentences; excerpt)",
+        "sourceLabel": "Before: the pasted text (206 words, 11 sentences; excerpt)",
         "source": "To Sherlock Holmes she is always THE woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. […] All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer—excellent for drawing the veil from men's motives and actions. […]",
-        "summaryLabel": "After — the summary the tool returned (99 words, Short setting)",
+        "summaryLabel": "After: the summary the tool returned (99 words, Short setting)",
         "summary": "It was not that he felt any emotion akin to love for Irene Adler. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.",
-        "note": "The before half is an excerpt: it leaves out the four sentences the summary kept, so the after half can show them on their own. The scoring kept the sentences that carry the main ideas — the emotion aside, the trained-reasoner point, the instrument metaphor, the one-woman conclusion — and dropped the rest, whole and in their original order. Paste the sample into the tool above and you will get this same result."
+        "note": "The before half is an excerpt: it leaves out the four sentences the summary kept, so the after half can show them on their own. The scoring kept the sentences that carry the main ideas, the emotion aside, the trained-reasoner point, the instrument metaphor and the one-woman conclusion, and dropped the rest, whole and in their original order. Paste the sample into the tool above and you will get this same result."
       }
     },
     {
@@ -173,7 +155,11 @@
       "body": "A machine summary and one you write yourself do different jobs well, so the honest comparison is about what each is for.",
       "table": {
         "caption": "The tool's summary against reading and writing your own",
-        "columns": ["", "This tool's summary", "Your own summary"],
+        "columns": [
+          "",
+          "This tool's summary",
+          "Your own summary"
+        ],
         "rows": [
           {
             "cells": [
@@ -185,8 +171,8 @@
           {
             "cells": [
               "What it is best at",
-              "A quick, faithful shortening — a first pass, a recap to scan, a draft to check against the paste",
-              "A summary shaped to one purpose — a brief for your team, an abstract that carries your own reading"
+              "A quick, faithful shortening: a first pass, a recap to scan, a draft to check against the paste",
+              "A summary shaped to one purpose: a brief for your team, an abstract that carries your own reading"
             ]
           },
           {
@@ -208,11 +194,11 @@
     {
       "id": "what-to-paste",
       "title": "What text to paste: emails, notes, meeting minutes",
-      "body": "Short pastes are this page's home ground: an email thread, lecture or meeting notes, minutes, a chat log, a few paragraphs of anything written or received. They summarize here in one run, by the sentence scoring described above — and because the scoring works on whole sentences, complete paragraphs summarize better than a box of scattered bullet fragments.",
+      "body": "Short pastes are this page's home ground: an email thread, lecture or meeting notes, minutes, a chat log, a few paragraphs of anything written or received. They summarize here in one run, by the sentence scoring described above, and because the scoring works on whole sentences, complete paragraphs summarize better than a box of scattered bullet fragments.",
       "items": [
         {
           "title": "How each type comes out",
-          "body": "In an email, the request and the deadline survive the cut. In notes, the definitions and the items that list something. In meeting minutes, the decisions and who owns each one — the content the keeps-and-drops table below calls the main ideas."
+          "body": "In an email, the request and the deadline survive the cut. In notes, the definitions and the items that list something. In meeting minutes, the decisions and who owns each one, the content the keeps-and-drops table below calls the main ideas."
         },
         {
           "title": "Longer text",
@@ -226,7 +212,11 @@
       "body": "This text summary generator gives you two output modes, and both are part of the same free run: a connected paragraph, or a bulleted list of key points from text. Pick the one that matches what you do with the summary next.",
       "table": {
         "caption": "Paragraph mode or key-points mode",
-        "columns": ["", "Paragraph mode", "Key-points mode"],
+        "columns": [
+          "",
+          "Paragraph mode",
+          "Key-points mode"
+        ],
         "rows": [
           {
             "cells": [
@@ -238,7 +228,7 @@
           {
             "cells": [
               "Choose it when",
-              "The summary is headed somewhere else — an email, a note, a section of a report",
+              "The summary is headed somewhere else: an email, a note, a section of a report",
               "You need to scan rather than read: meeting notes, a project brief, a stack of abstracts"
             ]
           },
@@ -254,17 +244,21 @@
       "items": [
         {
           "title": "Length, in either mode",
-          "body": "Short, medium and long set how much of the paste survives, and they behave the same in both modes. Short keeps roughly a fifth of the text; long keeps closer to half. Switch length and run again if the first result misses a point you were after — trying again costs nothing."
+          "body": "Short, medium and long set how much of the paste survives, and they behave the same in both modes. Short keeps roughly a fifth of the text; long keeps closer to half. Switch length and run again if the first result misses a point you were after. Trying again costs nothing."
         }
       ]
     },
     {
       "id": "keeps-drops",
-      "title": "What a good text summary keeps — and drops",
-      "body": "When you summarize text online, the quality lives in the selection rules — surveys of automatic text summarization treat the selection of sentences as the core of the extractive method ([Text Summarization Techniques: A Brief Survey](https://arxiv.org/abs/1707.02268)). These are this tool's, stated plainly so you can tell whether the result fits your job.",
+      "title": "What a good text summary keeps and drops",
+      "body": "When you summarize text online, the quality lives in the selection rules: surveys of automatic text summarization treat the selection of sentences as the core of the extractive method ([Text Summarization Techniques: A Brief Survey](https://arxiv.org/abs/1707.02268)). These are this tool's, stated plainly so you can tell whether the result fits your job.",
       "table": {
         "caption": "What stays and what goes",
-        "columns": ["Kind of content", "Stays or goes", "For example"],
+        "columns": [
+          "Kind of content",
+          "Stays or goes",
+          "For example"
+        ],
         "rows": [
           {
             "cells": [
@@ -299,18 +293,18 @@
       "items": [
         {
           "title": "One honest caveat",
-          "body": "The result is extractive: it keeps sentences from your original text rather than writing new ones — the distinction [automatic summarization](https://en.wikipedia.org/wiki/Automatic_summarization) draws between extractive and abstractive methods. That is what keeps it free and on your device, but a point that lived only in a dropped sentence can be missed, so read the result against the paste before you rely on it, and quote the original when a sentence has to be exact."
+          "body": "The result is extractive: it keeps sentences from your original text rather than writing new ones: the distinction [automatic summarization](https://en.wikipedia.org/wiki/Automatic_summarization) draws between extractive and abstractive methods. That is what keeps it free and on your device, but a point that lived only in a dropped sentence can be missed, so read the result against the paste before you rely on it, and quote the original when a sentence has to be exact."
         }
       ]
     },
     {
       "id": "how-to-use",
       "title": "How to use it",
-      "body": "The tool takes pasted text and nothing else — no file upload, no sign-up in any of the three steps.",
+      "body": "The tool takes pasted text and nothing else: no file upload, no sign-up in any of the three steps.",
       "items": [
         {
           "title": "Paste the text",
-          "body": "Copy your English text from anywhere — a PDF, an email thread, a web page, your own draft — and drop it into the box. The word count sits beside the input, so you can see where the paste stands against the cap."
+          "body": "Copy your English text from anywhere, a PDF, an email thread, a web page or your own draft, and drop it into the box. The word count sits beside the input, so you can see where the paste stands against the cap."
         },
         {
           "title": "Pick a mode and a length",
@@ -318,7 +312,7 @@
         },
         {
           "title": "Copy the summary",
-          "body": "The result lands in its own box with a copy button beside it. If it misses what you wanted, adjust the length and run it again — the result replaces the old one, and nothing is counted or used up by trying."
+          "body": "The result lands in its own box with a copy button beside it. If it misses what you wanted, adjust the length and run it again: the result replaces the old one, and nothing is counted or used up by trying."
         }
       ]
     },
@@ -328,24 +322,27 @@
       "body": "This page and the article page run the same engine, so the choice is about what you have in hand, not about quality.",
       "table": {
         "caption": "Which page for what you have",
-        "columns": ["What you have", "Where it goes"],
+        "columns": [
+          "What you have",
+          "Where it goes"
+        ],
         "rows": [
           {
             "cells": [
               "Lecture notes, an email exchange, a chat log, a description you wrote yourself",
-              "This page — raw text you copy and paste"
+              "This page: raw text you copy and paste"
             ]
           },
           {
             "cells": [
               "A few paragraphs copied out of a longer document",
-              "This page — short and mid-length pastes are its home ground"
+              "This page: short and mid-length pastes are its home ground"
             ]
           },
           {
             "cells": [
               "A long article, essay or paper as a whole file",
-              "The article summarizer — headings handled as such, for documents past what one paste box holds"
+              "The article summarizer: headings handled as such, for documents past what one paste box holds"
             ]
           }
         ]
@@ -353,7 +350,25 @@
       "items": [
         {
           "title": "The overlap",
-          "body": "A section copied out of a long report summarizes perfectly well here — copying out the part you actually need is often the better move, because the summary then covers what you care about. The whole 5,000-word document belongs on the article page."
+          "body": "A section copied out of a long report summarizes perfectly well here: copying out the part you actually need is often the better move, because the summary then covers what you care about. The whole 5,000-word document belongs on the article page."
+        }
+      ]
+    },
+    {
+      "id": "rewrite-difference",
+      "title": "FAQ: how this differs from rewriting paragraph by paragraph",
+      "items": [
+        {
+          "title": "Does it rewrite my paragraphs?",
+          "body": "No. Rewriting, new sentences in new words, is what the paid cloud summary does. This tool keeps the author's own sentences and drops the rest, which is why the result reads as a shortened original rather than new prose about it."
+        },
+        {
+          "title": "Which should I use?",
+          "body": "Keep the extract when the wording must stay traceable: quotes, facts, minutes. Choose the rewrite when you need prose you can pass on without editing."
+        },
+        {
+          "title": "Is this text summarizer AI or a keyword cut?",
+          "body": "It is the same scoring engine the site's AI summarizer runs: sentences ranked by subject-matter coverage, named entities and position, not a keyword-frequency cut."
         }
       ]
     },
@@ -365,17 +380,17 @@
     {
       "id": "paste-above",
       "title": "Paste your text into the input above",
-      "body": "The tool is at the top of this page: [paste your text in and summarize it free](#summarizer) — no account, no upload, the result in seconds."
+      "body": "The tool is at the top of this page: [paste your text in and summarize it free](#summarizer): no account, no upload, the result in seconds."
     }
   ],
   "faq": [
     {
       "question": "Is this text summarizer free to use?",
-      "answer": "Yes. Nothing is charged, and there is no cap on how many texts you can summarize in a day — the limits are per paste, not per day."
+      "answer": "Yes. Nothing is charged, and there is no cap on how many texts you can summarize in a day: the limits are per paste, not per day."
     },
     {
       "question": "Does my text get sent to a server?",
-      "answer": "No. The summary runs entirely in your browser — the pasted text never leaves your device."
+      "answer": "No. The summary runs entirely in your browser: the pasted text never leaves your device."
     },
     {
       "question": "What languages does it support?",
@@ -383,15 +398,15 @@
     },
     {
       "question": "How long can the text be?",
-      "answer": "The per-paste limit is stated above. For longer text, copy out the section you actually need — a summary of the part that matters is usually more useful anyway."
+      "answer": "The per-paste limit is stated above. For longer text, copy out the section you actually need: a summary of the part that matters is usually more useful anyway."
     },
     {
       "question": "Can I use it to shorten text for a post or a blurb?",
-      "answer": "Yes. To shorten text for social media or an intro paragraph, paste it, choose the short paragraph mode, and copy the result. If it is still too long, run the summary through again — a second pass shortens text further."
+      "answer": "Yes. To shorten text for social media or an intro paragraph, paste it, choose the short paragraph mode, and copy the result. If it is still too long, run the summary through again: a second pass shortens text further."
     },
     {
       "question": "Is this an AI summarizer?",
-      "answer": "Yes. It runs the same engine as the site's AI summarizer: whole sentences are scored and the main-idea sentences kept — the extractive method — executed entirely on your device. What a cloud-based AI writer adds is new phrasing; this tool keeps the author's own sentences, which is what keeps it free and private."
+      "answer": "Yes. It runs the same engine as the site's AI summarizer: whole sentences are scored and the main-idea sentences kept, the extractive method, executed entirely on your device. What a cloud-based AI writer adds is new phrasing; this tool keeps the author's own sentences, which is what keeps it free and private."
     },
     {
       "question": "Do I need to sign up?",
