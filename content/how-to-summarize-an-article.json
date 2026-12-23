@@ -15,7 +15,8 @@
       "id": "summarize-for-me",
       "title": "Summarize it for me: paste the article, get the summary",
       "body": "Yes — paste an English article into the free summarizer below. It reads the paste in your browser and returns a shortened, copy-ready summary in seconds: no sign-up, and nothing leaves your device. The same tool lives on the site's [AI text summarizer](/text-summarizer/) page as well, if you would rather open it there. How it works, what it keeps and where the limits sit are answered in the FAQ at the bottom of this page.",
-      "tocLabel": "Free tool"
+      "tocLabel": "Free tool",
+      "embedTool": true
     },
     {
       "id": "worked-example",
@@ -69,7 +70,7 @@
     {
       "id": "hands-on",
       "title": "Hands-on: summarize an article with the free tool",
-      "body": "When the article is longer than the time you have, let the tool make the first extract and spend your minutes checking it instead of writing it. The free [text summarizer](/text-summarizer/) is the same tool that runs at the top of the home page: paste English text up to 1,200 words, pick a length, and it lifts the sentences that carry the argument in their original order — on your device, with no sign-up, and nothing saved, so copy the result before you leave the page. The word limit is shown next to the input as you type; if an article runs past it, summarize it in two passes and merge the extracts, or use the [article summarizer](/article-summarizer/), the same engine preset for long pieces.",
+      "body": "When the article is longer than the time you have, let the tool make the first extract and spend your minutes checking it instead of writing it. The free [text summarizer](/text-summarizer/) is the same tool that runs at the top of the home page: paste English text up to 1,200 words, pick a length, and it lifts the sentences that carry the argument in their original order — on your device, with no sign-up, and nothing saved, so copy the result before you leave the page. The word limit is shown next to the input as you type; if an article runs past it, summarize it in two passes and merge the extracts, or use the [free article summarizer](/article-summarizer/), the same engine preset for long pieces.",
       "items": [
         {
           "title": "What you get",
