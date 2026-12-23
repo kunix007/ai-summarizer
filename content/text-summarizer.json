@@ -355,6 +355,16 @@
       ]
     },
     {
+      "id": "summarize-yours",
+      "title": "Summarize your text now",
+      "body": "The tool is at the top of this page, preset and waiting. Scroll up, paste your English text, pick a mode and a length, and copy the summary. New to summarizing by hand? The guide [how to summarize an article](/how-to-summarize-an-article/) walks through the reader's steps first."
+    },
+    {
+      "id": "paste-above",
+      "title": "Paste your text into the input above",
+      "body": "The tool is at the top of this page: [paste your text in and summarize it free](#summarizer): no account, no upload, the result in seconds."
+    },
+    {
       "id": "rewrite-difference",
       "title": "FAQ: how this differs from rewriting paragraph by paragraph",
       "items": [
@@ -371,16 +381,6 @@
           "body": "It is the same scoring engine the site's AI summarizer runs: sentences ranked by subject-matter coverage, named entities and position, not a keyword-frequency cut."
         }
       ]
-    },
-    {
-      "id": "summarize-yours",
-      "title": "Summarize your text now",
-      "body": "The tool is at the top of this page, preset and waiting. Scroll up, paste your English text, pick a mode and a length, and copy the summary. New to summarizing by hand? The guide [how to summarize an article](/how-to-summarize-an-article/) walks through the reader's steps first."
-    },
-    {
-      "id": "paste-above",
-      "title": "Paste your text into the input above",
-      "body": "The tool is at the top of this page: [paste your text in and summarize it free](#summarizer): no account, no upload, the result in seconds."
     }
   ],
   "faq": [
