@@ -676,6 +676,10 @@ html[data-state="result"] .sheet { animation: sheet-in 0.2s ease; }
    runner. */
 :root { --measure-reading: 640px; }
 .account-block, .how-block, .vs-block { margin: var(--space-section) auto 0; max-width: var(--measure-reading); }
+/* How-block headings run long (the longest approved headline is 18 words), so
+   they take the scale's 22px step: at 28px the longest one sets in three lines
+   in the 640px reading column, at 22px it sets in two. */
+.how-block h2 { font-size: 22px; }
 .cloud-tool > h2, .cloud-lead, .cloud-note, .word-count, .example-credit, .count { max-width: var(--measure-reading); }
 
 /* The text summarizer's code-drawn reduction diagram: full paragraphs enter,
