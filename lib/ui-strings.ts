@@ -41,7 +41,7 @@ const primary = {
   copy: "Copy it",
   copied: "Copied",
   copyFailed: "Copy failed. Select the summary and copy it yourself.",
-  cleaner: "Get Plus — $7/month: one cleaner cloud summary on a paid plan.",
+  cleaner: "Free keeps a local extract up to the 1,200-word stop, on this device. Plus, $7/month, writes cloud summaries in seconds — up to 8,000 words a paste.",
   cleanerHint: "A paid plan sends this paste to the server for one generated summary.",
   cleanerWorking: "Writing a cleaner version",
   cleanerNeedsPlan: "A paid plan writes one cleaner version of this paste.",
