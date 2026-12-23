@@ -151,7 +151,7 @@
     },
     {
       "question": "What if the article is longer than the tool's 1,200-word limit?",
-      "answer": "Split it. Summarize the first part, then the second, and merge the two extracts — sentence order still matches the article because each extract keeps its own order. For a long report or paper, the [article summarizer](/article-summarizer/) guide covers what to keep and drop on longer text with the same engine."
+      "answer": "Split it. Summarize the first part, then the second, and merge the two extracts — sentence order still matches the article because each extract keeps its own order. For a long report or paper, the article summarizer guide covers what to keep and drop on longer text with the same engine."
     },
     {
       "question": "Which languages does the free summarizer work on?",
