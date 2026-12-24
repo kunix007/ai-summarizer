@@ -135,7 +135,17 @@ export function HomePage({ content, config }: NativeRouteProps) {
                   </>
                 )}
                 {section.steps?.length ? (
-                  <ol className="how-steps">
+                  <ol
+                    className={
+                      section.id === "verify-the-example"
+                        ? "how-steps steps-check"
+                        : section.id === "example"
+                          ? "how-steps steps-flow"
+                          : section.id === "prepare"
+                            ? "how-steps steps-sheet"
+                            : "how-steps"
+                    }
+                  >
                     {section.steps.map((step) => (
                       <li key={step.title || step.body}>
                         {step.title ? <strong>{renderCopy(step.title)}. </strong> : null}
