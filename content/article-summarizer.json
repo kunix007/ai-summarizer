@@ -95,6 +95,25 @@
       "id": "summarize-now",
       "title": "Summarize your article",
       "body": "The [text summarizer](/text-summarizer/) is open, free, and waiting for your paste. Want the method behind the summary first? The guide [how to summarize an article](/how-to-summarize-an-article/) covers it step by step, and the [text summarizer](/text-summarizer/) is the same engine's general entry point for any paste."
+    },
+    {
+      "id": "summarize-ai",
+      "title": "Summarize an article with AI (or ask it to summarize for you)",
+      "body": "Whether you searched “summarize ai”, “summarize article” or “summarize an article for me”, the act behind all three is the same: put the article's text in front of a summarizer and take the short version out. Typing “summarize ai” into a search box and pasting the article into the tool are one move, not two — the tool on this site does it free, in seconds, with no sign-up: no account, no email, no card, and the paste never leaves your browser.",
+      "items": [
+        {
+          "title": "“Summarize article”",
+          "body": "The most general of the three searches, with the most direct answer: paste the article's text and the engine lifts the sentences that carry it, so you get a shorter version you can copy in one click."
+        },
+        {
+          "title": "“Summarize an article for me”",
+          "body": "The fastest route is three beats: paste the article's text, take the extractive summary it hands back, then verify it by spot-checking the sentences you plan to quote against the original — every sentence in an extractive summary is the author's own words, so the check takes seconds."
+        },
+        {
+          "title": "Want the method, not just the result?",
+          "body": "The guide [how to summarize an article step by step](/how-to-summarize-an-article/) walks the manual version in full, and the [free AI summarizer](/) is open at the top of the home page whenever you would rather let the tool do it."
+        }
+      ]
     }
   ],
   "faq": [
