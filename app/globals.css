@@ -772,14 +772,13 @@ main p { max-width: 80ch; }
 /* Home page step variety: three of the page's sections carried the same
    equal-card grid, so each of these three gets its own shared treatment
    (the base .how-steps card grid stays for every other page). */
-/* #verify-the-example: a check list — accent round counters on a hairline
-   rail, no card surfaces. */
+/* #verify-the-example: a check list — accent round counters, no card
+   surfaces; items separate by space, no divider lines. */
 .steps-check { gap: 0; max-width: 80ch; counter-reset: step; }
 .steps-check li {
   background: none; border-radius: 0; display: block;
   padding: 14px 16px 14px 46px; position: relative; counter-increment: step;
 }
-.steps-check li + li { border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent); }
 .steps-check li::before {
   content: counter(step);
   position: absolute; left: 0; top: 16px;
@@ -793,13 +792,11 @@ main p { max-width: 80ch; }
    media figure, so the steps drop their surfaces and read as text. */
 .steps-flow { gap: 0; max-width: 80ch; list-style: decimal; }
 .steps-flow li { background: none; border-radius: 0; display: list-item; padding: 12px 0; }
-.steps-flow li + li { border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent); }
 .steps-flow li::marker { color: var(--yellow); font-weight: 700; }
-/* #prepare: one single sheet — the four steps share one surface with hairline
-   dividers instead of four equal cards. */
+/* #prepare: one single sheet — the four steps share one surface, separated by
+   space instead of hairline dividers (no lines between list items). */
 .steps-sheet { gap: 0; max-width: 80ch; background: var(--surface); border-radius: 12px; padding: 4px 20px; }
 .steps-sheet li { background: none; border-radius: 0; padding: 14px 0; }
-.steps-sheet li + li { border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent); }
 .how-return { margin-top: 36px; max-width: 80ch; }
 .how-return a { color: var(--yellow); min-height: 44px; display: inline-flex; align-items: center; }
 /* A page-level button's label starts at the shared text edge, not 24px in
