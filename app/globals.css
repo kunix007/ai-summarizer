@@ -3,6 +3,7 @@
   --surface: #243044;
   --text: #f4f0e6;
   --accent: #e6b325;
+  --on-accent: #1c2433;
   --secondary: #d7c4a3;
   --ink: #1c2433;
   --sheet: #f7f3ea;
@@ -871,6 +872,9 @@ main p { max-width: 80ch; }
 .compare-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  /* The scroller owns its width: the table's min-content (nowrap headers)
+     must not widen the page columns on small screens. */
+  contain: inline-size;
 }
 table.compare,
 .compare table {
@@ -1256,8 +1260,11 @@ p.plan-mark {
 /* Planned page media (asset plan): a short band under the tool area, a
    full-width figure in the example section, side figures beside the items
    they illustrate. */
-.section-media { margin: 18px 0 0; }
-.section-media img { display: block; width: 100%; border-radius: 8px; }
+/* inline-size containment keeps an image's intrinsic width from feeding the
+   ancestors' min-content sizing (a 1004px photo widened the whole page at
+   320px); width:100% + height:auto then fit it to the real column. */
+.section-media { margin: 18px 0 0; contain: inline-size; }
+.section-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .section-media figcaption { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--secondary); }
 .media-band img { max-height: 190px; object-fit: cover; }
 .media-full img { max-height: 460px; object-fit: cover; }

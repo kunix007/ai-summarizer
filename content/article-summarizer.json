@@ -114,6 +114,11 @@
           "body": "The guide [how to summarize an article](/how-to-summarize-an-article/) walks the manual version in full."
         }
       ]
+    },
+    {
+      "id": "summarize-this-article",
+      "title": "Summarize this article in three steps",
+      "body": "Searching \"summarize this article\" or \"summarize this article for me\"? The answer takes seconds: paste the article's text into the tool — the one waiting at the top of the [AI summarizer](/) home page, or the [text summarizer](/text-summarizer/) for any paste — and a shorter version comes straight back, free and with no account. Three steps: paste the article text, pick a length, copy the summary. Prefer to write it in your own words? The guide [how to summarize an article](/how-to-summarize-an-article/) covers the manual method step by step."
     }
   ],
   "faq": [
