@@ -1,7 +1,8 @@
-import { countWords, limitsFor, normalizeTier, periodActive } from "./plans.mjs";
+import { FREE_LIMITS, countWords, limitsFor, normalizeTier, periodActive } from "./plans.mjs";
 import { generateCloudSummary } from "./gemini.mjs";
 import { readSession } from "./auth.mjs";
 import { json, readJson } from "./http.mjs";
+import { recordTrialTask } from "./trial-task.mjs";
 
 const LENGTHS = new Set(["short", "medium", "long"]);
 const SHAPES = new Set(["paragraph", "points"]);
@@ -27,6 +28,32 @@ function rowToItem(row) {
     retain_until: row.retain_until,
     words: row.word_count,
   };
+}
+
+// Server-only settlement of one logical job into shipsite_events
+// (backend/trial-task.mjs). access is read from the entitlement actually
+// reserved above (a known tier with an active paid period; this site sells
+// no packs, and nothing is inferred from the lane, price or the current
+// plan). cost_micros stays null: the provider call returns no priced usage
+// and no token price is invented. covered_from stays null: measurement
+// under this policy starts with this version, so no earlier continuous
+// coverage can be claimed. Telemetry never breaks the visitor's job.
+async function settleTrialTask(env, { stableJobId, access, outcome, hit = 0 }) {
+  try {
+    await recordTrialTask(env, {
+      projectId: env?.SHIPSITE_PROJECT_ID || null,
+      stableJobId,
+      access,
+      outcome,
+      costMicros: null,
+      allowance: FREE_LIMITS.cloudGenerations,
+      hit,
+      coveredFrom: null,
+      path: "/api/summary",
+    });
+  } catch {
+    // Measurement is best-effort.
+  }
 }
 
 function samplePlanState(request) {
@@ -68,8 +95,24 @@ export async function handleSummary(request, env) {
   const tier = normalizeTier(session.plan);
   const limits = limitsFor(tier);
   if (!tier || !limits || !periodActive(session)) {
+    // A signed-in account on a plan that grants no cloud generations has
+    // reached its free limit (0 per 30 days) with this attempt: one
+    // trial_task row per account records the hit (INSERT OR IGNORE keeps it
+    // at one). A paid plan past its period is a lapse, not the free limit,
+    // so it records nothing.
+    if (!tier && env?.DB) {
+      await settleTrialTask(env, {
+        stableJobId: `free_limit:${session.id}`,
+        access: "free",
+        outcome: "error",
+        hit: 1,
+      });
+    }
     return json({ error: "plan_required", detail: "A paid plan is required for a cloud summary." }, 403);
   }
+  // Access, from the entitlement actually reserved above: only a paid tier
+  // with an active period gets past the check, so a job here is paid.
+  const access = tier && periodActive(session) ? "paid" : "free";
   const words = countWords(source);
   if (words > limits.words) {
     return json({ error: "word_limit_exceeded", detail: "This paste is over the plan word limit." }, 400);
@@ -151,6 +194,7 @@ export async function handleSummary(request, env) {
     summary = await generateCloudSummary({ apiKey, text: source, length, shape, env });
   } catch (error) {
     await env.DB.prepare("DELETE FROM cloud_summaries WHERE id = ? AND status = 'pending'").bind(id).run();
+    await settleTrialTask(env, { stableJobId: id, access, outcome: "error" });
     const code = error?.code === "provider_failed" ? "provider_failed" : "provider_failed";
     return json({ error: code, detail: "The summary service did not return a summary." }, 502);
   }
@@ -158,6 +202,9 @@ export async function handleSummary(request, env) {
   await env.DB.prepare("UPDATE cloud_summaries SET summary_text = ?, status = 'complete' WHERE id = ?")
     .bind(summary, id)
     .run();
+  // Usable delivery: generateCloudSummary only resolves with a non-empty
+  // summary, so a settled job here is outcome ok.
+  await settleTrialTask(env, { stableJobId: id, access, outcome: "ok" });
   return json({
     id,
     summary,
