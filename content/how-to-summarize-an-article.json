@@ -12,6 +12,47 @@
   ],
   "sections": [
     {
+      "id": "quick-answer",
+      "title": "Quick answer: how to summarize an article",
+      "body": "Read the whole piece, note each paragraph's main claim, pick the sentences that carry those claims, and stitch them into a short summary in your own order. That is the whole method — the four steps below spell it out, and the worked example shows what the extractive version of it keeps and drops.",
+      "tocLabel": "Quick answer",
+      "steps": [
+        {
+          "title": "Read the whole piece",
+          "body": "Once, end to end, before you write anything: the thesis often lands in the last paragraph, and summarizing from the first screen misses it. You are looking for the one claim the article exists to support."
+        },
+        {
+          "title": "Note each paragraph's main claim",
+          "body": "One line per paragraph, in your own words — what it argues, not what it mentions. Most paragraphs are evidence or example for a claim already on your list, so most lines collapse into the few that matter."
+        },
+        {
+          "title": "Pick the sentences that carry those claims",
+          "body": "Mark, in the article, the sentence that states each claim you are keeping. Everything else is support you can cut — this is exactly what an extractive summarizer does."
+        },
+        {
+          "title": "Stitch them into a short summary in your own order",
+          "body": "Join the marked sentences into one short paragraph, in the order that reads best, and rewrite any borrowed phrasing so it is yours. Check the result against the article before you rely on it."
+        }
+      ],
+      "example": {
+        "sourceLabel": "The passage — the opening of A Tale of Two Cities (1859), public domain",
+        "source": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair, we had everything before us, we had nothing before us, we were all going direct to Heaven, we were all going direct the other way—in short, the period was so far like the present period, that some of its noisiest authorities insisted on its being received, for good or for evil, in the superlative degree of comparison only.\n\nThere were a king with a large jaw and a queen with a plain face, on the throne of England; there were a king with a large jaw and a queen with a fair face, on the throne of France. In both countries it was clearer than crystal to the lords of the State preserves of loaves and fishes, that things in general were settled for ever.",
+        "summaryLabel": "Extractive summary — the 2 sentences kept, word for word",
+        "summary": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair, we had everything before us, we had nothing before us, we were all going direct to Heaven, we were all going direct the other way—in short, the period was so far like the present period, that some of its noisiest authorities insisted on its being received, for good or for evil, in the superlative degree of comparison only. In both countries it was clearer than crystal to the lords of the State preserves of loaves and fishes, that things in general were settled for ever.",
+        "note": "An example of extractive summarization: the two kept sentences are lifted verbatim from the passage, in the passage's own order, 145 of its 185 words. The first is a single 118-word sentence, so an extractive tool must keep it whole or lose it — and it carries the passage's claim that the period was so far like the present. Cut: the scene-setting sentence naming which king and which queen. Source: Charles Dickens, A Tale of Two Cities (1859), public domain — [read it in full on Project Gutenberg](https://www.gutenberg.org/ebooks/98)."
+      },
+      "items": [
+        {
+          "title": "Do it automatically",
+          "body": "[Use the article summarizer to do this automatically](/article-summarizer/) — paste the article, pick a length, and it lifts the sentences that carry the claims for you."
+        },
+        {
+          "title": "Or use the site's AI summarizer",
+          "body": "The [AI summarizer](/), the same tool at the top of the home page, runs the same extraction on any pasted English text."
+        }
+      ]
+    },
+    {
       "id": "summarize-for-me",
       "title": "Summarize it for me: paste the article, get the summary",
       "body": "Yes — paste an English article into the free summarizer below. It reads the paste in your browser and returns a shortened, copy-ready summary in seconds: no sign-up, and nothing leaves your device. The same tool lives on the site's [AI text summarizer](/text-summarizer/) page as well, if you would rather open it there. How it works, what it keeps and where the limits sit are answered in the FAQ at the bottom of this page.",

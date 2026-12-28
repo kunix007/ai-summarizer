@@ -50,6 +50,16 @@ export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRo
                 <p key={i}>{renderCopy(paragraph)}</p>
               ))}
               {section.embedTool ? <SummarizerTool ui={ui} /> : null}
+              {section.steps?.length ? (
+                <ol className="how-steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <strong>{step.title}</strong>
+                      {step.body ? <span>{renderCopy(step.body)}</span> : null}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
               {section.example ? (
                 <figure className="ba-example">
                   <div className="ba-label">{section.example.sourceLabel}</div>
@@ -60,16 +70,6 @@ export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRo
                     <figcaption>{renderCopy(section.example.note)}</figcaption>
                   ) : null}
                 </figure>
-              ) : null}
-              {section.steps?.length ? (
-                <ol className="how-steps">
-                  {section.steps.map((step) => (
-                    <li key={step.title}>
-                      <strong>{step.title}</strong>
-                      {step.body ? <span>{renderCopy(step.body)}</span> : null}
-                    </li>
-                  ))}
-                </ol>
               ) : null}
               {section.items?.map((item) => (
                 <p key={item.title}>
