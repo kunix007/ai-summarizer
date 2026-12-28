@@ -7,7 +7,15 @@
 // props, occurred_at (the Worker's time, ISO) and sid (the visit id the page
 // sent — this site measures in the aggregate mode, so it stays empty).
 
-const SERVER_ONLY = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const SERVER_ONLY = new Set([
+  "purchase",
+  "refund",
+  "checkout_started",
+  "checkout_completed",
+  // The entitlement measurement rows (backend/trial-task.mjs): the Worker
+  // settles them from the server's own evidence, never from a page.
+  "trial_task",
+]);
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const SID = /^[0-9a-f]{8,64}$/;
 
