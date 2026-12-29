@@ -14,7 +14,7 @@
     {
       "id": "ai-summarizer-tool",
       "title": "AI summarizer: this page is the free AI summary tool",
-      "body": "This page is the site's AI summarizer, free to use with nothing to install and no account to make. Paste text into the tool at the top, choose a length and a shape, and copy the summary. It is an AI text summarizer in the plainest sense: the scoring engine reads the paste, ranks every sentence and keeps the ones that carry the main ideas. What the paid plans add is a cloud rewrite of the same paste in new sentences: a different stage, not a second tool. If you came here to summarize text, AI scoring starts the job, and the checks in the section below are yours."
+      "body": "This page is the site's [ai summarizer](/), free to use with nothing to install and no account to make. Paste text into the tool at the top, choose a length and a shape, and copy the summary. It is an AI text summarizer in the plainest sense: the scoring engine reads the paste, ranks every sentence and keeps the ones that carry the main ideas. What the paid plans add is a cloud rewrite of the same paste in new sentences: a different stage, not a second tool. If you came here to summarize text, AI scoring starts the job, and the checks in the section below are yours."
     },
     {
       "id": "paste-types",
