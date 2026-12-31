@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { SummarizerTool } from "./SummarizerTool";
+import { ParagraphSummarizer } from "./ParagraphSummarizer";
 import { renderCopy } from "./render-copy";
 import type { NativeRouteProps } from "./registry";
 
@@ -54,10 +54,7 @@ export function TextSummarizerPage({ route, content, config }: NativeRouteProps)
               <time dateTime={route.lastModified}>{updated}</time>.
             </p>
           ) : null}
-          <SummarizerTool
-            ui={ui}
-            footNote={content.heroText ? <p className="lead how-lead">{renderCopy(content.heroText)}</p> : null}
-          />
+          <ParagraphSummarizer />
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id} className="how-block">
               <h2>{section.title}</h2>
