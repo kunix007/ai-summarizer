@@ -805,8 +805,24 @@ main p { max-width: 80ch; }
    padding so the box never leaves the viewport on a narrow screen. */
 .how-return .btn, .home-close .btn { margin-left: calc(-1 * min(24px, clamp(16px, 4vw, 32px))); }
 .home-close { margin-top: var(--space-section); max-width: var(--measure-reading); }
-.page-updated { color: var(--secondary); font-size: 0.9rem; margin: 4px 0 0; max-width: var(--measure-reading); }
-.page-updated time { color: inherit; opacity: 1; }
+.page-updated,
+.page-updated time {
+  color: var(--text);
+  opacity: 1;
+  font-size: 0.9rem;
+  margin: 4px 0 0;
+  max-width: var(--measure-reading);
+}
+/* The date sits above the tool, where a decorative mark can paint through
+   a transparent line. Cream ink needs the page's own navy behind every glyph. */
+.page-updated {
+  background: var(--background);
+  display: inline-block;
+  padding: 2px 6px;
+  position: relative;
+  z-index: 1;
+}
+.page-updated time { font-size: inherit; margin: 0; background: transparent; }
 .offer-card { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--surface); }
 .offer-card p { margin: 0 0 4px; max-width: 80ch; }
 .offer-card p:last-child { margin: 0; }
