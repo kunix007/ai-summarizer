@@ -1,0 +1,169 @@
+{
+  "h1": "AI Video Summarizer — Summarize a Video's Transcript",
+  "heroText": "Paste the words spoken in a video and copy a short summary in seconds. Free, no sign-up, nothing leaves your browser.",
+  "ctas": [
+    {
+      "label": "Summarize the transcript",
+      "href": "#summarizer"
+    }
+  ],
+  "sections": [
+    {
+      "id": "transcript-in",
+      "title": "From transcript to summary: what you paste and what you copy",
+      "body": "A video summarizer that runs in your browser cannot watch the footage — it reads the words. Paste the transcript of the video (captions, subtitles copied as plain text, or your own recording typed out) and the tool scores whole sentences and returns the ones that carry the argument.",
+      "table": {
+        "caption": "The transcript you paste and the summary you copy",
+        "columns": [
+          "",
+          "What you paste",
+          "What you copy"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The input",
+              "The spoken words of one video, as running text",
+              "A shorter paragraph made from those same sentences"
+            ]
+          },
+          {
+            "cells": [
+              "Choose it when",
+              "You would rather read than watch, or need the video's points in notes",
+              "You want the decisions and claims without the filler and repetition"
+            ]
+          },
+          {
+            "cells": [
+              "Traced back",
+              "Every sentence stays as it was spoken",
+              "Every sentence in the summary is a sentence from the transcript"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "What the summary drops",
+          "body": "Fillers, greetings, repeats and small talk score low and drop out. What survives is the sentences that carry a claim, a number, or a decision."
+        }
+      ]
+    },
+    {
+      "id": "where-transcript",
+      "title": "Where to get the transcript of a video",
+      "body": "Most platforms already carry the words, so the summarizing starts with a copy-and-paste, not a upload.",
+      "items": [
+        {
+          "title": "Captions on the platform",
+          "body": "YouTube shows a transcript beside the video (\"Show transcript\"); most conference and lecture players publish captions the same way. Copy the spoken lines and paste them here."
+        },
+        {
+          "title": "Your own recordings",
+          "body": "A recorded meeting, interview or lecture usually comes with machine captions in the player or the notes app. Copy them out and paste the text."
+        },
+        {
+          "title": "Subtitle files (.srt, .vtt)",
+          "body": "Open the file in any text editor and copy the spoken words. Leave the timecodes and sequence numbers out: the scoring works on whole sentences, so plain running text summarizes best."
+        }
+      ]
+    },
+    {
+      "id": "how-it-scores",
+      "title": "How a video transcript is scored",
+      "body": "The tool uses the same extractive scoring as the site's text summarizer, tuned by how people actually talk. Each sentence is ranked by the words it shares with the rest of the transcript and by its position; the highest-ranked sentences come back in their original order.",
+      "items": [
+        {
+          "title": "Spoken repetition is folded out",
+          "body": "A speaker who restates a point three times produces three similar sentences; the ranking keeps the strongest wording and drops the echoes."
+        },
+        {
+          "title": "Fillers never survive",
+          "body": "\"So, um, what I mean is\" carries almost none of the transcript's own subject words, so it scores low and is cut."
+        },
+        {
+          "title": "Decisions and numbers score high",
+          "body": "A sentence that names a decision, an owner, or a figure repeats the words every other sentence leans on, so it tends to rank near the top — which is usually what you wanted from the video."
+        }
+      ]
+    },
+    {
+      "id": "lengths-and-limits",
+      "title": "How long a transcript it takes",
+      "body": "The free summary runs on your device, so the limit is what one paste should reasonably hold. Longer transcripts go through the paid cloud summary, which writes a cleaner summary in new sentences.",
+      "table": {
+        "caption": "Plans and transcript limits",
+        "columns": [
+          "Plan",
+          "Where it runs",
+          "Transcript length",
+          "What you get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "On your device",
+              "Up to 1,200 words per paste",
+              "Extractive summary, no sign-up, nothing saved"
+            ]
+          },
+          {
+            "cells": [
+              "Plus — $7/month",
+              "In the cloud",
+              "Up to 8,000 words per paste",
+              "40 cloud summaries a month, written in new sentences"
+            ]
+          },
+          {
+            "cells": [
+              "Studio — $12/month",
+              "In the cloud",
+              "Up to 15,000 words per paste",
+              "80 cloud summaries a month"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "related-tools",
+      "title": "Related summarizers on this site",
+      "body": "The engine behind this page is the same one that runs everywhere else on the site — only the labels change.",
+      "items": [
+        {
+          "title": "Plain text",
+          "body": "The [text summarizer](/text-summarizer/) is the same tool preset for one paragraph of pasted text."
+        },
+        {
+          "title": "Whole articles",
+          "body": "The [article summarizer](/article-summarizer/) is preset for long pieces — essays, papers, reports."
+        },
+        {
+          "title": "The method",
+          "body": "[How to summarize an article](/how-to-summarize-an-article/) walks through the four-step manual method, with the same free tool below it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I paste a YouTube link instead of the transcript?",
+      "answer": "No. This tool reads text, so paste the transcript itself — YouTube's \"Show transcript\" panel, the player's captions, or a subtitle file opened as text. Nothing here fetches the video or its captions from another site."
+    },
+    {
+      "question": "Does the transcript leave my device?",
+      "answer": "No. The free summary is scored entirely in your browser: no sign-up, nothing saved, and the paste is gone when you close the tab. Only a paid cloud summary sends the text to the site's server, and only when you choose it."
+    },
+    {
+      "question": "Which languages does it work on?",
+      "answer": "English. The scoring is built on English sentence rhythm and word overlap; a transcript in another language pastes, but the result is not reliable."
+    },
+    {
+      "question": "Why is there no length picker or video upload?",
+      "answer": "One job, done plainly: a transcript pasted as text comes back as one shorter paragraph, with no settings to learn. Uploading video files would need transcription servers this site does not run — copying the platform's own captions is faster and free."
+    }
+  ]
+}

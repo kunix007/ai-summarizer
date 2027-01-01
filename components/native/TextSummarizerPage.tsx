@@ -57,6 +57,9 @@ export function TextSummarizerPage({ route, content, config }: NativeRouteProps)
           <ParagraphSummarizer />
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id} className="how-block">
+              {(section.anchors ?? []).map((anchor) => (
+                <span key={anchor} id={anchor} aria-hidden="true" />
+              ))}
               <h2>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
               {section.example ? (

@@ -44,6 +44,9 @@ export function HowToSummarizeAnArticlePage({ route, content, config }: NativeRo
           ) : null}
           {(content.sections ?? []).map((section) => (
             <section key={section.id} className="how-block">
+              {(section.anchors ?? []).map((anchor) => (
+                <span key={anchor} id={anchor} aria-hidden="true" />
+              ))}
               <h2 id={section.id}>{section.title}</h2>
               {section.body ? <p>{renderCopy(section.body)}</p> : null}
               {(section.paragraphs ?? []).map((paragraph, i) => (

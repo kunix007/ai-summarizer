@@ -329,6 +329,17 @@
       "navLabel": "How to summarize",
       "lastModified": "2026-12-11",
       "canonical": "/how-to-summarize-an-article/"
+    },
+    {
+      "path": "/ai-video-summarizer/",
+      "contentKey": "ai-video-summarizer",
+      "role": "tool_variant",
+      "title": "AI Video Summarizer – Paste a Transcript, Copy a Short Summary",
+      "description": "Paste the transcript of a video and copy a short summary. Free, no sign-up, nothing leaves your browser. Plus summarizes longer transcripts in the cloud.",
+      "index": true,
+      "navLabel": "Video summarizer",
+      "lastModified": "2027-01-01",
+      "canonical": "/ai-video-summarizer/"
     }
   ],
   "nav": [
@@ -347,6 +358,10 @@
     {
       "label": "Article summarizer",
       "href": "/article-summarizer/"
+    },
+    {
+      "label": "Video summarizer",
+      "href": "/ai-video-summarizer/"
     },
     {
       "label": "How to summarize",
@@ -1573,6 +1588,10 @@
         {
           "label": "Summarizer",
           "href": "/"
+        },
+        {
+          "label": "Video summarizer",
+          "href": "/ai-video-summarizer/"
         },
         {
           "label": "Pricing",
