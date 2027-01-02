@@ -66,6 +66,8 @@ export type PageSection = {
   steps?: { title: string; body: string; image?: PageImage }[];
   example?: { sourceLabel: string; source: string; summaryLabel: string; summary: string; note?: string };
   tocLabel?: string;
+  /** Extra rendered anchor ids for this section, e.g. #short-vs-long. */
+  anchors?: string[];
   embedTool?: boolean;
   ctas?: PageCta[];
 };

@@ -203,11 +203,16 @@
         {
           "title": "A longer document",
           "body": "A whole article belongs on the [article summarizer](/article-summarizer/). Paste one paragraph of it here if that is the part you need."
+        },
+        {
+          "title": "A video instead",
+          "body": "For spoken video, the [AI video summarizer](/ai-video-summarizer/) runs the same scoring on a pasted transcript."
         }
       ]
     },
     {
       "id": "two-ways",
+      "anchors": ["short-vs-long"],
       "title": "What the shorter summary looks like",
       "body": "The result is a shorter paragraph made from the sentences you pasted. There is no second mode to pick: one paragraph in, one shorter paragraph out.",
       "table": {

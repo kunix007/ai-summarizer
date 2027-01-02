@@ -22,7 +22,23 @@ const SHAPES: ShapeId[] = ["paragraph", "points"];
 
 type Status = "idle" | "working" | "success" | "error";
 
-export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: import("react").ReactNode }) {
+/** Page-specific wording for a variant of the same tool (e.g. a pasted transcript). */
+type ToolCopy = {
+  toolLabel?: string;
+  pasteLabel?: string;
+  pastePlaceholder?: string;
+  pasteFirst?: string;
+  example?: string;
+  exampleCredit?: string;
+};
+
+export function SummarizerTool({ ui, footNote, copy }: { ui: UiStrings; footNote?: import("react").ReactNode; copy?: ToolCopy }) {
+  const toolLabel = copy?.toolLabel ?? ui.toolLabel;
+  const pasteLabel = copy?.pasteLabel ?? ui.pasteLabel;
+  const pastePlaceholder = copy?.pastePlaceholder ?? ui.pastePlaceholder;
+  const pasteFirst = copy?.pasteFirst ?? ui.pasteFirst;
+  const exampleText = copy?.example ?? EXAMPLE_PASSAGE;
+  const exampleCredit = copy?.exampleCredit ?? EXAMPLE_CREDIT;
   const [source, setSource] = useState("");
   const [length, setLength] = useState<LengthId>("short");
   const [shape, setShape] = useState<ShapeId>("paragraph");
@@ -83,8 +99,8 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
 
   async function onExample() {
     flushJob("another");
-    reportToolUsed("extractive-summary", { words: countWords(EXAMPLE_PASSAGE), how: "example" });
-    setSource(EXAMPLE_PASSAGE);
+    reportToolUsed("extractive-summary", { words: countWords(exampleText), how: "example" });
+    setSource(exampleText);
     setStatus("idle");
     setMessage("");
     setOutput("");
@@ -100,7 +116,7 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
     if (words < MIN_WORDS) {
       document.getElementById("source")?.focus();
       setStatus("error");
-      setMessage(words > 0 ? ui.tooShort : ui.pasteFirst);
+      setMessage(words > 0 ? ui.tooShort : pasteFirst);
       return;
     }
     reportTaskStart("extractive-summary", { length, shape, words });
@@ -168,12 +184,12 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
       data-capability="extractive-summary"
       data-operation="text-transform"
       data-state={status}
-      aria-label={ui.toolLabel}
+      aria-label={toolLabel}
     >
       <div className="work">
         <div className="paste-col">
           <label className="field" htmlFor="source">
-            {ui.pasteLabel}
+            {pasteLabel}
           </label>
           <textarea
             id="source"
@@ -181,7 +197,7 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
             data-tool-input="source"
             data-input="source"
             value={source}
-            placeholder={ui.pastePlaceholder}
+            placeholder={pastePlaceholder}
             onChange={(event) => onSourceChange(event.target.value)}
             aria-describedby={words > 0 ? "word-count" : undefined}
           />
@@ -362,7 +378,7 @@ export function SummarizerTool({ ui, footNote }: { ui: UiStrings; footNote?: imp
       <div className="desk-foot tool-foot">
         {footNote}
         <p className="example-credit" data-shipsite-example-credit="">
-          {EXAMPLE_CREDIT}
+          {exampleCredit}
         </p>
       </div>
     </>
