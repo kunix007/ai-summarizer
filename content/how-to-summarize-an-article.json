@@ -91,7 +91,7 @@
       "id": "four-step-method",
       "anchors": ["manual-method"],
       "title": "The four-step summary method",
-      "body": "Summarizing by hand takes a few minutes per article and leaves you with a summary you actually understand, because you wrote it. Work through the article in this order.",
+      "body": "Summarizing by hand takes a few minutes per article and leaves you with a summary you actually understand, because you wrote it. Work through the article in this order. If you would rather see the steps run on a full article first, the [article summarizer](/article-summarizer/) walks them with a before-and-after example of its own.",
       "steps": [
         {
           "title": "Skim the title, headings, first and last paragraphs",
